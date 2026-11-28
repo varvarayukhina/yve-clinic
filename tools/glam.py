@@ -317,9 +317,9 @@ PAGE = """<!doctype html>
 """
 
 THEME = {
-    "leopard": ("#120d0a", "PlayfairDisplay-900-cyrillic.woff2", ""),
-    "fur": ("#efcfb4", "Nunito-400-cyrillic.woff2", '\n<script src="fur.js"></script>'),
-    "rose": ("#f4dcdd", "Forum-400-cyrillic.woff2", ""),
+    "leopard": ("#120d0a", "NotoSerifDisplay-cyrillic.woff2", ""),
+    "fur": ("#efcfb4", "Unbounded-cyrillic.woff2", '\n<script src="fur.js"></script>'),
+    "rose": ("#f4dcdd", "Prata-cyrillic.woff2", ""),
 }
 
 for theme, hero in HEROES.items():
