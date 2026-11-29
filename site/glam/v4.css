@@ -529,3 +529,66 @@ button:disabled { cursor: default; }
   .fur-mark { font-size: 44vw; }
   .programs { padding: 14px; border-width: 12px; border-radius: 24px; }
 }
+
+/* ---------- Шапка: леопардовый фон во весь экран, сверху YVE и описание клиники ---------- */
+.hero.hero-leo { align-items: center; background: #b98a55 url(../img/leopard-print-m.webp) center / cover; color: #fbf6ec; }
+@media (min-width: 900px) { .hero.hero-leo { background-image: url(../img/leopard-print.webp); } }
+.hero.hero-leo::after { display: block; background: radial-gradient(ellipse 62% 66% at 50% 50%, rgba(22, 16, 10, .82) 0%, rgba(22, 16, 10, .72) 55%, rgba(22, 16, 10, .45) 100%); }
+.hero-leo .hero-stack { display: grid; justify-items: center; gap: 14px; padding-block: 24px 44px; text-align: center; }
+.hero-leo .hero-stack > * { grid-column: 1 / -1; }
+.leo-mark { margin: 0 0 10px; font: 500 clamp(120px, 17vw, 260px)/.85 'Noto Serif Display', Georgia, serif; letter-spacing: .12em; margin-inline-end: -.12em; color: #fbf6ec; }
+.hero.hero-leo h1 { grid-column: 1 / -1; color: #fbf6ec; font-size: clamp(28px, 3vw, 44px); }
+.hero.hero-leo h1 span { display: inline; }
+.hero.hero-leo .hero-lead { max-inline-size: 46ch; color: #f1e8d8; }
+.leo-place { font-size: 17px; color: #f1e8d8; }
+.hero.hero-leo .button { margin-block-start: 8px; background: #fbf6ec; border-color: #fbf6ec; color: var(--wine); }
+.hero.hero-leo .button:hover { background: #ece3d0; border-color: #ece3d0; }
+.hero.hero-leo .consultation-price { color: #f1e8d8; }
+
+/* ---------- Меню процедур как на старой главной: поиск, «Популярное», строки направлений ---------- */
+.menu-top { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px 64px; align-items: end; margin-block-end: 28px; }
+.popular { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block-start: 12px; font-size: 16px; color: var(--muted); }
+.popular button { min-block-size: 36px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 999px; background: none; color: var(--wine); font: 400 16px inherit; cursor: pointer; }
+.popular button:hover { border-color: var(--wine); }
+.menu-rows { list-style: none; margin: 0; padding: 0; border-block-end: 1px solid var(--rule); }
+.menu-row { border-block-start: 1px solid var(--rule); }
+.row-head { display: grid; grid-template-columns: minmax(0, 1fr) auto 40px; gap: 6px 28px; align-items: center; inline-size: 100%; padding: 26px 0; border: 0; background: none; color: var(--wine); text-align: start; cursor: pointer; }
+.row-title { font-size: clamp(26px, 3vw, 42px); font-weight: 600; letter-spacing: -.035em; line-height: 1.1; }
+.row-desc { grid-column: 1; font-size: 17px; color: var(--muted); max-inline-size: 60ch; }
+.row-price { grid-row: 1 / span 2; grid-column: 2; font-size: 18px; font-weight: 500; white-space: nowrap; }
+.row-head svg { grid-row: 1 / span 2; grid-column: 3; transition: rotate .3s cubic-bezier(.2, .8, .2, 1), translate .3s; }
+.row-head:hover svg { translate: 6px 0; }
+.row-head[aria-expanded="true"] svg { rotate: 90deg; translate: 0 0; }
+.row-body { padding: 4px 0 32px; }
+.row-body .category-group + .category-group { margin-block-start: 24px; }
+#price-results:not([hidden]) { margin-block-end: 32px; }
+@media (max-width: 750px) {
+  .menu-top { grid-template-columns: 1fr; }
+  .row-head { grid-template-columns: minmax(0, 1fr) 28px; }
+  .row-price { grid-row: auto; grid-column: 1; }
+  .row-head svg { grid-row: 1 / span 3; grid-column: 2; }
+}
+
+/* ---------- «Начнём со знакомства»: тёмный оливковый блок, крупные номера ---------- */
+#vizit .visit-grid { padding: clamp(32px, 5vw, 80px); border-radius: 32px; background: var(--wine); color: var(--paper); box-shadow: 0 40px 70px -45px rgba(30, 31, 20, .6); }
+#vizit h2 { color: var(--paper); }
+#vizit .lead { font-size: 20px; line-height: 1.5; color: #e9e4d4; }
+#vizit .button { background: var(--paper); border-color: var(--paper); color: var(--wine); }
+#vizit .button:hover { background: #ece5d7; border-color: #ece5d7; }
+#vizit .steps li { grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; border-color: rgba(251, 246, 236, .22); }
+#vizit .steps li::before { font-size: 44px; font-weight: 500; line-height: 1; color: #d4bf94; }
+#vizit .steps h3 { font-size: 24px; color: var(--paper); }
+#vizit .steps p { font-size: 18px; line-height: 1.55; color: #e9e4d4; }
+
+/* ---------- Форма «Хочу быть красивой» в конце ---------- */
+.lead-box { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 64px; align-items: start; padding: clamp(28px, 4vw, 64px); border-radius: 32px; background: var(--rose); }
+.lead-box .lead { margin-block-start: 16px; font-size: 19px; color: var(--muted); }
+.lead-form { display: grid; gap: 16px; }
+.lead-form label { display: grid; gap: 8px; font-size: 16px; font-weight: 550; }
+.lead-form input:not([type="checkbox"]) { min-block-size: 54px; padding: 0 18px; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); color: var(--wine); font: 400 18px inherit; }
+.lead-form input:not([type="checkbox"]):focus { outline: none; border-color: var(--wine); }
+.lead-form .consent { display: flex; gap: 12px; align-items: start; font-weight: 400; }
+.lead-form .consent input { inline-size: 22px; block-size: 22px; margin: 0; accent-color: var(--wine); flex: none; }
+.lead-form .button { justify-self: start; }
+.lead-status:empty { display: none; }
+@media (max-width: 750px) { .lead-box { grid-template-columns: 1fr; } }

@@ -120,13 +120,14 @@
   </header>
 
   <main id="main">
-    <section class="hero hero-fur" aria-labelledby="hero-title">
+    <section class="hero hero-leo" aria-labelledby="hero-title">
       <div class="wrap hero-stack">
-        <p class="fur-mark" aria-hidden="true">YVE</p>
-        <h1 id="hero-title">Косметология и&nbsp;трихология</h1>
-        <p class="hero-lead">Красота, какой её задумала природа. Врач назначает только то, что нужно именно вам, — и&nbsp;ничего лишнего.</p>
+        <p class="leo-mark" aria-hidden="true">YVE</p>
+        <h1 id="hero-title">Клиника косметологии и&nbsp;трихологии в&nbsp;Москве</h1>
+        <p class="hero-lead">Инъекционная и&nbsp;аппаратная косметология, уход за&nbsp;лицом, трихология, капельницы, лазерная эпиляция.</p>
+        <p class="leo-place">Ул.&nbsp;1812 года, 8к1 · метро «Парк Победы»</p>
         <a class="button" href="https://n1676841.yclients.ru/company/1501872/personal/menu?o=" data-book>Записаться на&nbsp;консультацию</a>
-        <p class="consultation-price">Первичная консультация — 40&nbsp;минут, 4&nbsp;000&nbsp;₽ · <a class="hero-address" href="https://yandex.ru/maps/org/yve_clinic/126425808715/" target="_blank" rel="noopener">ул.&nbsp;1812 года, 8к1</a></p>
+        <p class="consultation-price">Первичная консультация — 40&nbsp;минут, 4&nbsp;000&nbsp;₽</p>
       </div>
     </section>
 
@@ -255,26 +256,23 @@
 
     <section class="section" id="procedury" aria-labelledby="menu-title">
       <div class="wrap">
-        <div class="grid section-intro">
+        <div class="menu-top">
           <h2 id="menu-title" tabindex="-1">Меню процедур</h2>
-          <p class="lead">Добавляйте в&nbsp;визит всё, что хочется обсудить с&nbsp;врачом. Какие процедуры подойдут именно вам, врач решит на&nbsp;консультации. <a href="../uslugi.html">Весь прайс одной страницей</a></p>
+          <form class="search-form" role="search" action="../uslugi.html">
+            <label class="visually-hidden" for="catalog-query">Найти процедуру и&nbsp;цену</label>
+            <div class="search-field">
+              <input id="catalog-query" type="search" name="q" placeholder="Процедура или зона" autocomplete="off">
+              <button type="submit">Найти</button>
+            </div>
+            <p class="popular">Популярное: <button type="button" data-q="увеличение губ">увеличение губ</button> <button type="button" data-q="биоревитализация">биоревитализация</button> <button type="button" data-q="ботулинотерапия">ботулинотерапия</button> <button type="button" data-q="чистка лица">чистка лица</button></p>
+          </form>
         </div>
-        <div class="grid price-grid" data-catalog hidden>
-          <div class="price-sidebar">
-            <form class="search-form" role="search" action="../uslugi.html">
-              <label for="catalog-query">Найти процедуру и&nbsp;цену</label>
-              <div class="search-field">
-                <input id="catalog-query" type="search" name="q" placeholder="Процедура или зона" autocomplete="off">
-                <button type="submit">Найти</button>
-              </div>
-            </form>
-            <nav class="price-nav" aria-label="Категории прайса" data-categories></nav>
-          </div>
-          <div class="price-body">
-            <p class="visually-hidden" data-menu-status role="status"></p>
-            <div id="price-results"></div>
-          </div>
+        <div data-catalog hidden>
+          <p class="visually-hidden" data-menu-status role="status"></p>
+          <div id="price-results" hidden></div>
+          <ul class="menu-rows" data-categories></ul>
         </div>
+        <noscript><p><a href="../uslugi.html">Все услуги и цены</a></p></noscript>
       </div>
     </section>
 
@@ -332,6 +330,21 @@
             <span>Открыть в&nbsp;Яндекс Картах</span>
           </a>
         </div>
+      </div>
+    </section>
+    <section class="section lead-section" id="zayavka" aria-labelledby="lead-title">
+      <div class="wrap lead-box">
+        <div>
+          <h2 id="lead-title">Хочу быть красивой, но&nbsp;не&nbsp;знаю, с&nbsp;чего начать</h2>
+          <p class="lead">Оставьте телефон — администратор перезвонит, ответит на&nbsp;вопросы и&nbsp;поможет выбрать первый шаг.</p>
+        </div>
+        <form class="lead-form" data-lead-form>
+          <label>Имя<input name="name" autocomplete="given-name" required></label>
+          <label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required minlength="10"></label>
+          <label class="consent"><input type="checkbox" name="consent" required><span>Даю <a href="../svedeniya.html#soglasie" target="_blank" rel="noopener">согласие на&nbsp;обработку персональных данных</a></span></label>
+          <button class="button" type="submit">Перезвоните мне</button>
+          <p class="lead-status" role="status"></p>
+        </form>
       </div>
     </section>
     </div>

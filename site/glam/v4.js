@@ -126,63 +126,72 @@
   const catalogView = document.querySelector('[data-catalog]');
   const categoryNav = catalogView.querySelector('[data-categories]');
   const priceResults = catalogView.querySelector('#price-results');
-  const searchForm = catalogView.querySelector('form');
+  const searchForm = document.querySelector('#procedury .search-form');
   const queryInput = searchForm.elements.q;
   const menuStatus = catalogView.querySelector('[data-menu-status]');
   const menuHeading = document.querySelector('#menu-title');
 
-  function showGroup(group) {
-    queryInput.value = '';
-    for (const button of categoryNav.querySelectorAll('button')) {
-      button.setAttribute('aria-pressed', String(button.dataset.group === group.id));
-    }
-
-    const description = directions.get(group.id)?.dataset.description;
-    const availableCategories = group.categories.map(id => categories.get(id)).filter(Boolean);
-    priceResults.innerHTML = (description ? `<p class="category-description">${text(description)}</p>` : '') +
-      availableCategories.map(category => {
-        const [title, device] = category.title.split(/\s+\(/, 2);
-        return `<section class="category-group">
-          <h3 class="category-heading">${text(title)}</h3>
-          ${device ? `<p class="category-device">${text(device.replace(/\)$/, ''))}</p>` : ''}
-          <ul class="catalog-items">${category.items.map((item, index) => itemRow(category.id + ':' + index, item)).join('')}</ul>
-        </section>`;
-      }).join('');
-    menuStatus.textContent = group.title;
-  }
-
   const isAddon = item => /(^|\s)1 (линия|единица)/i.test(item.n) || item.n.startsWith('Сыворотка');
-  for (const group of groups) {
+  const ARROW = '<svg width="34" height="18" viewBox="0 0 34 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 9h32M24 1l8 8-8 8"/></svg>';
+  const DESCRIPTION = { consult: 'Первичная консультация косметолога и консультация по домашнему уходу' };
+  const availableGroups = groups.filter(group => group.categories.some(id => categories.has(id)));
+  const fromPrice = group => {
+    const prices = group.categories.flatMap(id => categories.get(id)?.items || [])
+      .filter(item => Number.isFinite(item.p) && !isAddon(item)).map(item => item.p);
+    return prices.length ? 'от\u00a0' + price(Math.min(...prices)) : '';
+  };
+  const groupBody = group => group.categories.map(id => categories.get(id)).filter(Boolean).map(category => {
+    const [title, device] = category.title.split(/\s+\(/, 2);
+    return `<section class="category-group">
+      <h3 class="category-heading">${text(title)}</h3>
+      ${device ? `<p class="category-device">${text(device.replace(/\)$/, ''))}</p>` : ''}
+      <ul class="catalog-items">${category.items.map((item, index) => itemRow(category.id + ':' + index, item)).join('')}</ul>
+    </section>`;
+  }).join('');
+
+  // Строки направлений, как на старой главной; по клику строка раскрывает весь список процедур
+  categoryNav.innerHTML = availableGroups.map(group => `<li class="menu-row">
+    <button class="row-head" type="button" data-group="${group.id}" aria-expanded="false" aria-controls="row-${group.id}">
+      <span class="row-title">${text(group.title)}</span>
+      <span class="row-desc">${text(directions.get(group.id)?.dataset.description || DESCRIPTION[group.id] || '')}</span>
+      <span class="row-price">${fromPrice(group)}</span>${ARROW}
+    </button>
+    <div class="row-body" id="row-${group.id}" hidden></div>
+  </li>`).join('');
+  const openGroup = (id, force) => {
+    const head = categoryNav.querySelector(`[data-group="${id}"]`);
+    if (!head) return;
+    const body = head.nextElementSibling;
+    const open = force ?? head.getAttribute('aria-expanded') !== 'true';
+    if (open && !body.innerHTML) body.innerHTML = groupBody(availableGroups.find(group => group.id === id));
+    head.setAttribute('aria-expanded', String(open));
+    body.hidden = !open;
+    menuStatus.textContent = open ? head.querySelector('.row-title').textContent : '';
+  };
+  categoryNav.addEventListener('click', event => {
+    const head = event.target.closest('.row-head');
+    if (head) openGroup(head.dataset.group);
+  });
+  for (const group of availableGroups) {
     const link = directions.get(group.id);
     if (!link) continue;
-    const prices = group.categories.flatMap(id => categories.get(id)?.items || [])
-      .filter(item => Number.isFinite(item.p) && !isAddon(item))
-      .map(item => item.p);
-    if (!prices.length && !group.categories.some(id => categories.has(id))) {
-      link.href = '../uslugi.html';
-      continue;
-    }
-    if (prices.length) link.querySelector('[data-price]').textContent = 'от\u00a0' + price(Math.min(...prices));
-
+    const from = fromPrice(group);
+    if (from) link.querySelector('[data-price]').textContent = from;
     link.addEventListener('click', event => {
       if (!plainClick(event)) return;
-      showGroup(group);
-      menuHeading.focus({ preventScroll: true });
+      event.preventDefault();
+      openGroup(group.id, true);
+      categoryNav.querySelector(`[data-group="${group.id}"]`).scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
-
-  const availableGroups = groups.filter(group => group.categories.some(id => categories.has(id)));
-  categoryNav.innerHTML = availableGroups.map(group =>
-    `<button type="button" data-group="${group.id}" aria-pressed="false" aria-controls="price-results">${text(group.title)}</button>`
-  ).join('');
-  categoryNav.addEventListener('click', event => {
-    const button = event.target.closest('[data-group]');
-    if (button) showGroup(availableGroups.find(group => group.id === button.dataset.group));
+  if (availableGroups.length) catalogView.hidden = false;
+  const hideResults = () => { priceResults.hidden = true; priceResults.innerHTML = ''; };
+  document.querySelector('.popular')?.addEventListener('click', event => {
+    const chip = event.target.closest('[data-q]');
+    if (!chip) return;
+    queryInput.value = chip.dataset.q;
+    searchForm.requestSubmit();
   });
-  if (availableGroups.length) {
-    showGroup(availableGroups[0]);
-    catalogView.hidden = false;
-  }
 
   const normalize = value => value.toLowerCase().replaceAll('ё', 'е').replace(/[‐-―−]/g, '-');
   const transliteration = {
@@ -204,10 +213,10 @@
     event.preventDefault();
     const terms = normalize(queryInput.value).match(/[\p{L}\p{N}]{2,}/gu) ?? [];
     if (!terms.length) {
-      showGroup(availableGroups[0]);
+      hideResults();
       return;
     }
-    for (const button of categoryNav.querySelectorAll('button')) button.setAttribute('aria-pressed', 'false');
+    priceResults.hidden = false;
 
     const needles = terms.map(term => aliases.get(term) ?? term.replace(/[аяыиуе]$/u, ''));
     const matches = searchable.filter(entry => needles.every(term =>
@@ -222,7 +231,8 @@
 
   priceResults.addEventListener('click', event => {
     if (!event.target.closest('[data-reset-search]')) return;
-    showGroup(availableGroups[0]);
+    hideResults();
+    queryInput.value = '';
     queryInput.focus();
   });
 
@@ -410,6 +420,28 @@
       copyStatus.textContent = 'Чек скопирован — вставьте его в комментарий к записи.';
     } catch {
       copyStatus.textContent = 'Не получилось скопировать. Выделите и скопируйте текст чека вручную.';
+    }
+  });
+
+  // Заявка на перезвон. LEAD_URL — адрес приёма заявок (POST, FormData: name, phone); пока пусто — заявка никуда не уходит
+  const LEAD_URL = '';
+  const leadForm = document.querySelector('[data-lead-form]');
+  leadForm?.addEventListener('submit', async event => {
+    event.preventDefault();
+    const status = leadForm.querySelector('.lead-status'), submit = leadForm.querySelector('[type=submit]');
+    submit.disabled = true;
+    status.textContent = 'Отправляем…';
+    try {
+      if (LEAD_URL) {
+        const response = await fetch(LEAD_URL, { method: 'POST', body: new FormData(leadForm) });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+      }
+      leadForm.innerHTML = '<p class="h3">Спасибо!</p><p>Администратор перезвонит в рабочее время клиники.</p>'
+        + (LEAD_URL ? '' : '<p class="todo">Черновик: приём заявок ещё не подключён, заявка никуда не ушла</p>');
+    } catch (error) {
+      console.error(error);
+      status.textContent = 'Не удалось отправить заявку. Попробуйте ещё раз или позвоните: +7 (991) 988-22-99.';
+      submit.disabled = false;
     }
   });
 })();
