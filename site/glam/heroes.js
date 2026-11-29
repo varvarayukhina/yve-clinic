@@ -36,21 +36,30 @@ sheet.querySelector('.x').addEventListener('click', () => {
   zoneButtons.forEach(z => z.setAttribute('aria-pressed', 'false'));
 });
 
-/* ---------- C. Направления: «от … ₽», фото меняется под строкой; сами — каждые 3,5 с, пока не тронули ---------- */
+/* ---------- C. Направления: справа — что входит, процедуры и цены; сами переключаются каждые 4,5 с, пока не тронули ---------- */
 const links = [...document.querySelectorAll('.c-list a')];
-const photos = [...document.querySelectorAll('.c-photos img')];
+const panel = document.querySelector('.c-panel');
+const itemsOf = a => ALL.filter(i => a.dataset.cats.split(' ').includes(i.cat) && !isAddon(i));
 links.forEach(a => {
-  const items = ALL.filter(i => a.dataset.cats.split(' ').includes(i.cat) && !isAddon(i));
+  const items = itemsOf(a);
   if (items.length) a.querySelector('small').textContent = 'от ' + rub(Math.min(...items.map(i => i.p)));
 });
 let cur = 0, timer = 0;
 const show = i => {
   cur = i;
   links.forEach((a, k) => a.classList.toggle('on', k === i));
-  photos.forEach((p, k) => p.classList.toggle('on', k === i));
+  const a = links[i], items = itemsOf(a);
+  panel.innerHTML = `<h2>${a.firstChild.textContent}</h2><p class="what">${esc(a.dataset.desc)}</p>
+    <ul>${items.slice(0, 5).map(it => `<li><span>${esc(it.n)}</span><b>${rub(it.p)}</b></li>`).join('')}</ul>
+    <a class="all" href="${a.href}">Все цены направления — ${items.length}&nbsp;→</a>`;
 };
+show(0);
 links.forEach((a, i) => ['mouseenter', 'focus'].forEach(ev => a.addEventListener(ev, () => { clearInterval(timer); show(i); })));
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => show((cur + 1) % links.length), 3500);
+// на телефоне наведения нет: первое касание показывает направление, второе — открывает цены
+links.forEach((a, i) => a.addEventListener('click', e => {
+  if (matchMedia('(hover: none)').matches && cur !== i) { e.preventDefault(); clearInterval(timer); show(i); }
+}));
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => show((cur + 1) % links.length), 4500);
 
 /* ---------- D. Запотевшее зеркало: палец выводит подпись YVE, запотевание стирается и медленно возвращается ---------- */
 (() => {
