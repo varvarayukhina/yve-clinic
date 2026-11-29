@@ -93,3 +93,16 @@ h1, p { margin: 0; }
   .b-foot { flex-direction: column; align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+
+/* ---------- D. Запотевшее зеркало ---------- */
+.hero-d { display: grid; grid-template-rows: 1fr auto; background: #e5c3a2; touch-action: pan-y; }
+.d-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; -webkit-mask: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); mask: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); }
+.fog { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; }
+.d-sig { position: absolute; width: 0; height: 0; }
+.d-hint { position: absolute; left: 50%; top: 96px; z-index: 3; translate: -50% 0; padding: 8px 18px; border-radius: 999px; background: #3d0f22; color: #fbeeee; font-size: 16px; font-weight: 500; pointer-events: none; transition: opacity .6s; }
+.d-hint.gone { opacity: 0; }
+.d-foot { grid-row: 2; z-index: 3; display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px 48px; align-items: center; padding: 26px clamp(20px, 4vw, 56px) 30px; background: #fffaf3; color: #3d0f22; border-radius: 28px 28px 0 0; box-shadow: 0 -24px 50px -30px rgba(40, 10, 20, .45); }
+.d-kind { margin-bottom: 4px; font-size: 16px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #5a2a3a; }
+.d-act { display: grid; justify-items: end; gap: 8px; color: #5a2a3a; }
+.hero-d .bar { z-index: 3; }
+@media (max-width: 760px) { .d-foot { grid-template-columns: 1fr; } .d-act { justify-items: start; } .d-photo { object-fit: cover; object-position: 50% 18%; -webkit-mask: none; mask: none; } }
