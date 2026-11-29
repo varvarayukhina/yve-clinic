@@ -162,7 +162,7 @@
 
   hero.addEventListener('pointermove', e => {
     if (!e.isPrimary || !W) return;
-    if (e.target.closest('.tag')) { last = null; return; }
+    if (e.target.closest('.hero-band')) { last = null; return; }
     const b = hero.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
     if (last) comb(last.x, last.y, x, y);
     last = { x, y };

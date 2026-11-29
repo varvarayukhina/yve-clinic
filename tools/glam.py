@@ -67,46 +67,40 @@ LD = {
 
 ARROW = '<svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5"/></svg>'
 
-HERO_TEXT = f"""<p class="hero-kind">Косметология и&nbsp;трихология</p>
-      <p class="lead">Красота, какой её задумала природа. Врач назначает только то, что нужно именно вам, — и&nbsp;ничего лишнего.</p>
-      <p class="hero-founder">{FOUNDER_LINE}</p>
-      <div class="actions">
-        <a class="btn btn-main" href="{BOOK}" data-book>Записаться на&nbsp;консультацию</a>
-        <a class="btn btn-line" href="#procedury">Собрать визит</a>
+HERO_MARK = """<h1 class="hero-mark"><span aria-hidden="true">YVE</span><span class="visually-hidden">YVE — клиника косметологии и трихологии в Москве</span></h1>"""
+HERO_BAND = f"""<div class="hero-band">
+      <div class="band-text">
+        <p class="hero-kind">Косметология и&nbsp;трихология</p>
+        <p class="lead">Красота, какой её задумала природа. Врач назначает только то, что нужно именно вам, — и&nbsp;ничего лишнего.</p>
       </div>
-      <p class="hero-note">Первичная консультация — 40&nbsp;минут, 4&nbsp;000&nbsp;₽</p>
-      <p class="hero-meta"><a href="{MAPS}" target="_blank" rel="noopener">Москва, ул. 1812 года, 8к1</a><span>«Хорошее место» 2026 по&nbsp;версии Яндекс Карт</span></p>"""
+      <div class="band-act">
+        <div class="actions">
+          <a class="btn btn-main" href="{BOOK}" data-book>Записаться на&nbsp;консультацию</a>
+          <a class="btn btn-line" href="#procedury">Услуги и&nbsp;цены</a>
+        </div>
+        <p class="hero-note">Первичная консультация — 40&nbsp;минут, 4&nbsp;000&nbsp;₽ · <a href="{MAPS}" target="_blank" rel="noopener">ул. 1812 года, 8к1</a></p>
+      </div>
+    </div>"""
 
 HEROES = {
     "leopard": f"""
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <h1 id="hero-title"><span>День</span><i class="h1-rule" aria-hidden="true"></i><span>для&nbsp;себя</span></h1>
-      {HERO_TEXT}
-    </div>
-    <figure class="hero-frame">
-      <img src="../img/hero.jpg" alt="" width="2200" height="1467" fetchpriority="high">
-    </figure>
+    <img class="hero-bg" src="../img/hero.jpg" alt="" width="2200" height="1467" fetchpriority="high">
+    {HERO_MARK.replace('<h1 class', '<h1 id="hero-title" class')}
+    {HERO_BAND}
   </section>""",
     "fur": f"""
   <section class="hero" aria-labelledby="hero-title">
     <canvas class="fur" aria-hidden="true"></canvas>
-    <div class="tag">
-      <p class="tag-brand" aria-hidden="true">YVE</p>
-      <h1 id="hero-title">Мягкий день для&nbsp;себя</h1>
-      {HERO_TEXT}
-    </div>
+    {HERO_MARK.replace('<h1 class', '<h1 id="hero-title" class')}
     <p class="fur-hint">Проведите по&nbsp;меху пальцем или мышкой</p>
+    {HERO_BAND}
   </section>""",
     "rose": f"""
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <h1 id="hero-title">Сегодня всё для&nbsp;вас</h1>
-      {HERO_TEXT}
-    </div>
-    <figure class="hero-photo">
-      <img src="../img/place-lounge.jpg" alt="Зона ожидания клиники YVE: диван у стены с барельефом" width="1280" height="714" fetchpriority="high">
-    </figure>
+    <img class="hero-bg" src="../img/place-lounge.jpg" alt="" width="1280" height="714" fetchpriority="high">
+    {HERO_MARK.replace('<h1 class', '<h1 id="hero-title" class')}
+    {HERO_BAND}
   </section>""",
 }
 
@@ -136,8 +130,7 @@ FAQ = [
     ("Сколько процедур понадобится?", "Одни процедуры делают однократно, другие — курсом с&nbsp;интервалами в&nbsp;несколько недель. Количество и&nbsp;частоту врач определяет на консультации, исходя из задачи и&nbsp;состояния кожи."),
     ("Сколько длится восстановление?", "После ухода и&nbsp;большинства аппаратных процедур можно сразу вернуться к&nbsp;обычным делам. После инъекций возможны покраснение, отёк или небольшие синяки на несколько дней. Что можно и&nbsp;чего нельзя после процедуры, врач расскажет заранее."),
     ("Какие есть противопоказания?", "Общие: беременность и&nbsp;грудное вскармливание, острые воспаления и&nbsp;инфекции, обострение хронических заболеваний, повреждения кожи в&nbsp;зоне процедуры. У&nbsp;каждой процедуры есть свои — полный перечень врач обсуждает на консультации до начала процедуры."),
-    ("Что будет, когда я оформлю визит на сайте?", "Сайт напечатает чек с&nbsp;выбранными процедурами, шапочкой и&nbsp;напитком. Дальше запишитесь онлайн или по&nbsp;телефону и&nbsp;покажите чек администратору. Цены в&nbsp;чеке предварительные: план процедур врач подтвердит на&nbsp;консультации."),
-    ("Почему в ритуале нет алкоголя?", "Алкоголь накануне и&nbsp;в&nbsp;день инъекционных процедур не&nbsp;рекомендуют: он усиливает отёк и&nbsp;риск синяков. Поэтому игристое у&nbsp;нас безалкогольное."),
+    ("Что будет, когда я оформлю визит на сайте?", "Сайт напечатает чек с&nbsp;выбранными процедурами. Дальше запишитесь онлайн или по&nbsp;телефону и&nbsp;покажите чек администратору. Цены в&nbsp;чеке предварительные: план процедур врач подтвердит на&nbsp;консультации."),
     ("Как оплатить?", 'Наличными, банковской картой или через СБП. Оплата — после процедуры. <span class="todo">уточнить способы оплаты</span>'),
     ("Как перенести или отменить запись?", 'В онлайн-записи или по телефону, лучше не позднее чем за&nbsp;24 часа до визита — так время смогут предложить другим пациентам. <span class="todo">уточнить правила отмены</span>'),
 ]
@@ -343,18 +336,6 @@ PAGE = """<!doctype html>
     </div>
   </section>
 
-  <section class="ritual" id="ritual" aria-labelledby="ritual-title">
-    <div class="wrap">
-      <div class="ritual-head">
-        <h2 id="ritual-title">Ритуал визита</h2>
-        <p>Выберите, в&nbsp;чём встретить процедуру и&nbsp;чем вас угостить к&nbsp;началу сеанса.</p>
-      </div>
-      <form class="ritual-form" onsubmit="return false">
-        {ritual}
-      </form>
-    </div>
-  </section>
-
   <section class="faq" id="voprosy" aria-labelledby="faq-title">
     <div class="wrap">
       <h2 id="faq-title">Частые вопросы</h2>
@@ -410,7 +391,6 @@ PAGE = """<!doctype html>
       <p><span class="todo">Лицензия на медицинскую деятельность № Л041-_____ от __.__.20__</span></p>
     </div>
   </div>
-  <p class="wordmark" aria-hidden="true">YVE</p>
   <p class="warning">Имеются противопоказания. Необходима консультация специалиста.</p>
 </footer>
 
@@ -458,7 +438,7 @@ for theme, hero in HEROES.items():
     )
     html = PAGE.format(
         theme=theme, hero=hero, founder=FOUNDER, founder_line=FOUNDER_LINE, book=BOOK, maps=MAPS,
-        ld=json.dumps(LD, ensure_ascii=False, indent=1), ritual=ritual(), variants=variants,
+        ld=json.dumps(LD, ensure_ascii=False, indent=1), variants=variants,
         strips=strips(), zones=zones(), faq=faq(), places=places(), intro=INTRO,
         popular=" ".join(f'<button class="tag-q" type="button">{q}</button>' for q in POPULAR),
         theme_color=color, preload=preload, extra=extra,

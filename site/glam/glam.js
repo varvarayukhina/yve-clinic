@@ -132,7 +132,7 @@ function burst(r) {
 
 /* ---------- Ритуал ---------- */
 const ritualForm = document.querySelector('.ritual-form');
-const ritual = () => [...ritualForm.querySelectorAll('fieldset')].map(f => {
+const ritual = () => !ritualForm ? [] : [...ritualForm.querySelectorAll('fieldset')].map(f => {
   const input = f.querySelector('input:checked');
   return [f.querySelector('legend').textContent, input.closest('label').textContent.trim().toLowerCase()];
 });
@@ -151,8 +151,6 @@ const renderPanel = () => {
     const it = ITEMS.get(id);
     return `<li><span>${esc(it.n)}</span><span class="p">${rub(it.p)}</span><button class="x" type="button" data-remove="${id}" aria-label="Убрать: ${esc(it.n)}">${ICON_X}</button></li>`;
   }).join('')}</ul>
-    <dl class="bag-ritual">${ritual().map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-    <a class="link" href="#ritual" data-close>Изменить ритуал</a>
     <p class="bag-total"><span>Итого</span><span>${rub(total())}</span></p>
     <p class="bag-note">Цена предварительная: план процедур и итоговую стоимость врач подтвердит на консультации.</p>
     <button class="btn btn-main" type="button" data-checkout>Оформить визит</button>`;
@@ -207,8 +205,7 @@ function receiptLines(W) {
     line('-'),
     ...[...cart].flatMap(id => row(ITEMS.get(id).n.replace(/‑/g, '-'), num(ITEMS.get(id).p))),
     line('-'),
-    ...ritual().flatMap(([k, v]) => row(k, v)),
-    line('-'),
+    ...(ritual().length ? [...ritual().flatMap(([k, v]) => row(k, v)), line('-')] : []),
     ...row('ИТОГО', rub(total())),
     ...row('Инвестиций в себя', `+${cart.size}`),
     line('='),
@@ -424,6 +421,9 @@ helper.className = 'helper';
 helper.innerHTML = `<div class="helper-bubble"><button class="helper-say" type="button" data-lead>Хочу быть красивой, но&nbsp;не&nbsp;знаю, с&nbsp;чего начать</button><button class="helper-x" type="button" aria-label="Скрыть подсказку">${closeIcon}</button></div>
   <button class="helper-btn" type="button" data-lead aria-label="Заявка на перезвон"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="14" cy="12.5" rx="8" ry="9"/><path d="M14 21.5V29M11 29h6M10.2 9.4a4.6 4.6 0 0 1 3.2-2.6M26.5 3.5v4M24.5 5.5h4"/></svg></button>`;
 document.body.append(helper);
+// На первом экране зеркальце не показываем — там своя кнопка записи
+const heroEl = document.querySelector('.hero');
+if (heroEl) new IntersectionObserver(([e]) => helper.classList.toggle('away', e.isIntersecting), { threshold: .15 }).observe(heroEl);
 try { if (sessionStorage.getItem('yve-helper-x')) helper.querySelector('.helper-bubble').hidden = true; } catch { /* приватный режим: подсказка просто покажется снова */ }
 helper.querySelector('.helper-x').addEventListener('click', () => {
   helper.querySelector('.helper-bubble').hidden = true;
