@@ -167,7 +167,7 @@ def places() -> str:
     return "\n        ".join(f'<img src="../img/{f}" alt="{alt}" loading="lazy" width="{w}" height="{h}">' for f, alt, w, h in PLACES)
 
 
-TITLES = {"leopard": "Леопард", "fur": "Мех", "rose": "Роза"}
+TITLES = {"leopard": "Леопард", "fur": "Мех", "rose": "Роза", "v4": "Codex"}
 
 # Ритуал визита: три вещи на выбор цвета и напиток к началу сеанса
 COLORS = [("pink", "Розовая", "Розовые"), ("leopard", "Леопард", "Леопард"), ("gold", "Золотая", "Золотые")]

@@ -1,0 +1,395 @@
+(() => {
+  'use strict';
+
+  const catalog = Array.isArray(window.CATALOG) ? window.CATALOG : [];
+  const categories = new Map(catalog.map(category => [category.id, category]));
+  const seasonId = 'kompleksy';
+  const groups = [
+    { id: 'consult', title: 'Консультации', categories: ['konsultacii'] },
+    { id: 'inject', title: 'Инъекционная косметология', categories: ['botulinoterapiya', 'konturnaya-plastika', 'biorevitalizaciya', 'kollagenostimulyaciya'] },
+    { id: 'device', title: 'Аппаратная косметология', categories: ['tulievyj-lazer', 'smas-lifting', 'igolchatyj-rf', 'bipolyarnyj-rf', 'monopolyarnyj-rf', 'fototerapiya', 'fotodinamicheskaya-terapiya'] },
+    { id: 'care', title: 'Эстетика лица', categories: ['estetika-lica'] },
+    { id: 'hair', title: 'Трихология', categories: ['trihologiya'] },
+    { id: 'iv', title: 'Капельницы', categories: ['kapelnicy'] },
+    { id: 'laser', title: 'Лазерная эпиляция', categories: ['epilyaciya'] },
+  ];
+  const groupedIds = new Set(groups.flatMap(group => group.categories));
+  const extraIds = catalog.filter(category => category.id !== seasonId && !groupedIds.has(category.id)).map(category => category.id);
+  if (extraIds.length) groups.push({ id: 'other', title: 'Другое', categories: extraIds });
+
+  const items = new Map(catalog.flatMap(category => category.items.map((item, index) => [
+    category.id + ':' + index,
+    { ...item, category: category.id },
+  ])));
+  const menuItems = [...items].filter(([, item]) => item.category !== seasonId);
+  const chosen = new Set();
+  const directions = new Map([...document.querySelectorAll('[data-direction]')].map(link => [link.dataset.direction, link]));
+  const number = new Intl.NumberFormat('ru-RU');
+  const plural = new Intl.PluralRules('ru-RU');
+  const price = value => number.format(value) + '\u00a0₽';
+  const procedureCount = value => value + ' ' + { one: 'процедура', few: 'процедуры', many: 'процедур' }[plural.select(value)];
+  const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[char]);
+  const text = value => escape(value).replace(
+    /(^|[^\p{L}-])(в|во|на|с|со|о|об|от|до|за|из|к|ко|у|по|при|для|без|и|а|но|не) (?=[\p{L}«])/giu,
+    '$1$2&nbsp;'
+  );
+
+  const mobileNav = document.querySelector('.mobile-nav');
+  mobileNav.addEventListener('click', event => {
+    if (event.target.closest('a')) mobileNav.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && mobileNav.open && !document.querySelector('dialog[open]')) {
+      mobileNav.open = false;
+      mobileNav.querySelector('summary').focus();
+    }
+  });
+
+  const mapImage = document.querySelector('.map img');
+  const hideUnavailableMap = () => { mapImage.hidden = true; };
+  mapImage.addEventListener('error', hideUnavailableMap);
+  if (mapImage.complete && !mapImage.naturalWidth) hideUnavailableMap();
+
+  const visitPanel = document.querySelector('#visit-panel');
+  const bookingPanel = document.querySelector('#booking-panel');
+  const bookingFrame = bookingPanel.querySelector('[data-booking-frame]');
+  const bookingLink = bookingPanel.querySelector('[data-booking-alternative]');
+  const bookingTitle = bookingPanel.querySelector('h2');
+
+  for (const panel of [visitPanel, bookingPanel]) {
+    panel.addEventListener('click', event => {
+      if (event.target.closest('[data-close]')) {
+        panel.close();
+        return;
+      }
+      if (event.target !== panel) return;
+      const bounds = panel.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) panel.close();
+    });
+  }
+
+  const plainClick = event => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+  document.addEventListener('click', event => {
+    const link = event.target.closest('[data-book]');
+    if (!link || !plainClick(event) || !bookingPanel.showModal) return;
+    event.preventDefault();
+    mobileNav.open = false;
+    bookingTitle.textContent = link.dataset.bookTitle || 'Онлайн-запись';
+    if (!bookingFrame.hasAttribute('src')) bookingFrame.src = bookingLink.href;
+    if (!bookingPanel.open) bookingPanel.showModal();
+  });
+
+  if (!items.size) {
+    for (const link of directions.values()) link.href = '../uslugi.html';
+    return;
+  }
+
+  function itemAction(id) {
+    const item = items.get(id);
+    const selected = chosen.has(id);
+    const label = selected ? 'В визите' : 'Добавить к обсуждению';
+    return `<div class="item-action">
+      <button class="text-button" type="button" data-toggle="${escape(id)}" aria-pressed="${selected}" aria-label="${label}: ${escape(item.n)}">${label}</button>
+      <p class="added-note" ${selected ? '' : 'hidden'}>+1 инвестиция в&nbsp;себя</p>
+    </div>`;
+  }
+
+  function itemRow(id, item) {
+    return `<li class="catalog-item">
+      <div>
+        <p class="item-name">${text(item.n)}</p>
+        ${item.d ? `<p class="item-description">${text(item.d)}</p>` : ''}
+      </div>
+      <p class="item-meta"><strong>${price(item.p)}</strong><span class="item-time">${text(item.t)}</span></p>
+      ${itemAction(id)}
+    </li>`;
+  }
+
+  const programs = document.querySelector('[data-programs]');
+  programs.innerHTML = (categories.get(seasonId)?.items ?? []).map((item, index) => `
+    <li>
+      <div>
+        <h3>${text(item.n)}</h3>
+        <p>${text(item.d)}</p>
+      </div>
+      <p class="program-meta"><strong>${price(item.p)}</strong><span>${text(item.t)}</span></p>
+      <div class="program-actions">
+        ${itemAction(seasonId + ':' + index)}
+        <a href="${escape(bookingLink.href)}" data-book data-book-title="Запись: ${escape(item.n)}">Записаться<span class="visually-hidden">: ${text(item.n)}</span></a>
+      </div>
+    </li>
+  `).join('');
+
+  const catalogView = document.querySelector('[data-catalog]');
+  const categoryNav = catalogView.querySelector('[data-categories]');
+  const priceResults = catalogView.querySelector('#price-results');
+  const searchForm = catalogView.querySelector('form');
+  const queryInput = searchForm.elements.q;
+  const menuStatus = catalogView.querySelector('[data-menu-status]');
+  const menuHeading = document.querySelector('#menu-title');
+
+  function showGroup(group) {
+    queryInput.value = '';
+    for (const button of categoryNav.querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', String(button.dataset.group === group.id));
+    }
+
+    const description = directions.get(group.id)?.dataset.description;
+    const availableCategories = group.categories.map(id => categories.get(id)).filter(Boolean);
+    priceResults.innerHTML = (description ? `<p class="category-description">${text(description)}</p>` : '') +
+      availableCategories.map(category => {
+        const [title, device] = category.title.split(/\s+\(/, 2);
+        return `<section class="category-group">
+          <h3 class="category-heading">${text(title)}</h3>
+          ${device ? `<p class="category-device">${text(device.replace(/\)$/, ''))}</p>` : ''}
+          <ul class="catalog-items">${category.items.map((item, index) => itemRow(category.id + ':' + index, item)).join('')}</ul>
+        </section>`;
+      }).join('');
+    menuStatus.textContent = group.title;
+  }
+
+  const isAddon = item => /(^|\s)1 (линия|единица)/i.test(item.n) || item.n.startsWith('Сыворотка');
+  for (const group of groups) {
+    const link = directions.get(group.id);
+    if (!link) continue;
+    const prices = group.categories.flatMap(id => categories.get(id)?.items || [])
+      .filter(item => Number.isFinite(item.p) && !isAddon(item))
+      .map(item => item.p);
+    if (!prices.length && !group.categories.some(id => categories.has(id))) {
+      link.href = '../uslugi.html';
+      continue;
+    }
+    if (prices.length) link.querySelector('[data-price]').textContent = 'от\u00a0' + price(Math.min(...prices));
+
+    link.addEventListener('click', event => {
+      if (!plainClick(event)) return;
+      showGroup(group);
+      menuHeading.focus({ preventScroll: true });
+    });
+  }
+
+  const availableGroups = groups.filter(group => group.categories.some(id => categories.has(id)));
+  categoryNav.innerHTML = availableGroups.map(group =>
+    `<button type="button" data-group="${group.id}" aria-pressed="false" aria-controls="price-results">${text(group.title)}</button>`
+  ).join('');
+  categoryNav.addEventListener('click', event => {
+    const button = event.target.closest('[data-group]');
+    if (button) showGroup(availableGroups.find(group => group.id === button.dataset.group));
+  });
+  if (availableGroups.length) {
+    showGroup(availableGroups[0]);
+    catalogView.hidden = false;
+  }
+
+  const normalize = value => value.toLowerCase().replaceAll('ё', 'е').replace(/[‐-―−]/g, '-');
+  const transliteration = {
+    а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ж: 'zh', з: 'z', и: 'i', й: 'i',
+    к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u',
+    ф: 'f', х: 'h', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'sch', ъ: '', ы: 'i', ь: '', э: 'e', ю: 'iu', я: 'ia',
+  };
+  const transliterate = value => [...value].map(letter => transliteration[letter] ?? letter).join('')
+    .replace(/ph/g, 'f').replace(/x/g, 'ks').replace(/[cq]/g, 'k').replace(/w/g, 'v').replace(/y/g, 'i');
+  const searchable = menuItems.map(([id, item]) => {
+    const words = normalize(item.n + ' ' + item.d + ' ' + categories.get(item.category).title);
+    return { id, item, words, latin: transliterate(words) };
+  });
+  const aliases = new Map([
+    ['ботокс', 'ботулино'], ['botox', 'ботулино'], ['увеличение', 'пластик'], ['потливость', 'гипергидроз'],
+  ]);
+
+  searchForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const terms = normalize(queryInput.value).match(/[\p{L}\p{N}]{2,}/gu) ?? [];
+    if (!terms.length) {
+      showGroup(availableGroups[0]);
+      return;
+    }
+    for (const button of categoryNav.querySelectorAll('button')) button.setAttribute('aria-pressed', 'false');
+
+    const needles = terms.map(term => aliases.get(term) ?? term.replace(/[аяыиуе]$/u, ''));
+    const matches = searchable.filter(entry => needles.every(term =>
+      entry.words.includes(term) || entry.latin.includes(transliterate(term))
+    ));
+    const summary = matches.length ? 'Найдено: ' + procedureCount(matches.length) : 'По этому запросу ничего не найдено.';
+    menuStatus.textContent = summary;
+    priceResults.innerHTML = `<p class="search-summary">${text(summary)}
+      <button class="text-button" type="button" data-reset-search>Сбросить поиск</button></p>
+      ${matches.length ? `<ul class="catalog-items">${matches.map(({ id, item }) => itemRow(id, item)).join('')}</ul>` : ''}`;
+  });
+
+  priceResults.addEventListener('click', event => {
+    if (!event.target.closest('[data-reset-search]')) return;
+    showGroup(availableGroups[0]);
+    queryInput.focus();
+  });
+
+  const zones = {
+    hair: { label: 'Волосы', words: /кож[аи] головы|волосист|hair/, skip: 'epilyaciya' },
+    forehead: { label: 'Лоб и межбровье', words: /лоб|межбров|мимич/ },
+    eyes: { label: 'Вокруг глаз', words: /глаз|век[ао]|периорб/ },
+    skin: { label: 'Тон и рельеф кожи', words: /пигмент|тон кожи|ровный тон|(?:^|[^а-я])пор[ыа]|сияни|акне|рубц|рельеф/ },
+    lips: { label: 'Губы', words: /губ/ },
+    oval: { label: 'Овал лица', words: /овал|подбород|лифтинг|smas|подтяж/ },
+    neck: { label: 'Шея и декольте', words: /(?:^|[^а-я])ше[яеию]|декольт/ },
+  };
+  const zoneControls = document.querySelector('.zone-controls');
+  const zoneResults = document.querySelector('#zone-results');
+  const zoneStatus = document.querySelector('[data-zone-status]');
+  zoneControls.hidden = false;
+
+  zoneControls.addEventListener('click', event => {
+    const control = event.target.closest('[data-zone]');
+    if (!control) return;
+    const zone = zones[control.dataset.zone];
+    const matches = menuItems.filter(([, item]) =>
+      item.category !== zone.skip && zone.words.test(normalize(item.n + ' ' + item.d))
+    );
+    for (const button of zoneControls.querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', String(button === control));
+    }
+    const heading = `<h3 class="category-heading" id="zone-results-title">${text(zone.label)}</h3>`;
+    const empty = 'В прайсе нет процедур с этой зоной в описании — спросите врача на консультации.';
+    zoneStatus.textContent = zone.label + '. ' + (matches.length ? procedureCount(matches.length) : empty);
+    zoneResults.innerHTML = heading + (matches.length
+      ? `<div class="zone-scroll" role="region" aria-labelledby="zone-results-title" tabindex="0">
+          <ul class="catalog-items">${matches.map(([id, item]) => itemRow(id, item)).join('')}</ul>
+        </div>`
+      : `<p>${text(empty)}</p>`);
+  });
+
+  const visitTrigger = document.querySelector('[data-open-visit]');
+  const count = visitTrigger.querySelector('[data-count]');
+  const cartStatus = document.querySelector('[data-cart-status]');
+  const cartView = visitPanel.querySelector('[data-cart]');
+  const receiptView = visitPanel.querySelector('[data-receipt-view]');
+  const receipt = receiptView.querySelector('[data-receipt]');
+  const copyStatus = receiptView.querySelector('[data-copy-status]');
+  const primaryConsultation = [...items].find(([, item]) =>
+    item.category === 'konsultacii' && item.n.startsWith('Первичная консультация')
+  );
+  const total = () => [...chosen].reduce((sum, id) => sum + items.get(id).p, 0);
+
+  function updateVisitTrigger() {
+    count.hidden = !chosen.size;
+    count.textContent = chosen.size ? '· ' + chosen.size : '';
+    visitTrigger.setAttribute('aria-label', chosen.size ? 'Ваш визит, ' + procedureCount(chosen.size) : 'Ваш визит');
+  }
+
+  function toggleItem(id) {
+    const item = items.get(id);
+    if (!item) return;
+    if (chosen.has(id)) chosen.delete(id);
+    else chosen.add(id);
+
+    const selected = chosen.has(id);
+    for (const button of document.querySelectorAll('[data-toggle]')) {
+      if (button.dataset.toggle !== id) continue;
+      button.setAttribute('aria-pressed', String(selected));
+      button.textContent = selected ? 'В визите' : 'Добавить к обсуждению';
+      button.setAttribute('aria-label', button.textContent + ': ' + item.n);
+      button.nextElementSibling.hidden = !selected;
+    }
+    updateVisitTrigger();
+    cartStatus.textContent = (selected ? 'Добавлено в визит: ' : 'Убрано из визита: ') + item.n;
+  }
+
+  function showCart() {
+    receiptView.hidden = true;
+    cartView.hidden = false;
+    if (!chosen.size) {
+      cartView.innerHTML = `<div class="cart-empty">
+        <p>В&nbsp;визите пока пусто. Добавьте процедуру из&nbsp;меню — или начните с&nbsp;консультации: врач подберёт план под вашу кожу.</p>
+        ${primaryConsultation
+          ? `<button class="button" type="button" data-add-consultation>Консультация — ${price(primaryConsultation[1].p)}</button>`
+          : ''}
+        <a href="#procedury" data-return-menu>Открыть меню процедур</a>
+      </div>`;
+      return;
+    }
+    cartView.innerHTML = `<ul class="cart-items">${[...chosen].map(id => {
+      const item = items.get(id);
+      return `<li><p>${text(item.n)}</p><strong>${price(item.p)}</strong>
+        <button class="text-button" type="button" data-remove="${escape(id)}" aria-label="Убрать: ${escape(item.n)}">Убрать</button></li>`;
+    }).join('')}</ul>
+      <p class="cart-total"><span>Итого</span><strong>${price(total())}</strong></p>
+      <p class="cart-note">Цена предварительная: план процедур и&nbsp;итоговую стоимость врач подтвердит на&nbsp;консультации.</p>
+      <button class="button" type="button" data-checkout>Оформить визит</button>`;
+  }
+
+  function showReceipt() {
+    const date = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'short', timeStyle: 'short' }).format(new Date());
+    const rule = '──────────────────────';
+    receipt.textContent = [
+      'ЧЕК · ДЕНЬ ДЛЯ СЕБЯ',
+      'YVE · косметология и трихология',
+      'Москва, ул. 1812 года, 8к1',
+      date,
+      rule,
+      ...[...chosen].map(id => items.get(id).n + '\n' + price(items.get(id).p)),
+      rule,
+      'ИТОГО  ' + price(total()),
+      'Инвестиций в себя: +' + chosen.size,
+      '',
+      'Цены предварительные: план процедур врач подтвердит на консультации.',
+    ].join('\n');
+
+    cartView.hidden = true;
+    receiptView.hidden = false;
+    copyStatus.textContent = '';
+    visitPanel.scrollTop = 0;
+    receiptView.querySelector('[data-book]').focus();
+  }
+
+  if (visitPanel.showModal) {
+    visitTrigger.hidden = false;
+    updateVisitTrigger();
+  }
+
+  visitTrigger.addEventListener('click', () => {
+    mobileNav.open = false;
+    showCart();
+    if (!visitPanel.open) visitPanel.showModal();
+  });
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-toggle]');
+    if (button) toggleItem(button.dataset.toggle);
+  });
+
+  cartView.addEventListener('click', event => {
+    const removeButton = event.target.closest('[data-remove]');
+    if (removeButton) {
+      const index = [...cartView.querySelectorAll('[data-remove]')].indexOf(removeButton);
+      toggleItem(removeButton.dataset.remove);
+      showCart();
+      const remaining = cartView.querySelectorAll('[data-remove]');
+      const next = remaining[Math.min(index, remaining.length - 1)] || cartView.querySelector('button, a');
+      next?.focus();
+    } else if (event.target.closest('[data-add-consultation]')) {
+      toggleItem(primaryConsultation[0]);
+      showCart();
+      cartView.querySelector('[data-checkout]').focus();
+    } else if (event.target.closest('[data-checkout]')) {
+      showReceipt();
+    } else if (event.target.closest('[data-return-menu]') && plainClick(event)) {
+      visitPanel.close();
+      menuHeading.focus({ preventScroll: true });
+    }
+  });
+
+  receiptView.querySelector('[data-back-cart]').addEventListener('click', () => {
+    showCart();
+    cartView.querySelector('[data-checkout]')?.focus();
+  });
+
+  receiptView.querySelector('[data-copy]').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(receipt.textContent);
+      copyStatus.textContent = 'Чек скопирован — вставьте его в комментарий к записи.';
+    } catch {
+      copyStatus.textContent = 'Не получилось скопировать. Выделите и скопируйте текст чека вручную.';
+    }
+  });
+})();
