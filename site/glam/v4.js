@@ -226,38 +226,58 @@
     queryInput.focus();
   });
 
+  // Каждая зона открывает весь список процедур из прайса по категориям: целые категории
+  // плюс позиции, где зона названа в описании. Все позиции прайса попадают хотя бы в одну зону.
+  // Это навигация по прайсу, а не назначение: что подойдёт, решает врач.
+  const HAIR = /кож[аи] головы|волосист|(^|\s)волос|hair/;
+  const BODY = /тел[оа]|подмыш|гипергидроз|живот|бедр|ягодиц|спин|ладон/;
   const zones = {
-    hair: { label: 'Волосы', words: /кож[аи] головы|волосист|hair/, skip: 'epilyaciya' },
-    forehead: { label: 'Лоб и межбровье', words: /лоб|межбров|мимич/ },
-    eyes: { label: 'Вокруг глаз', words: /глаз|век[ао]|периорб/ },
-    skin: { label: 'Тон и рельеф кожи', words: /пигмент|тон кожи|ровный тон|(?:^|[^а-я])пор[ыа]|сияни|акне|рубц|рельеф/ },
-    lips: { label: 'Губы', words: /губ/ },
-    oval: { label: 'Овал лица', words: /овал|подбород|лифтинг|smas|подтяж/ },
-    neck: { label: 'Шея и декольте', words: /(?:^|[^а-я])ше[яеию]|декольт/ },
+    hair: { label: 'Волосы и кожа головы', cats: ['trihologiya'], rx: HAIR, skip: ['epilyaciya'] },
+    forehead: { label: 'Лоб и межбровье', cats: ['botulinoterapiya'], not: BODY },
+    eyes: { label: 'Вокруг глаз', rx: /глаз|(^|\s)век|периорб/ },
+    skin: { label: 'Тон и рельеф кожи', cats: ['estetika-lica', 'biorevitalizaciya', 'fototerapiya', 'tulievyj-lazer', 'fotodinamicheskaya-terapiya', 'igolchatyj-rf', 'kompleksy'], not: new RegExp(HAIR.source + '|' + BODY.source) },
+    lips: { label: 'Губы', cats: ['konturnaya-plastika'] },
+    oval: { label: 'Овал лица', cats: ['smas-lifting', 'monopolyarnyj-rf', 'bipolyarnyj-rf', 'kollagenostimulyaciya'], not: BODY },
+    neck: { label: 'Шея и декольте', rx: /(^|[^а-я])ше[яеию]|декольт/ },
+    body: { label: 'Тело', cats: ['epilyaciya'], rx: BODY },
+    drips: { label: 'Капельницы', cats: ['kapelnicy'] },
+    consult: { label: 'Консультации', cats: ['konsultacii'] },
   };
+  const zoneItems = key => {
+    const zone = zones[key];
+    return [...items].filter(([, item]) => {
+      const t = normalize(item.n + ' ' + item.d);
+      if (zone.skip?.includes(item.category)) return false;
+      if (zone.not?.test(t) && !zone.rx?.test(t)) return false;
+      return Boolean(zone.cats?.includes(item.category) || zone.rx?.test(t));
+    });
+  };
+  const zoneRoot = document.querySelector('#zony');
   const zoneControls = document.querySelector('.zone-controls');
   const zoneResults = document.querySelector('#zone-results');
   const zoneStatus = document.querySelector('[data-zone-status]');
   zoneControls.hidden = false;
 
-  zoneControls.addEventListener('click', event => {
+  zoneRoot.addEventListener('click', event => {
     const control = event.target.closest('[data-zone]');
     if (!control) return;
-    const zone = zones[control.dataset.zone];
-    const matches = menuItems.filter(([, item]) =>
-      item.category !== zone.skip && zone.words.test(normalize(item.n + ' ' + item.d))
-    );
-    for (const button of zoneControls.querySelectorAll('button')) {
-      button.setAttribute('aria-pressed', String(button === control));
+    const key = control.dataset.zone, zone = zones[key], matches = zoneItems(key);
+    for (const button of zoneRoot.querySelectorAll('[data-zone]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.zone === key));
     }
-    const heading = `<h3 class="category-heading" id="zone-results-title">${text(zone.label)}</h3>`;
-    const empty = 'В прайсе нет процедур с этой зоной в описании — спросите врача на консультации.';
-    zoneStatus.textContent = zone.label + '. ' + (matches.length ? procedureCount(matches.length) : empty);
-    zoneResults.innerHTML = heading + (matches.length
-      ? `<div class="zone-scroll" role="region" aria-labelledby="zone-results-title" tabindex="0">
-          <ul class="catalog-items">${matches.map(([id, item]) => itemRow(id, item)).join('')}</ul>
-        </div>`
-      : `<p>${text(empty)}</p>`);
+    const groups = new Map();
+    for (const entry of matches) {
+      if (!groups.has(entry[1].category)) groups.set(entry[1].category, []);
+      groups.get(entry[1].category).push(entry);
+    }
+    const title = id => id === seasonId ? 'Программы сезона' : categories.get(id)?.title ?? '';
+    zoneStatus.textContent = zone.label + '. ' + procedureCount(matches.length);
+    zoneResults.innerHTML = `<h3 class="category-heading" id="zone-results-title">${text(zone.label)}</h3>
+      <p class="zone-count">${procedureCount(matches.length)} из прайса</p>
+      <div class="zone-scroll" role="region" aria-labelledby="zone-results-title" tabindex="0">
+        ${[...groups].map(([id, list]) => `<h4 class="zone-cat">${text(title(id))}</h4>
+          <ul class="catalog-items">${list.map(([itemId, item]) => itemRow(itemId, item)).join('')}</ul>`).join('')}
+      </div>`;
   });
 
   const visitTrigger = document.querySelector('[data-open-visit]');

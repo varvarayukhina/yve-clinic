@@ -120,16 +120,13 @@
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-image" src="../img/hero.jpg" width="2200" height="1467" alt="" fetchpriority="high">
-      <div class="wrap grid hero-band">
-        <h1 id="hero-title"><span>Косметология</span> <span>и&nbsp;трихология</span></h1>
-        <div class="hero-copy">
-          <p class="hero-lead">Красота, какой её задумала природа. Врач назначает только то, что нужно именно вам, — и&nbsp;ничего лишнего.</p>
-          <a class="button" href="https://n1676841.yclients.ru/company/1501872/personal/menu?o=" data-book>Записаться на&nbsp;консультацию</a>
-          <p class="consultation-price">Первичная консультация — 40&nbsp;минут, 4&nbsp;000&nbsp;₽</p>
-          <a class="hero-address" href="https://yandex.ru/maps/org/yve_clinic/126425808715/" target="_blank" rel="noopener">ул. 1812 года, 8к1</a>
-        </div>
+    <section class="hero hero-fur" aria-labelledby="hero-title">
+      <div class="wrap hero-stack">
+        <p class="fur-mark" aria-hidden="true">YVE</p>
+        <h1 id="hero-title">Косметология и&nbsp;трихология</h1>
+        <p class="hero-lead">Красота, какой её задумала природа. Врач назначает только то, что нужно именно вам, — и&nbsp;ничего лишнего.</p>
+        <a class="button" href="https://n1676841.yclients.ru/company/1501872/personal/menu?o=" data-book>Записаться на&nbsp;консультацию</a>
+        <p class="consultation-price">Первичная консультация — 40&nbsp;минут, 4&nbsp;000&nbsp;₽ · <a class="hero-address" href="https://yandex.ru/maps/org/yve_clinic/126425808715/" target="_blank" rel="noopener">ул.&nbsp;1812 года, 8к1</a></p>
       </div>
     </section>
 
@@ -196,15 +193,17 @@
             <div class="zone-controls" role="group" aria-label="Зоны консультации" hidden>
               <button type="button" data-zone="hair" data-side="left" style="--y:15.5%;--reach:39%" aria-controls="zone-results" aria-pressed="false">Волосы<span class="leader" aria-hidden="true"></span></button>
               <button type="button" data-zone="forehead" data-side="right" style="--y:30%;--reach:44%" aria-controls="zone-results" aria-pressed="false">Лоб<span class="leader" aria-hidden="true"></span></button>
-              <button type="button" data-zone="eyes" data-side="left" style="--y:46%;--reach:39%" aria-controls="zone-results" aria-pressed="false">Глаза<span class="leader" aria-hidden="true"></span></button>
+              <button type="button" data-zone="eyes" data-side="left" style="--y:47%;--reach:36%" aria-controls="zone-results" aria-pressed="false">Глаза<span class="leader" aria-hidden="true"></span></button>
               <button type="button" data-zone="skin" data-side="right" style="--y:53%;--reach:36%" aria-controls="zone-results" aria-pressed="false">Кожа<span class="leader" aria-hidden="true"></span></button>
               <button type="button" data-zone="lips" data-side="right" style="--y:63%;--reach:44%" aria-controls="zone-results" aria-pressed="false">Губы<span class="leader" aria-hidden="true"></span></button>
               <button type="button" data-zone="oval" data-side="left" style="--y:69%;--reach:42%" aria-controls="zone-results" aria-pressed="false">Овал<span class="leader" aria-hidden="true"></span></button>
               <button type="button" data-zone="neck" data-side="left" style="--y:78%;--reach:43%" aria-controls="zone-results" aria-pressed="false">Шея<span class="leader" aria-hidden="true"></span></button>
+              <button type="button" data-zone="body" data-side="right" style="--y:93%;--reach:30%" aria-controls="zone-results" aria-pressed="false">Тело<span class="leader" aria-hidden="true"></span></button>
             </div>
           </div>
           <div class="zone-copy">
-            <p class="lead">Выберите зону — покажем процедуры, в&nbsp;описании которых она упоминается. Что подойдёт именно вам, врач решит на&nbsp;консультации.</p>
+            <p class="lead">Выберите зону — покажем все процедуры из&nbsp;прайса для неё, по&nbsp;категориям. Что подойдёт именно вам, врач решит на&nbsp;консультации.</p>
+            <p class="zone-more">Ещё: <button type="button" data-zone="drips" aria-pressed="false">Капельницы</button> <button type="button" data-zone="consult" aria-pressed="false">Консультации</button></p>
             <p class="visually-hidden" data-zone-status role="status"></p>
             <div id="zone-results"></div>
           </div>

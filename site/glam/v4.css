@@ -1,13 +1,13 @@
 :root {
   color-scheme: light;
-  --milk: #faf7f0;
+  --milk: #f9f7f2;
   --paper: #fffdf8;
-  --wine: #3d0f22;
-  --muted: #5e444a;
-  --rose: #ead6d7;
-  --rule: #c9b7b3;
-  --edge: #80656d;
-  --action-hover: #541c33;
+  --wine: #2f3122;
+  --muted: #4a4b3d;
+  --rose: #ece5d7;
+  --rule: #cfc8b6;
+  --edge: #8a8a72;
+  --action-hover: #45472f;
   --gutter: 24px;
   --margin: clamp(24px, 5vw, 88px);
   --section: clamp(80px, 7vw, 112px);
@@ -463,14 +463,14 @@ button:disabled { cursor: default; }
 /* ---------- Глубина: первый экран на весь экран, остальной сайт наезжает листом ---------- */
 .hero { position: sticky; inset-block-start: var(--header-height); display: grid; align-items: end; block-size: calc(100svh - var(--header-height)); min-block-size: 560px; overflow: hidden; isolation: isolate; color: var(--paper); }
 .hero-image { position: absolute; inset: 0; z-index: -2; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 55% 42%; }
-.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(28, 10, 16, .86) 0%, rgba(28, 10, 16, .6) 34%, rgba(28, 10, 16, .12) 68%, rgba(28, 10, 16, 0) 100%); }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(30, 31, 20, .86) 0%, rgba(30, 31, 20, .6) 34%, rgba(30, 31, 20, .12) 68%, rgba(30, 31, 20, 0) 100%); }
 .hero-band { align-items: end; padding-block: 0 clamp(36px, 5vw, 72px); }
 .hero h1 { color: var(--paper); font-size: clamp(56px, 6.6vw, 96px); }
 .hero-lead { color: #f6ecee; }
 .hero .consultation-price, .hero .hero-address { color: #ead7dc; }
 .hero .button { background: var(--paper); border-color: var(--paper); color: var(--wine); }
 .hero .button:hover { background: #f1e5e1; border-color: #f1e5e1; }
-.sheet { position: relative; z-index: 1; display: flow-root; padding-block-end: var(--section); background: var(--milk); border-radius: 36px 36px 0 0; box-shadow: 0 -28px 60px -24px rgba(28, 10, 16, .5); }
+.sheet { position: relative; z-index: 1; display: flow-root; padding-block-end: var(--section); background: var(--milk); border-radius: 36px 36px 0 0; box-shadow: 0 -28px 60px -24px rgba(30, 31, 20, .5); }
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
     .hero-image { animation: hero-drift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
@@ -481,14 +481,51 @@ button:disabled { cursor: default; }
 @keyframes hero-sink { to { translate: 0 18%; opacity: .2; } }
 
 /* Карточки направлений приподнимаются, фото внутри приближается */
-.direction img { border-radius: 14px; transition: scale .6s cubic-bezier(.2, .8, .2, 1), box-shadow .6s cubic-bezier(.2, .8, .2, 1); box-shadow: 0 1px 2px rgba(28, 10, 16, .08); }
-.direction:hover img { scale: 1.025; box-shadow: 0 22px 40px -22px rgba(28, 10, 16, .55); }
-.face-map img { border-radius: 18px; box-shadow: 0 40px 70px -40px rgba(28, 10, 16, .55); }
-.founder { border-radius: 36px; margin-inline: clamp(12px, 2vw, 28px); box-shadow: 0 30px 60px -40px rgba(28, 10, 16, .45); }
+.direction img { border-radius: 14px; transition: scale .6s cubic-bezier(.2, .8, .2, 1), box-shadow .6s cubic-bezier(.2, .8, .2, 1); box-shadow: 0 1px 2px rgba(30, 31, 20, .08); }
+.direction:hover img { scale: 1.025; box-shadow: 0 22px 40px -22px rgba(30, 31, 20, .55); }
+.face-map img { border-radius: 18px; box-shadow: 0 40px 70px -40px rgba(30, 31, 20, .55); }
+.founder { border-radius: 36px; margin-inline: clamp(12px, 2vw, 28px); box-shadow: 0 30px 60px -40px rgba(30, 31, 20, .45); }
 @media (max-width: 750px) {
   .hero { min-block-size: 520px; }
   .hero-image { object-position: 46% 58%; }
   .hero h1 { font-size: clamp(40px, 11vw, 52px); }
   .sheet { border-radius: 26px 26px 0 0; }
   .founder { border-radius: 26px; margin-inline: 8px; }
+}
+
+/* ---------- Шапка: YVE из леопардового меха, статично ---------- */
+.hero.hero-fur { align-items: center; background: var(--milk); color: var(--wine); }
+.hero.hero-fur::after { display: none; }
+.hero-stack { display: grid; justify-items: center; gap: 14px; padding-block: 20px 40px; text-align: center; }
+.hero-stack > * { grid-column: 1 / -1; }
+.fur-mark { margin: 0 0 6px; font: 700 clamp(190px, 30vw, 500px)/.8 'Noto Serif Display', Georgia, serif; letter-spacing: -.02em; color: #8a5a2e; background: url(../img/fur-leopard.webp) center 40% / cover; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; user-select: none; }
+.hero.hero-fur h1 { grid-column: 1 / -1; color: var(--wine); font-size: clamp(30px, 3.2vw, 48px); }
+.hero.hero-fur h1 span { display: inline; }
+.hero.hero-fur .hero-lead { max-inline-size: 40ch; color: var(--muted); }
+.hero.hero-fur .button { margin-block-start: 8px; background: var(--wine); border-color: var(--wine); color: var(--paper); }
+.hero.hero-fur .button:hover { background: var(--action-hover); border-color: var(--action-hover); }
+.hero.hero-fur .consultation-price, .hero.hero-fur .hero-address { color: var(--muted); }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-stack { animation: hero-sink linear both; animation-timeline: scroll(root); animation-range: 0 80vh; }
+  }
+}
+
+/* ---------- Зоны: весь прайс по категориям ---------- */
+.zone-more { margin-block-start: 14px; font-size: 16px; color: var(--muted); }
+.zone-more button { margin-inline-end: 6px; padding: 4px 12px; border: 1px solid var(--wine); border-radius: 999px; background: none; color: var(--wine); font: 500 16px inherit; cursor: pointer; }
+.zone-more button:is(:hover, [aria-pressed="true"]) { background: var(--wine); color: var(--paper); }
+.zone-count { margin-block: 4px 8px; font-size: 16px; color: var(--muted); }
+.zone-cat { margin: 20px 0 4px; font-size: 18px; font-weight: 620; letter-spacing: -.02em; }
+.zone-scroll { max-block-size: 520px; }
+
+/* ---------- Программы сезона: карточки в рамке из леопардового меха ---------- */
+.programs { padding: clamp(20px, 2.6vw, 40px); border: clamp(14px, 1.6vw, 22px) solid transparent; border-radius: 30px; background: linear-gradient(var(--rose), var(--rose)) padding-box, url(../img/fur-leopard-m.webp) center / cover border-box; box-shadow: 0 40px 70px -45px rgba(30, 31, 20, .55); }
+.programs > li { gap: 14px; padding: 26px 24px 20px; border: 0; border-radius: 20px; background: var(--paper); box-shadow: 0 18px 30px -24px rgba(30, 31, 20, .45); }
+.programs h3 { font-size: 22px; letter-spacing: -.03em; }
+.program-meta strong { font-size: 32px; font-weight: 620; letter-spacing: -.04em; }
+.program-actions { padding-block-start: 12px; border-block-start: 1px solid var(--rule); }
+@media (max-width: 750px) {
+  .fur-mark { font-size: 44vw; }
+  .programs { padding: 14px; border-width: 12px; border-radius: 24px; }
 }
