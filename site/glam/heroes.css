@@ -106,3 +106,33 @@ h1, p { margin: 0; }
 .d-act { display: grid; justify-items: end; gap: 8px; color: #5a2a3a; }
 .hero-d .bar { z-index: 3; }
 @media (max-width: 760px) { .d-foot { grid-template-columns: 1fr; } .d-act { justify-items: start; } .d-photo { object-fit: cover; object-position: 50% 18%; -webkit-mask: none; mask: none; } }
+
+/* ---------- E. Как реклама духов: кадр во весь экран, YVE в светлой пустоте кадра ---------- */
+.hero-e { display: grid; grid-template-columns: 1fr 1fr; align-items: center; color: #2a1a14; background: #f6ead9; }
+.hero-e picture { position: absolute; inset: 0; z-index: -2; }
+.e-photo { width: 100%; height: 100%; object-fit: cover; object-position: 15% 50%; animation: e-push 20s cubic-bezier(.2, .6, .2, 1) both; }
+@keyframes e-push { from { scale: 1.08; } to { scale: 1; } }
+.e-copy { grid-column: 2; display: grid; justify-items: center; gap: 18px; padding: 110px clamp(20px, 4vw, 56px) 56px; text-align: center; }
+.e-mark { display: block; font: 500 clamp(110px, 12.5vw, 220px)/.85 'Noto Serif Display', Georgia, serif; letter-spacing: .26em; margin-right: -.26em; color: #2a1a14; }
+.e-line { font: 500 clamp(16px, 1.25vw, 19px)/1.4 'Onest', sans-serif; letter-spacing: .3em; text-transform: uppercase; color: #2a1a14; }
+.e-sub { max-width: 22em; font: 400 clamp(21px, 1.9vw, 28px)/1.3 'Noto Serif Display', Georgia, serif; color: #2a1a14; }
+.e-meta { font-size: 16px; letter-spacing: .14em; text-transform: uppercase; color: #4a352a; }
+.btn-ghost { background: transparent; color: #2a1a14; box-shadow: inset 0 0 0 1px #2a1a14; }
+.btn-ghost:hover { background: #2a1a14; color: #faf3ea; }
+.hero-e .bar { justify-content: flex-end; }
+.e-copy > * { animation: e-in 1.6s cubic-bezier(.2, .7, .2, 1) both; }
+.e-copy > :nth-child(2) { animation-delay: .5s; }
+.e-copy > :nth-child(3) { animation-delay: .8s; }
+.e-copy > :nth-child(4) { animation-delay: 1.05s; }
+.e-copy > :nth-child(5) { animation-delay: 1.25s; }
+@keyframes e-in { from { opacity: 0; translate: 0 14px; filter: blur(6px); } }
+@media (max-width: 760px) {
+  .hero-e { grid-template-columns: 1fr; align-items: start; }
+  .e-copy { grid-column: 1; gap: 10px; padding: 84px 20px 24px; }
+  .e-sub, .e-meta { display: none; }
+  .e-copy .btn { position: absolute; left: 50%; bottom: 76px; translate: -50% 0; background: #faf3ea; white-space: nowrap; }
+  .e-photo { object-position: 50% 100%; }
+  .e-mark { font-size: 26vw; letter-spacing: .2em; margin-right: -.2em; }
+  .e-line { letter-spacing: .18em; }
+  .e-sub { font-size: 20px; }
+}

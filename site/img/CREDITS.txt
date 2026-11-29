@@ -10,3 +10,5 @@ place-*.jpg — фото клиники из карточки на Яндекс 
 
 fur-leopard*.webp — «Leopard coat 1960-70 (3).jpg», автор Libricool, Wikimedia Commons, общественное достояние: https://commons.wikimedia.org/wiki/File:Leopard_coat_1960-70_(3).jpg
 face.webp — Unsplash, «A woman with auburn hair and freckles against a beige background», https://unsplash.com/photos/woman-with-auburn-hair-and-freckles-FODRyogbNU0 (Unsplash License)
+nature-hero*.webp — Unsplash, «woman walking along a white aster flower field», images.unsplash.com/photo-1578220375772-9a71d4d2ff82 (Unsplash License)
+gen-*.webp — сгенерированы через Codex (image_gen, gpt-image) 29.11.2026 как временные кадры настроения; заменить на съёмку клиники
