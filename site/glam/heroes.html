@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>YVE — три первых экрана на выбор</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="../assets/fonts/faces.css">
+<link rel="stylesheet" href="heroes.css">
+</head>
+<body>
+<nav class="pick" aria-label="Первые экраны"><a href="#a">A&nbsp;Лицо</a><a href="#b">B&nbsp;Мех</a><a href="#c">C&nbsp;Направления</a></nav>
+
+<!-- A. Лицо-интерфейс: как Overlay — заголовок по центру, лицо без рамки, выноски к зонам -->
+<section class="hero hero-a" id="a" aria-labelledby="a-title">
+  <header class="bar"><b class="mark">YVE</b><a class="btn" href="https://n1676841.yclients.ru/company/1501872/personal/menu?o=" target="_blank" rel="noopener">Записаться</a></header>
+  <h1 id="a-title">Косметология и&nbsp;трихология</h1>
+  <p class="a-hint">Нажмите на&nbsp;точку&nbsp;— покажем процедуры и&nbsp;цены</p>
+  <div class="stage">
+    <svg class="orbit" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="500" cy="150" rx="497" ry="147"/></svg>
+    <div class="face">
+      <img src="../img/face.webp" alt="Девушка анфас, отмечены зоны лица" width="1400" height="2100">
+      <div class="zones" role="group" aria-label="Зоны лица">
+        <button type="button" data-zone="hair" class="l" style="--x:46%;--y:9%">Волосы</button>
+        <button type="button" data-zone="forehead" class="r" style="--x:52%;--y:27%">Лоб</button>
+        <button type="button" data-zone="eyes" class="l" style="--x:36%;--y:44%">Глаза</button>
+        <button type="button" data-zone="skin" class="r" style="--x:68%;--y:53%">Кожа</button>
+        <button type="button" data-zone="lips" class="r" style="--x:51%;--y:63%">Губы</button>
+        <button type="button" data-zone="oval" class="l" style="--x:30%;--y:62%">Овал</button>
+        <button type="button" data-zone="neck" class="l" style="--x:46%;--y:80%">Шея</button>
+      </div>
+    </div>
+  </div>
+  <div class="a-foot"><a class="btn btn-dark" href="https://n1676841.yclients.ru/company/1501872/personal/menu?o=" target="_blank" rel="noopener">Записаться на&nbsp;консультацию</a><span>40&nbsp;минут · 4&nbsp;000&nbsp;₽</span></div>
+  <div class="sheet" hidden aria-live="polite"><button class="x" type="button" aria-label="Закрыть">×</button><div class="sheet-body"></div></div>
+</section>
+
+<!-- B. Буквы из меха: сквозь YVE видно живой мех, его можно гладить -->
+<section class="hero hero-b" id="b" aria-labelledby="b-title">
+  <canvas class="fur" aria-hidden="true"></canvas>
+  <div class="knock" aria-hidden="true"><span>YVE</span></div>
+  <header class="bar"><b class="mark">YVE</b><a class="btn" href="https://n1676841.yclients.ru/company/1501872/personal/menu?o=" target="_blank" rel="noopener">Записаться</a></header>
+  <h1 class="visually-hidden" id="b-title">YVE — клиника косметологии и трихологии в Москве</h1>
+  <p class="fur-hint">Погладьте буквы</p>
+  <div class="b-foot">
+    <p>Косметология и&nbsp;трихология · Москва, ул.&nbsp;1812&nbsp;года, 8к1</p>
+    <a class="btn btn-dark" href="https://n1676841.yclients.ru/company/1501872/personal/menu?o=" target="_blank" rel="noopener">Записаться на&nbsp;консультацию</a>
+  </div>
+</section>
+
+<!-- C. Направления: фото во весь экран меняется под строкой, на которую навели -->
+<section class="hero hero-c" id="c" aria-labelledby="c-title">
+  <div class="c-photos" aria-hidden="true">
+    <img src="../img/dir-inject.jpg" alt="" class="on"><img src="../img/dir-device.jpg" alt=""><img src="../img/dir-care.jpg" alt=""><img src="../img/dir-hair.jpg" alt=""><img src="../img/dir-iv.jpg" alt=""><img src="../img/dir-laser.jpg" alt="">
+  </div>
+  <header class="bar"><b class="mark">YVE</b><a class="btn btn-light" href="https://n1676841.yclients.ru/company/1501872/personal/menu?o=" target="_blank" rel="noopener">Записаться</a></header>
+  <div class="c-body">
+    <h1 id="c-title">Косметология и&nbsp;трихология</h1>
+    <ul class="c-list">
+      <li><a href="../uslugi.html#botulinoterapiya" class="on" data-cats="botulinoterapiya konturnaya-plastika biorevitalizaciya kollagenostimulyaciya">Инъекции<small></small></a></li>
+      <li><a href="../uslugi.html#tulievyj-lazer" data-cats="tulievyj-lazer smas-lifting igolchatyj-rf bipolyarnyj-rf monopolyarnyj-rf fototerapiya fotodinamicheskaya-terapiya">Аппараты<small></small></a></li>
+      <li><a href="../uslugi.html#estetika-lica" data-cats="estetika-lica">Уход за&nbsp;лицом<small></small></a></li>
+      <li><a href="../uslugi.html#trihologiya" data-cats="trihologiya">Волосы<small></small></a></li>
+      <li><a href="../uslugi.html#kapelnicy" data-cats="kapelnicy">Капельницы<small></small></a></li>
+      <li><a href="../uslugi.html#epilyaciya" data-cats="epilyaciya">Эпиляция<small></small></a></li>
+    </ul>
+    <p class="c-note">Первичная консультация — 40&nbsp;минут, 4&nbsp;000&nbsp;₽</p>
+  </div>
+</section>
+
+<script src="../assets/services.js"></script>
+<script src="heroes.js"></script>
+<script src="fur.js"></script>
+</body>
+</html>
