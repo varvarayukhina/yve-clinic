@@ -459,3 +459,36 @@ button:disabled { cursor: default; }
   .panel-header, .panel-content { padding: 16px 20px; }
   .booking-alternative { padding-inline: 20px; }
 }
+
+/* ---------- Глубина: первый экран на весь экран, остальной сайт наезжает листом ---------- */
+.hero { position: sticky; inset-block-start: var(--header-height); display: grid; align-items: end; block-size: calc(100svh - var(--header-height)); min-block-size: 560px; overflow: hidden; isolation: isolate; color: var(--paper); }
+.hero-image { position: absolute; inset: 0; z-index: -2; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 55% 42%; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(28, 10, 16, .86) 0%, rgba(28, 10, 16, .6) 34%, rgba(28, 10, 16, .12) 68%, rgba(28, 10, 16, 0) 100%); }
+.hero-band { align-items: end; padding-block: 0 clamp(36px, 5vw, 72px); }
+.hero h1 { color: var(--paper); font-size: clamp(56px, 6.6vw, 96px); }
+.hero-lead { color: #f6ecee; }
+.hero .consultation-price, .hero .hero-address { color: #ead7dc; }
+.hero .button { background: var(--paper); border-color: var(--paper); color: var(--wine); }
+.hero .button:hover { background: #f1e5e1; border-color: #f1e5e1; }
+.sheet { position: relative; z-index: 1; display: flow-root; padding-block-end: var(--section); background: var(--milk); border-radius: 36px 36px 0 0; box-shadow: 0 -28px 60px -24px rgba(28, 10, 16, .5); }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-image { animation: hero-drift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+    .hero-band { animation: hero-sink linear both; animation-timeline: scroll(root); animation-range: 0 80vh; }
+  }
+}
+@keyframes hero-drift { from { scale: 1.12; } to { scale: 1; translate: 0 6%; } }
+@keyframes hero-sink { to { translate: 0 18%; opacity: .2; } }
+
+/* Карточки направлений приподнимаются, фото внутри приближается */
+.direction img { border-radius: 14px; transition: scale .6s cubic-bezier(.2, .8, .2, 1), box-shadow .6s cubic-bezier(.2, .8, .2, 1); box-shadow: 0 1px 2px rgba(28, 10, 16, .08); }
+.direction:hover img { scale: 1.025; box-shadow: 0 22px 40px -22px rgba(28, 10, 16, .55); }
+.face-map img { border-radius: 18px; box-shadow: 0 40px 70px -40px rgba(28, 10, 16, .55); }
+.founder { border-radius: 36px; margin-inline: clamp(12px, 2vw, 28px); box-shadow: 0 30px 60px -40px rgba(28, 10, 16, .45); }
+@media (max-width: 750px) {
+  .hero { min-block-size: 520px; }
+  .hero-image { object-position: 46% 58%; }
+  .hero h1 { font-size: clamp(40px, 11vw, 52px); }
+  .sheet { border-radius: 26px 26px 0 0; }
+  .founder { border-radius: 26px; margin-inline: 8px; }
+}
