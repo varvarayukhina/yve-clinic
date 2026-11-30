@@ -426,17 +426,8 @@ button:disabled { cursor: default; }
   .direction img { aspect-ratio: 1.4; margin-block-end: 2px; }
   .direction { gap: 5px; }
   .zones-grid { gap: 20px; }
-  .face-map img { inline-size: min(100%, 320px); max-block-size: 410px; object-fit: cover; object-position: center 38%; }
-  .zone-controls { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--gutter); margin-block-start: 12px; }
-  .zone-controls button, .zone-controls [data-side="right"] {
-    position: static;
-    transform: none;
-    inline-size: 100%;
-    flex-direction: row;
-    min-block-size: 46px;
-    border-block-end: 1px solid var(--rule);
-  }
-  .leader { display: none; }
+  .face-map img { inline-size: 60%; }
+  .zone-controls button { gap: 6px; min-block-size: 34px; }
   .zone-copy { padding: 0; }
   .zone-scroll { max-block-size: none; }
   .founder { padding-block: 48px; }
