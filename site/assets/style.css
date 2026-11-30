@@ -665,3 +665,9 @@ html[data-v="2"] .header.on-hero .btn { background: var(--btn-bg); border-color:
   .qa::details-content { transition: none; }
   @view-transition { navigation: none; }
 }
+
+/* Две основательницы в блоке «Врачи» */
+.doc-person .h3 { margin: 28px 0 0; font: 400 var(--h3)/1.15 var(--big); letter-spacing: -.01em; }
+.doc-person .role { margin-top: 6px; }
+.doc-person .facts { margin-top: 18px; }
+.doc-person + .doc-person { margin-top: 32px; padding-top: 4px; border-top: 1px solid var(--line); }

@@ -176,12 +176,7 @@ const header = document.querySelector('.header');
 const hero = document.querySelector('.hero');
 if (hero) new IntersectionObserver(([e]) => header.classList.toggle('on-hero', e.isIntersecting), { rootMargin: '-76px 0px 0px 0px' }).observe(hero);
 
-/* Направления на главной: «от … ₽» из прайса */
-document.querySelectorAll('.dir').forEach(li => {
-  const dir = DIRS.find(d => d.name === li.querySelector('h3').textContent);
-  const items = (dir?.cats || []).flatMap(id => byId[id]?.items || []).filter(i => !isAddon(i));
-  if (items.length) li.querySelector('.price').textContent = 'от ' + rub(Math.min(...items.map(i => i.p)));
-});
+/* Цены на главной не показываем (решение клиники 30.11.2026) — они в каталоге uslugi.html */
 
 /* Версия 2 первого экрана: активное направление крупнее, фото и описание меняются; сами по себе — каждые 3,5 с, пока посетитель не взаимодействует */
 const hl = document.querySelector('.hero-list');
@@ -206,7 +201,7 @@ if (hl) {
 /* Программы сезона на главной */
 document.querySelectorAll('.offer-list[data-cat]').forEach(ul => {
   ul.innerHTML = (byId[ul.dataset.cat]?.items || []).map(i =>
-    `<li class="offer"><div><h3>${esc(i.n)}</h3><p>${esc(i.d)}</p></div><div class="price">${rub(i.p)}<small>${esc(i.t)}</small><a class="link" href="${CONFIG.booking}" data-book data-svc="${esc(i.n)}">Записаться<span class="visually-hidden">: ${esc(i.n)}</span></a></div></li>`).join('');
+    `<li class="offer"><div><h3>${esc(i.n)}</h3><p>${esc(i.d)}</p></div><div class="price"><small>${esc(i.t)}</small><a class="link" href="${CONFIG.booking}" data-book data-svc="${esc(i.n)}">Записаться<span class="visually-hidden">: ${esc(i.n)}</span></a></div></li>`).join('');
 });
 
 /* ---------- Каталог: «Подобрать процедуру» (карточки) и «Все цены» (полный прайс) ---------- */
