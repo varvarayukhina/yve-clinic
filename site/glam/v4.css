@@ -588,3 +588,6 @@ button:disabled { cursor: default; }
 .section-note { max-inline-size: 46ch; margin-block: -8px 32px; font-size: 20px; line-height: 1.5; color: var(--muted); }
 .menu-top .section-note { margin-block: 14px 0; }
 .hero.hero-leo .hero-lead { font-size: clamp(19px, 1.6vw, 23px); }
+
+/* ---------- Фото основательницы ---------- */
+.founder-photo { inline-size: min(100%, 440px); block-size: auto; margin-block-start: 28px; border-radius: 24px; box-shadow: 0 34px 60px -40px rgba(30, 31, 20, .55); }
