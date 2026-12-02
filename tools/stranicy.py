@@ -79,7 +79,7 @@ def related_section(slug: str, titles: dict[str, str]) -> str:
     if slug not in RELATED:
         return ""
     h, pages = RELATED[slug]
-    links = "".join(f'<li><a class="link" href="{p}.html">{typo(titles[p])}</a></li>' for p in pages)
+    links = "".join(f'<li><a class="link" href="{p}.html">{typo(titles[p])}</a></li>' for p in pages if p in titles)
     return f'\n    <section id="eshche">\n      <h2>{h}</h2>\n      <ul class="dev-more">{links}</ul>\n    </section>'
 
 

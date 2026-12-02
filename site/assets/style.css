@@ -574,8 +574,8 @@ button.link { padding: 0; border: 0; background: none; font: inherit; color: inh
 @media (max-width: 600px) { .page-head h1 { font-size: clamp(32px, 9.4vw, 44px); } }
 
 /* Страница аппарата: проблема → схема → удобство */
-.dev-pains { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-@media (max-width: 600px) { .dev-pains { grid-template-columns: 1fr; } }
+.doc .dev-pains { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .doc .dev-pains { grid-template-columns: 1fr; } }
 .doc .dev-pains li { margin: 0; padding: 18px 20px; border-radius: 16px; background: var(--surface); font-size: 18px; line-height: 1.45; }
 .doc .dev-steps { counter-reset: st; list-style: none; padding: 0; margin-top: 24px; }
 .doc .dev-steps li { counter-increment: st; position: relative; padding-left: 48px; margin: 0; }
