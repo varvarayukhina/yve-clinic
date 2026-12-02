@@ -201,6 +201,10 @@ const CARD = {
   'head-spa': i => /^Дополнительно/.test(i.n) ? null : 'Head SPA',
   'tulievyj-lazer': i => /^Сыворотка/.test(i.n) ? null : /^Волосы/.test(i.n) ? 'Тулиевый лазер для кожи головы' : 'Тулиевый лазер для лица и тела',
 };
+// Страницы аппаратов (генерирует tools/apparaty.py): ссылка «Об аппарате» в прайсе
+const DEVICE_PAGE = { fototerapiya: 'lumecca', 'bipolyarnyj-rf': 'forma', epilyaciya: 'diolaze-xl', 'tulievyj-lazer': 'lasemd-ultra',
+  'igolchatyj-rf': 'vivace', 'smas-lifting': 'ultraformer-mpt', 'monopolyarnyj-rf': 'volnewmer', 'fotodinamicheskaya-terapiya': 'revixan' };
+const deviceLink = id => DEVICE_PAGE[id] ? `<a class="link dev-link" href="apparat-${DEVICE_PAGE[id]}.html">Об аппарате</a>` : '';
 const CARD_TITLE = { epilyaciya: 'Лазерная эпиляция', 'konturnaya-plastika': 'Контурная пластика губ' };
 // Фильтры по запросу — навигация по текстам прайса, а не назначение процедуры
 const NEEDS = [
@@ -256,7 +260,7 @@ if (cardsEl && list) {
       const f = c.feat, serumNote = c.items.some(i => i.d.startsWith(SERUM)) && c.addons.length;
       return `
       <article class="pcard" data-c="${cards.indexOf(c)}"${c.anchor ? ` data-anchor="${c.anchor}"` : ''}>
-        <h3>${esc(c.title)}</h3>${c.sub ? `<p class="pc-sub">${esc(c.sub)}</p>` : ''}
+        <h3>${esc(c.title)}</h3>${c.sub ? `<p class="pc-sub">${esc(c.sub)} ${deviceLink(c.cat.id)}</p>` : ''}
         ${desc(f) ? `<p class="pc-req">${esc(desc(f))}</p>` : ''}
         <ul class="pc-hits"></ul>
         <div class="pc-price">${c.items.length > 1 ? `<span>${esc(f.n)}, ${esc(f.t)}</span>` : `<span>${esc(f.t)}</span>`}<b>${rub(f.p)}</b></div>
@@ -283,7 +287,7 @@ if (cardsEl && list) {
       const serum = Math.min(...c.items.filter(i => i.n.startsWith('Сыворотка')).map(i => i.p));
       return `
       <section class="cat" data-anchor="${c.id}" aria-labelledby="h-${c.id}">
-        <div class="cat-title"><h3 id="h-${c.id}">${esc(base)}${dev ? ` <small>${esc(dev)}</small>` : ''}</h3><span>${services(c.items.length)}</span></div>
+        <div class="cat-title"><h3 id="h-${c.id}">${esc(base)}${dev ? ` <small>${esc(dev)}</small>` : ''}</h3><span>${services(c.items.length)}</span>${deviceLink(c.id)}</div>
         <ul class="svc-list">${c.items.map(i => {
           const extra = i.d.startsWith(SERUM) && Number.isFinite(serum);
           return `

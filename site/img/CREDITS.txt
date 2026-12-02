@@ -9,3 +9,7 @@ dir-laser.jpg  https://images.unsplash.com/photo-1689400268913-be2e6e884ef8
 place-*.jpg — фото клиники из карточки на Яндекс Картах (https://yandex.ru/maps/org/yve_clinic/126425808715/gallery/). Перед запуском взять у клиники оригиналы.
 
 founder.webp — фото от клиники (прислала Варвара 30.11.2026)
+apparaty/*.webp — фото аппаратов с сайтов производителей и дистрибьюторов; перед запуском получить разрешение или заменить своими снимками:
+  lumecca.webp — inmodemd.com (Lumecca Peak); forma.webp — inmodemd.com; diolaze-xl.webp — invasive.ru (ООО «КИТ МЕД»);
+  lasemd-ultra.webp — cynosure.com; vivace.webp — shenb.com; ultraformer-mpt.webp — cartessaaesthetics.com;
+  volnewmer.webp — classys.com (кадр без логотипа); revixan.webp — revixan.ru (REVIXAN MIDI PLUS)
