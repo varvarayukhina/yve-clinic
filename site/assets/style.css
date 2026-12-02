@@ -573,3 +573,4 @@ button.link { padding: 0; border: 0; background: none; font: inherit; color: inh
 .dev-link { font-size: 16px; font-weight: 500; white-space: nowrap; }
 .pc-sub .dev-link { margin-left: 8px; }
 .doc section p + p { margin-top: 12px; }
+@media (max-width: 600px) { .page-head h1 { font-size: clamp(32px, 9.4vw, 44px); } }
