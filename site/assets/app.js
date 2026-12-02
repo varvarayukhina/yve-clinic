@@ -182,7 +182,7 @@ if (hero) new IntersectionObserver(([e]) => header.classList.toggle('on-hero', e
 /* Программы сезона на главной */
 document.querySelectorAll('.offer-list[data-cat]').forEach(ul => {
   ul.innerHTML = (byId[ul.dataset.cat]?.items || []).map(i =>
-    `<li class="offer"><div><h3>${esc(i.n)}</h3><p>${esc(i.d)}</p></div><div class="price"><small>${esc(i.t)}</small><a class="link" href="${CONFIG.booking}" data-book data-svc="${esc(i.n)}">Записаться<span class="visually-hidden">: ${esc(i.n)}</span></a></div></li>`).join('');
+    `<li class="offer"><h3>${esc(i.n)}</h3><p>${esc(i.d)}</p><div class="offer-act"><span>${esc(i.t)}</span><a class="link" href="${CONFIG.booking}" data-book data-svc="${esc(i.n)}">Записаться<span class="visually-hidden">: ${esc(i.n)}</span></a></div></li>`).join('');
 });
 
 /* ---------- Каталог: «Подобрать процедуру» (карточки) и «Все цены» (полный прайс) ---------- */
@@ -408,20 +408,6 @@ if (find) {
   });
 }
 
-/* ---------- Появление блоков при прокрутке ---------- */
-const reveal = new IntersectionObserver(entries => entries.forEach(e => {
-  if (!e.isIntersecting) return;
-  e.target.classList.add('in');
-  reveal.unobserve(e.target);
-}), { rootMargin: '0px 0px -12% 0px' });
-const groups = ['.dir-card', '.offer', '.step', '.facts > *', '.contacts dl > div', '.svc', '.doc section'];
-groups.forEach(sel => document.querySelectorAll(sel).forEach(el => {
-  el.classList.add('rv');
-  el.style.setProperty('--i', [...el.parentElement.children].indexOf(el) % 8);
-}));
-document.querySelectorAll('.band .h2, .lead, .cat-title, .contacts-actions, .doctor .role, .offer-foot, .catalog-note, .dark > .wrap > .btn')
-  .forEach(el => el.classList.add('rv'));
-document.querySelectorAll('.rv').forEach(el => reveal.observe(el));
 
 /* ---------- Шапка уезжает при прокрутке вниз и возвращается при прокрутке вверх ---------- */
 let lastY = scrollY;
