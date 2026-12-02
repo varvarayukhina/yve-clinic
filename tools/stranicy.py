@@ -4,6 +4,7 @@
 - страницы аппаратов site/apparat-*.html и site/apparaty.html — тексты в tools/apparaty.py;
 - на каждой странице таблица цен из прайса;
 - в services.js каждой услуге проставляется "pg" — страница, на которую ведёт карточка в прайсе;
+- в llms.txt — список страниц;
 - в uslugi.html между <!-- prices --> и <!-- /prices --> — весь прайс обычным HTML, чтобы его видели
   поисковики и ИИ-ассистенты без JavaScript (скрипт потом рисует каталог поверх).
 
@@ -126,6 +127,15 @@ def main() -> None:
     if n != 1:
         sys.exit("В uslugi.html нет пары меток <!-- prices --> … <!-- /prices -->")
     (SITE / "uslugi.html").write_text(u)
+
+    # Список страниц для ИИ-ассистентов
+    lines = ["## Процедуры", ""] + [f"- [{t['title']}]({s}.html): {t['short']}" for s, t in texts.items()]
+    lines += ["", "## Аппараты", ""] + [f"- [{d['title']}](apparat-{d['slug']}.html): {d['short']}" for d in DEVICES]
+    llms = (SITE / "llms.txt").read_text()
+    llms, n = re.subn(r"(<!-- pages[^>]*-->).*?(<!-- /pages -->)", lambda m: m.group(1) + "\n" + "\n".join(lines) + "\n" + m.group(2), llms, flags=re.S)
+    if n != 1:
+        sys.exit("В llms.txt нет пары меток <!-- pages … --> … <!-- /pages -->")
+    (SITE / "llms.txt").write_text(llms)
 
     total = sum(len(c["items"]) for c in catalog)
     placed = sum(len(v) for v in by_page.values())
