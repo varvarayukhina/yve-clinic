@@ -194,7 +194,9 @@ button.link { padding: 0; border: 0; background: none; font: inherit; color: inh
   @keyframes open-band { from { clip-path: inset(0 4% 0 4% round 32px); } to { clip-path: inset(0 0 0 0 round 0); } }
 }
 /* ---------- Направления ---------- */
-.dirs-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26em); gap: 24px 64px; align-items: end; margin-bottom: clamp(28px, 4vw, 44px); }
+.dirs-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 64px; align-items: end; margin-bottom: clamp(28px, 4vw, 44px); }
+.dirs-note { margin-top: 16px; }
+.dirs-all { font-size: 18px; font-weight: 500; white-space: nowrap; }
 .dir-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
 .dir-card a { display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 24px; background: var(--card); border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: box-shadow .5s var(--ease-out), translate .5s var(--ease-out); }
 .dir-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; transition: scale .8s var(--ease-out); }
