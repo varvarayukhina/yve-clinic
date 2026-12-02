@@ -43,7 +43,7 @@
   --h3: clamp(24px, 2.4vw, 30px);
   --gutter: clamp(16px, 4vw, 56px);
   --max: 1360px;
-  --warn-h: 44px;
+  --warn-h: 0px; /* плашка противопоказаний больше не закреплена внизу экрана */
   --ease: cubic-bezier(.22, .61, .36, 1);
   --ease-out: cubic-bezier(.16, 1, .3, 1);
   color-scheme: light;
@@ -318,12 +318,8 @@ button.link { padding: 0; border: 0; background: none; font: inherit; color: inh
   .footer-grid { grid-template-columns: 1fr; }
 }
 /* ч. 7 ст. 24 ФЗ «О рекламе»: предупреждение всегда на экране, ≥5 % площади */
-.warning {
-  position: fixed; inset: auto 0 0; z-index: 30; min-height: var(--warn-h);
-  display: flex; align-items: center; justify-content: center; padding: 8px 16px; text-align: center;
-  background: var(--deep-bg); color: var(--deep-ink); border-top: 1px solid var(--deep-line);
-  font: 600 clamp(13px, 1.25vw, 17px)/1.2 var(--body); letter-spacing: .03em;
-}
+/* В подвале, последней строкой (решение Варвары 02.12.2026) */
+.warning { margin: 24px 0 0; color: var(--deep-ink); font: 600 17px/1.4 var(--body); }
 /* ---------- Переключатель версий первого экрана ---------- */
 .themes {
   position: fixed; left: 12px; bottom: calc(var(--warn-h) + 12px); z-index: 40;
@@ -588,9 +584,17 @@ html:not(.no-intro) .hero h1 > span:nth-child(2) > span { --d: 2.05s; }
 .dir a:hover .price { translate: none; }
 .dir-arrow { display: block; grid-area: arrow; transition: translate .5s var(--ease-out); }
 .dir a:hover .dir-arrow { translate: 8px 0; }
+/* Иконка направления в тёмном оливковом круге — опора для глаза в светлом списке */
+.dir a { grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: "ico name price arrow" "ico desc price arrow"; column-gap: clamp(20px, 2.6vw, 40px); }
+.dir-ico { grid-area: ico; align-self: center; display: grid; place-items: center; inline-size: clamp(64px, 5.4vw, 84px); aspect-ratio: 1; border-radius: 50%; background: var(--btn-bg); color: var(--btn-fg); transition: background-color .3s var(--ease), scale .5s var(--ease-out); }
+.dir-ico svg { inline-size: 46%; block-size: auto; }
+.dir a:hover .dir-ico { background: var(--btn-hover); scale: 1.06; }
+.dir-arrow { stroke-width: 2; }
 @media (max-width: 760px) {
-  .dir a { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name name" "desc desc" "price arrow"; padding-right: 0; }
+  .dir a { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "ico name arrow" "desc desc desc" "price price price"; padding-right: 0; }
+  .dir .price:empty { display: none; }
   .dir h3 { font-size: clamp(26px, 7vw, 34px); }
+  .dir-ico { inline-size: 52px; }
 }
 /* ---------- Версия 2 первого экрана: список направлений как у Lanserhof ---------- */
 .hero-list { display: none; }
@@ -671,3 +675,19 @@ html[data-v="2"] .header.on-hero .btn { background: var(--btn-bg); border-color:
 .doc-person .role { margin-top: 6px; }
 .doc-person .facts { margin-top: 18px; }
 .doc-person + .doc-person { margin-top: 32px; padding-top: 4px; border-top: 1px solid var(--line); }
+
+/* ---------- Head SPA ---------- */
+.headspa { background: var(--surface); }
+.headspa-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(40px, 6vw, 96px); align-items: start; }
+.headspa-intro .lead { margin-top: 20px; }
+.headspa-who { margin-top: 16px; font-size: 17px; font-weight: 600; }
+.headspa-act { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 32px; }
+.headspa-facts { margin: 0; border-top: 1px solid var(--ink); }
+.headspa-facts > div { display: grid; grid-template-columns: minmax(0, 12em) minmax(0, 1fr); gap: 8px 32px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.headspa-facts dt { font-weight: 600; font-size: 17px; }
+.headspa-facts dd { margin: 0; font-size: 17px; line-height: 1.6; }
+.headspa-facts b { font-weight: 600; }
+@media (max-width: 860px) {
+  .headspa-grid { grid-template-columns: 1fr; }
+  .headspa-facts > div { grid-template-columns: 1fr; }
+}
