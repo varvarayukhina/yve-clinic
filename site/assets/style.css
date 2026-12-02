@@ -595,3 +595,6 @@ button.link { padding: 0; border: 0; background: none; font: inherit; color: inh
 .doc .dev-more li + li { margin-top: 0; }
 #catalog-list .cat > .cat-title h2 { font-size: clamp(26px, 2.4vw, 34px); line-height: 1.1; }
 .svc h3 a, .svc h4 a { color: inherit; }
+#voprosy h3 { margin: 28px 0 0; font: 600 clamp(19px, 1.6vw, 21px)/1.35 var(--body); letter-spacing: 0; }
+#voprosy h3:first-of-type { margin-top: 0; }
+#voprosy h3 + p { margin-top: 8px; max-width: 46em; }

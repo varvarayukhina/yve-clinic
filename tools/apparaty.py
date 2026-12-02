@@ -50,7 +50,12 @@ def frame(title: str, desc: str) -> tuple[str, str]:
 
 def article(d: dict, crumb: tuple[str, str], img: str = "", extra: str = "") -> str:
     """Страница-статья: проблема → как работает → почему удобно → как проходит → после → кому нельзя → extra (цены)."""
-    head, foot = frame(f"{d['title']} — клиника YVE в Москве", d["lead"])
+    head, foot = frame(f"{d['title']} в Москве — цены, как проходит, противопоказания | клиника YVE",
+                       f"{d['short']}. Как проходит процедура, кому подходит, противопоказания и цены в клинике YVE в Москве.")
+    if d.get("faq"):
+        ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": x["a"]}} for x in d["faq"]]}
+        head = head.replace("</head>", '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>\n</head>", 1)
     sec = lambda sid, h, body: f'\n    <section id="{sid}">\n      <h2>{h}</h2>\n      {body}\n    </section>'
     ol = lambda items: '<ol class="dev-steps">' + "".join(f"<li>{typo(x)}</li>" for x in items) + "</ol>"
     perks = f'<div class="dev-perks">{ul(d["perks"])}{img}</div>' if img else ul(d["perks"])
@@ -66,6 +71,7 @@ def article(d: dict, crumb: tuple[str, str], img: str = "", extra: str = "") -> 
         + sec("kak-prohodit", "Как проходит процедура", ol(d["how"]) + (f'<p class="dev-note">{typo(d["course"])}</p>' if d.get("course") else ""))
         + sec("posle", "После", ul(d["after"]))
         + sec("komu-nelzya", "Кому нельзя", ul(d["contra"]))
+        + (sec("voprosy", "Вопросы и ответы", "".join(f'<h3>{typo(html.escape(x["q"]))}</h3><p>{typo(html.escape(x["a"]))}</p>' for x in d["faq"])) if d.get("faq") else "")
         + extra
         + f'\n    <div class="dev-cta"><a class="btn btn-solid" href="{BOOK}" data-book>Записаться на&nbsp;консультацию</a></div>\n  </div>\n'
     )
