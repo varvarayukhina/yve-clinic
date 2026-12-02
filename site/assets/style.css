@@ -576,8 +576,6 @@ button.link { padding: 0; border: 0; background: none; font: inherit; color: inh
 .dev-pains { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 600px) { .dev-pains { grid-template-columns: 1fr; } }
 .doc .dev-pains li { margin: 0; padding: 18px 20px; border-radius: 16px; background: var(--surface); font-size: 18px; line-height: 1.45; }
-.dg { margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card); }
-.dg img { display: block; width: 100%; height: auto; border-radius: 12px; }
 .doc .dev-steps { counter-reset: st; list-style: none; padding: 0; margin-top: 24px; }
 .doc .dev-steps li { counter-increment: st; position: relative; padding-left: 48px; margin: 0; }
 .doc .dev-steps li + li { margin-top: 14px; }
@@ -588,5 +586,4 @@ button.link { padding: 0; border: 0; background: none; font: inherit; color: inh
 @media (max-width: 760px) {
   .dev-perks { grid-template-columns: 1fr; padding: 22px 20px; }
   .dev-perks img { height: 170px; }
-  .dg { padding: 10px; }
 }

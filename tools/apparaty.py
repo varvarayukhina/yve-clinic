@@ -2,7 +2,7 @@
 
     python3 tools/apparaty.py
 
-Порядок на странице: проблема → как работает (схема) → почему удобно → как проходит → после → кому нельзя.
+Порядок на странице: проблема → как работает → почему удобно → как проходит → после → кому нельзя.
 Пишем для человека, который выбирает процедуру, а не для клиники: без сносок и ссылок на документы.
 Но каждое утверждение — только из РУ, руководств производителей и их материалов; где что взято — sources/apparaty.md.
 Цены не показываем: ссылка ведёт в прайс (uslugi.html). Шапка и подвал — из site/svedeniya.html.
@@ -232,14 +232,6 @@ def frame(title: str, desc: str) -> tuple[str, str]:
     return head, foot
 
 
-def diagram(d: dict) -> str:
-    """Схема механизма (рисует Codex): site/img/apparaty/scheme-<slug>.webp; нет файла — нет блока."""
-    f = SITE / "img" / "apparaty" / f"scheme-{d['slug']}.webp"
-    if not f.exists():
-        return ""
-    return f'<figure class="dg"><img src="img/apparaty/{f.name}" alt="Схема: как работает {html.escape(d["name"])}" loading="lazy"></figure>'
-
-
 def device_page(d: dict) -> str:
     head, foot = frame(f"{d['title']} — клиника YVE в Москве", d["lead"])
     sec = lambda sid, h, body: f'\n    <section id="{sid}">\n      <h2>{h}</h2>\n      {body}\n    </section>'
@@ -249,7 +241,7 @@ def device_page(d: dict) -> str:
         f'    <h1>{typo(d["title"])}</h1>\n    <p class="lead">{typo(d["lead"])}</p>\n'
         f'    <p class="todo">Черновик: согласовать с врачом</p>\n  </div>\n  <div class="doc">'
         + sec("znakomo", "Знакомо?", ul(d["pains"], "dev-pains"))
-        + sec("kak-rabotaet", "Как это работает", diagram(d) + ol(d["mech"]))
+        + sec("kak-rabotaet", "Как это работает", ol(d["mech"]))
         + sec("pochemu", "Почему это удобно",
               f'<div class="dev-perks">{ul(d["perks"])}<img src="img/apparaty/{d["slug"]}.webp" alt="Аппарат {html.escape(d["name"])}" loading="lazy"></div>')
         + (sec("podgotovka", "Перед процедурой", ul(d["before"])) if d["before"] else "")
