@@ -8,8 +8,4 @@ dir-iv.jpg     https://images.unsplash.com/photo-1534616042650-80f5c9b61f09
 dir-laser.jpg  https://images.unsplash.com/photo-1689400268913-be2e6e884ef8
 place-*.jpg — фото клиники из карточки на Яндекс Картах (https://yandex.ru/maps/org/yve_clinic/126425808715/gallery/). Перед запуском взять у клиники оригиналы.
 
-fur-leopard*.webp — «Leopard coat 1960-70 (3).jpg», автор Libricool, Wikimedia Commons, общественное достояние: https://commons.wikimedia.org/wiki/File:Leopard_coat_1960-70_(3).jpg
-face.webp — Unsplash, «A woman with auburn hair and freckles against a beige background», https://unsplash.com/photos/woman-with-auburn-hair-and-freckles-FODRyogbNU0 (Unsplash License)
-nature-hero*.webp — Unsplash, «woman walking along a white aster flower field», images.unsplash.com/photo-1578220375772-9a71d4d2ff82 (Unsplash License)
-leopard-print*.webp — «Leopard coat 1960-70 (4).jpg», автор Libricool, Wikimedia Commons, общественное достояние: https://commons.wikimedia.org/wiki/File:Leopard_coat_1960-70_(4).jpg
 founder.webp — фото от клиники (прислала Варвара 30.11.2026)

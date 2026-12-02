@@ -1,6 +1,5 @@
 /* YVE — клиника косметологии и трихологии.
-   Глубокая олива и бежевые акценты; две гарнитуры — Noto Serif Display (крупные заголовки) и Golos Text (всё остальное), обе лежат локально (OFL).
-   Две версии первого экрана для показа клиенту: html[data-v="1"] — фото во весь экран, html[data-v="2"] — список направлений (Lanserhof). */
+   Глубокая олива и бежевые акценты; две гарнитуры — Noto Serif Display (крупные заголовки) и Golos Text (всё остальное), обе лежат локально (OFL). */
 @import url(fonts/faces.css);
 :root {
   --bg: #f9f7f2;
@@ -196,20 +195,22 @@ button.link { padding: 0; border: 0; background: none; font: inherit; color: inh
 }
 /* ---------- Направления ---------- */
 .dirs-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26em); gap: 24px 64px; align-items: end; margin-bottom: clamp(28px, 4vw, 44px); }
-.dirs { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); }
-.dir a {
-  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) auto; grid-template-areas: "name desc price"; gap: 10px 48px; align-items: baseline;
-  padding: clamp(22px, 2.6vw, 32px) 0; border-bottom: 1px solid var(--line); text-decoration: none;
-}
-.dir h3 { grid-area: name; font-size: var(--h3); line-height: 1.08; transition: color .4s var(--ease), translate .5s var(--ease-out); }
-.dir p { grid-area: desc; font-size: 17px; color: var(--muted); }
-.dir .price { grid-area: price; font-size: clamp(20px, 1.8vw, 26px); transition: translate .5s var(--ease-out); }
-.dir .dots { display: none; }
-.dir a:hover h3 { color: var(--accent); translate: 10px 0; }
-.dir a:hover .price { translate: -6px 0; }
+.dir-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
+.dir-card a { display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 24px; background: var(--card); border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: box-shadow .5s var(--ease-out), translate .5s var(--ease-out); }
+.dir-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; transition: scale .8s var(--ease-out); }
+.dc-body { flex: 1; display: grid; align-content: start; gap: 12px; padding: 24px 26px 28px; }
+.dc-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.dir-card h3 { font: 400 clamp(26px, 2.3vw, 34px)/1.1 var(--big); letter-spacing: -.01em; hyphens: manual; }
+.dir-card p { font-size: 17px; color: var(--muted); }
+.dc-arrow { flex: none; transition: translate .5s var(--ease-out); }
+.dir-card a:hover { translate: 0 -4px; box-shadow: 0 30px 50px -30px rgba(34, 35, 26, .45); }
+.dir-card a:hover img { scale: 1.04; }
+.dir-card a:hover .dc-arrow { translate: 6px 0; }
+@media (max-width: 1000px) { .dir-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
   .dirs-head { grid-template-columns: 1fr; }
-  .dir a { grid-template-columns: 1fr auto; grid-template-areas: "name price" "desc desc"; }
+  .dir-cards { grid-template-columns: 1fr; }
+  .dir-card img { aspect-ratio: 16 / 10; }
 }
 /* ---------- Комплексы ---------- */
 .offers { background: var(--surface); }
@@ -320,18 +321,6 @@ button.link { padding: 0; border: 0; background: none; font: inherit; color: inh
 /* ч. 7 ст. 24 ФЗ «О рекламе»: предупреждение всегда на экране, ≥5 % площади */
 /* В подвале, последней строкой (решение Варвары 02.12.2026) */
 .warning { margin: 24px 0 0; color: var(--deep-ink); font: 600 17px/1.4 var(--body); }
-/* ---------- Переключатель версий первого экрана ---------- */
-.themes {
-  position: fixed; left: 12px; bottom: calc(var(--warn-h) + 12px); z-index: 40;
-  display: flex; gap: 4px; padding: 5px; border-radius: 999px; max-width: calc(100vw - 24px); overflow-x: auto; scrollbar-width: none;
-  background: rgba(20, 20, 20, .88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 16px 40px -16px rgba(0, 0, 0, .5); font: 600 15px/1 var(--body);
-}
-.themes button { flex: none; border: 0; border-radius: 999px; padding: 10px 14px; background: transparent; color: #f2f2f2; font: inherit; cursor: pointer; transition: background-color .3s, color .3s; }
-.themes button:hover { background: rgba(255, 255, 255, .14); }
-.themes button[aria-pressed="true"] { background: #fff; color: #111; }
-@media (max-width: 760px) { .themes button { padding: 10px 13px; } .themes button span { display: none; } }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; }
 /* ---------- Онлайн-запись (YCLIENTS в панели) ---------- */
 .book {
   width: min(560px, 100vw); height: min(860px, 100dvh); max-width: 100vw; max-height: 100dvh;
@@ -528,7 +517,7 @@ button.link { padding: 0; border: 0; background: none; font: inherit; color: inh
   .header .btn { padding: 0 16px; }
 }
 /* тонкая антиква — только в крупных заголовках, без переносов по слогам */
-.hero h1, .h2, .page-head h1, .dir h3, .grp-title { font-family: var(--big); font-weight: 400; letter-spacing: -.01em; line-height: 1.1; hyphens: manual; }
+.hero h1, .h2, .page-head h1, .grp-title { font-family: var(--big); font-weight: 400; letter-spacing: -.01em; line-height: 1.1; hyphens: manual; }
 .band { padding-block: clamp(64px, 8vw, 112px); }
 .offer h3 { font-size: clamp(21px, 2vw, 26px); }
 .offer .price { font: 600 clamp(26px, 2.6vw, 32px) var(--body); color: var(--ink); }
@@ -573,62 +562,6 @@ html:not(.no-intro) .hero h1 > span:nth-child(2) > span { --d: 2.05s; }
 .intro-sig { display: block; width: min(62vw, 360px); height: auto; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .intro-sig path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw var(--t) linear forwards; animation-delay: var(--dl); }
 /* направления как у Muse — крупные строки антиквы, стрелка и цена */
-.dir-arrow { display: none; }
-.dirs { border-top: 1px solid var(--ink); }
-.dir { position: relative; }
-.dir a { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "name price arrow" "desc price arrow"; gap: 8px clamp(24px, 3vw, 48px); align-items: center; padding: clamp(26px, 3vw, 40px) 0; }
-.dir h3 { font-size: clamp(30px, 3.6vw, 52px); }
-.dir a:hover h3 { color: var(--ink); translate: 14px 0; }
-.dir p { max-width: 36em; }
-.dir .price { font: 400 18px var(--body); color: var(--muted); white-space: nowrap; }
-.dir a:hover .price { translate: none; }
-.dir-arrow { display: block; grid-area: arrow; transition: translate .5s var(--ease-out); }
-.dir a:hover .dir-arrow { translate: 8px 0; }
-/* Иконка направления в тёмном оливковом круге — опора для глаза в светлом списке */
-.dir a { grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: "ico name price arrow" "ico desc price arrow"; column-gap: clamp(20px, 2.6vw, 40px); }
-.dir-ico { grid-area: ico; align-self: center; display: grid; place-items: center; inline-size: clamp(64px, 5.4vw, 84px); aspect-ratio: 1; border-radius: 50%; background: var(--btn-bg); color: var(--btn-fg); transition: background-color .3s var(--ease), scale .5s var(--ease-out); }
-.dir-ico svg { inline-size: 46%; block-size: auto; }
-.dir a:hover .dir-ico { background: var(--btn-hover); scale: 1.06; }
-.dir-arrow { stroke-width: 2; }
-@media (max-width: 760px) {
-  .dir a { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "ico name arrow" "desc desc desc" "price price price"; padding-right: 0; }
-  .dir .price:empty { display: none; }
-  .dir h3 { font-size: clamp(26px, 7vw, 34px); }
-  .dir-ico { inline-size: 52px; }
-}
-/* ---------- Версия 2 первого экрана: список направлений как у Lanserhof ---------- */
-.hero-list { display: none; }
-html[data-v="2"] .hero-grid, html[data-v="2"] .hero::before, html[data-v="2"] .hero::after { display: none; }
-html[data-v="2"] .hero { display: block; min-height: 0; background: var(--bg); color: var(--ink); }
-html[data-v="2"] .hero-list { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: 100svh; }
-html[data-v="2"] .header.on-hero { color: var(--ink); background: color-mix(in srgb, var(--bg) 94%, transparent); border-color: var(--line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
-html[data-v="2"] .header.on-hero .btn { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-fg); }
-.hero-list { --btn-bg: var(--deep-bg); --btn-fg: var(--deep-ink); }
-.hl-photos { position: relative; overflow: hidden; background: var(--surface); }
-.hl-photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .9s var(--ease), transform 2.6s var(--ease-out); }
-.hl-photos img.on { opacity: 1; transform: none; }
-.hl-panel { display: flex; flex-direction: column; justify-content: center; padding: 112px clamp(24px, 4vw, 64px) 56px; }
-.hl-panel > * { animation: fade-up 1s var(--ease-out) both; animation-delay: calc(var(--d0, 1.55s) + var(--k, 0) * .08s); }
-.hl-sub { --k: 1; } .hl-list { --k: 2; } .hl-desc { --k: 3; } .hl-actions { --k: 4; } .hl-note { --k: 5; }
-.hero .hl-title { font: 400 clamp(32px, 3vw, 46px)/1.1 var(--big); letter-spacing: -.01em; hyphens: manual; overflow-wrap: normal; }
-.hl-sub { margin-top: 14px; font-size: 19px; color: var(--muted); }
-.hl-list { list-style: none; margin: clamp(28px, 4vh, 44px) 0 0; padding: 8px 0 0; border-top: 1px solid var(--line); }
-.hl-list a { display: inline-block; padding: 9px 0; font: 500 19px/1.3 var(--body); color: var(--muted); text-decoration: none; transform-origin: left center; transition: color .4s var(--ease), transform .55s var(--ease-out); }
-.hl-list a:hover { color: var(--ink); }
-.hl-list a.on { color: var(--ink); transform: scale(1.38); }
-.hl-desc { min-height: 3.2em; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 18px; color: var(--muted); }
-.hl-desc b { color: var(--ink); font-weight: 600; white-space: nowrap; }
-.hl-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 24px; }
-.hl-actions .link { font-weight: 500; }
-.hl-note { margin-top: 14px; font-size: 16px; color: var(--muted); }
-@media (max-width: 860px) {
-  html[data-v="2"] .hero-list { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .hl-photos { height: 46svh; margin-top: 76px; }
-  .hl-panel { padding: 28px var(--gutter) 48px; }
-  .hl-list a { font-size: 18px; }
-  .hl-list a.on { transform: scale(1.15); }
-}
-
 /* ---------- Сезонные программы в леопардовой рамке ---------- */
 .offer-card { border: clamp(14px, 1.8vw, 24px) solid transparent; background: linear-gradient(var(--card), var(--card)) padding-box, url(leopard.svg) 0 0 / 260px border-box; box-shadow: 0 34px 70px -44px rgba(34, 35, 26, .55); }
 
