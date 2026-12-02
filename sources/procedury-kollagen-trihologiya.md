@@ -112,3 +112,22 @@ https://elk.roszdravnadzor.gov.ru/public-gateway/med-product/api/v1/files/downlo
 - «Изотретиноин — препарат для лечения акне» — MeSH D015474 Isotretinoin (https://id.nlm.nih.gov/mesh/D015474).
 - diff от биоревитализации — sources/procedury-injekcii-2.md (назначение биоревитализантов); от Volnewmer «тепло сокращает коллагеновые волокна» — sources/apparaty.md, Volnewmer [РЭ] 2-1, разд. 8.
 - FAQ: 30–90 суток, плановое удаление не требуется — [КМ], [ПК]; 2 года — [PLA] разд. 9; курс — [КГ] 11.2, [КМ], [ПК], [PLA] 11.2; кожная проба — [КГ] разд. 8, 6.1; макияж — [КМ], [ПК] «Указания по применению», [КГ] 11.3, [PLA] 11.3.
+
+### Плазмотерапия (plazmoterapiya), редакция 02.12.2026
+- «Волосы растут из фолликулов — структур в коже, которые образуют волос»; «при гнёздной алопеции иммунная система по ошибке атакует фолликулы, вокруг них воспаление, волосы выпадают округлыми участками» — NIAMS, Alopecia Areata: https://www.niams.nih.gov/health-topics/alopecia-areata («Hair follicles are the structures in skin that form hair», «the immune system mistakenly attacks hair follicles, causing inflammation», «small, round patches»); [КР-ГА] 1.1, 1.6.
+- «При андрогенетическом выпадении на фолликулы действуют мужские половые гормоны, период роста укорачивается, волосы тоньше и короче» — [R], раздел Androgenetic Alopecia («shortened anagen phase», «progressive miniaturization of terminal hairs into vellus hairs», действие дигидротестостерона на клетки волосяного сосочка). ([R] — Paichitrojjana A., Paichitrojjana A., Drug Des Devel Ther 2022;16:635–645, https://pmc.ncbi.nlm.nih.gov/articles/PMC8922312/.)
+- «Пробор стал шире», «хвост стал тоньше» — AAD, Female pattern hair loss: https://www.aad.org/public/diseases/hair-loss/types/female-pattern («ponytail is thinner», «widening part»); макушка — [R] (у женщин — поредение в области темени).
+- «Тромбоциты помогают крови сворачиваться»; «в PRP тромбоцитов больше, чем в обычной крови»; «в центрифуге кровь разделяется на слои» — [R] Abstract, Mechanism of Action («affect hemostatic system»), Preparation.
+- «Кровь смешивают с раствором, который не даёт ей свернуться, центрифугируют, отбирают плазму» — [CX] «Требования к применению и эксплуатации», с. 5.
+- «Уколы бывают болезненными, но боль обычно терпимая и проходит»; «большинство выходят на работу на следующий день» — [R] Adverse Effects («temporary and tolerable pain», «Most patients can return to work the following day»).
+- FAQ о формах гнёздной алопеции («один или несколько очагов»; «волос нет на значительной части головы, но не на всей»), стадия по трихоскопии — [КР-ГА] 1.5, 1.6, 2.3.
+- Сравнение с мезотерапией кожи головы («готовое средство с гиалуроновой кислотой и витаминами» против плазмы из крови пациента) — [HX] 2.3; [CX] «Назначение».
+- Лицо на странице не описано (см. «Расхождения с прайсом»).
+
+### Трихология (trihologiya), редакция 02.12.2026
+- Трихоскопия: осмотр под увеличением, причина выпадения и стадия гнёздной алопеции — [КР-ГА] 2.3; определение гнёздной алопеции и фолликула — [КР-ГА] 1.1; NIAMS (см. выше, в т. ч. «eyebrows or eyelashes» — очаги в области бровей).
+- «Ограниченная форма — один или несколько очагов» — [КР-ГА] 1.5; «глюкокортикостероид — гормональный противовоспалительный препарат», инъекции в очаг уменьшают воспаление вокруг фолликулов — [КР-ГА] 3.1.
+- «Мезотерапия — множество мелких уколов тонкой иглой; Hair X: гиалуроновая кислота, витамины группы B, аминокислоты; кожа головы среди зон; рассасывается от нескольких дней до месяца» — [HX] 2.1, 2.3, 4 (иглы 30G, микропапулы и линейная техника).
+- «Катаракта — помутнение хрусталика» — National Eye Institute: https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/cataracts («A cataract is a cloudy area in the lens of your eye»).
+- «Гипертрофические рубцы выступают над кожей» — DermNet, Keloid and hypertrophic scar: https://dermnetnz.org/topics/keloid-and-hypertrophic-scar («Slightly raised or flat», «Limited to the confines of the initiating wound»).
+- Сравнение с Head SPA — site/index.html, блок #head-spa «Чем отличается от трихологии»; с плазмотерапией — [HX] 2.3, [CX].
