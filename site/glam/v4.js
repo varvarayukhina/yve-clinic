@@ -9,7 +9,7 @@
     { id: 'inject', title: 'Инъекционная косметология', categories: ['botulinoterapiya', 'konturnaya-plastika', 'biorevitalizaciya', 'kollagenostimulyaciya'] },
     { id: 'device', title: 'Аппаратная косметология', categories: ['tulievyj-lazer', 'smas-lifting', 'igolchatyj-rf', 'bipolyarnyj-rf', 'monopolyarnyj-rf', 'fototerapiya', 'fotodinamicheskaya-terapiya'] },
     { id: 'care', title: 'Эстетика лица', categories: ['estetika-lica'] },
-    { id: 'hair', title: 'Трихология', categories: ['trihologiya'] },
+    { id: 'hair', title: 'Трихология', categories: ['trihologiya', 'head-spa'] },
     { id: 'iv', title: 'Капельницы', categories: ['kapelnicy'] },
     { id: 'laser', title: 'Лазерная эпиляция', categories: ['epilyaciya'] },
   ];
@@ -242,7 +242,7 @@
   const HAIR = /кож[аи] головы|волосист|(^|\s)волос|hair/;
   const BODY = /тел[оа]|подмыш|гипергидроз|живот|бедр|ягодиц|спин|ладон/;
   const zones = {
-    hair: { label: 'Волосы и кожа головы', cats: ['trihologiya'], rx: HAIR, skip: ['epilyaciya'] },
+    hair: { label: 'Волосы и кожа головы', cats: ['trihologiya', 'head-spa'], rx: HAIR, skip: ['epilyaciya'] },
     forehead: { label: 'Лоб и межбровье', cats: ['botulinoterapiya'], not: BODY },
     eyes: { label: 'Вокруг глаз', rx: /глаз|(^|\s)век|периорб/ },
     skin: { label: 'Тон и рельеф кожи', cats: ['estetika-lica', 'biorevitalizaciya', 'fototerapiya', 'tulievyj-lazer', 'fotodinamicheskaya-terapiya', 'igolchatyj-rf', 'kompleksy'], not: new RegExp(HAIR.source + '|' + BODY.source) },

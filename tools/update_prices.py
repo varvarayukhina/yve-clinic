@@ -1,8 +1,9 @@
 """Обновить прайс сайта из онлайн-записи YCLIENTS.
 
-    uv run --with beautifulsoup4 python tools/update_prices.py
+    uv run --with beautifulsoup4 python tools/update_prices.py [страница.html]
 
 Открывает страницу записи в headless Chrome, читает услуги и пишет site/assets/services.js.
+Если headless Chrome виснет, сохраните DOM страницы записи из обычного браузера и передайте путь к файлу.
 Запускать после каждого изменения цен или услуг в YCLIENTS: цены на сайте должны совпадать (ПП № 736).
 """
 import json, re, subprocess, sys, tempfile, pathlib
@@ -20,7 +21,7 @@ SLUG = {
     "SMAS‑лифтинг (ULTRAFORMER MPT)": "smas-lifting", "Эпиляция (INMODE DIOLAZE XL)": "epilyaciya",
     "Игольчатый RF (VIVACE)": "igolchatyj-rf", "Биполярный RF (FORMA)": "bipolyarnyj-rf",
     "Монополярный RF (VOLNEWMER)": "monopolyarnyj-rf", "Тулиевый лазер (LASEMD ULTRA)": "tulievyj-lazer",
-    "Фотодинамическая терапия (REVIXAN)": "fotodinamicheskaya-terapiya",
+    "Фотодинамическая терапия (REVIXAN)": "fotodinamicheskaya-terapiya", "Head SPA": "head-spa",
 }
 # ФЗ «О рекламе» ст. 5, 24: без гарантий результата, «идеально», «максимально», «без реабилитации»
 SOFTEN = {
@@ -41,6 +42,7 @@ SOFTEN = {
     "Снижение потливости с длительным эффектом": "Снижение потливости",
     "Стойкий лифтинг и глубокое увлажнение": "Лифтинг и глубокое увлажнение",
     "Гармоничные пропорции, долговременный эффект увлажнения": "Гармоничные пропорции и увлажнение",
+    "Повышение эффективности, улучшение текстуры и тонуса": "Улучшение текстуры и тонуса",
     "Максимальная зона воздействия с выраженным лифтингом, уплотнением кожи, коррекцией контуров, прогрев глубоких слоёв": "Большая зона воздействия: лифтинг, уплотнение кожи, коррекция контуров, прогрев глубоких слоёв",
 }
 
@@ -53,7 +55,8 @@ def dump_dom() -> str:
 
 
 def main() -> None:
-    soup = BeautifulSoup(dump_dom(), "html.parser")
+    html = next((pathlib.Path(a).read_text() for a in sys.argv[1:] if a.endswith(".html")), None) or dump_dom()
+    soup = BeautifulSoup(html, "html.parser")
     text = lambda el: re.sub(r"\s+", " ", el.get_text(" ", strip=True).replace("\xa0", " ")).strip() if el else ""
     out, softened = [], set()
     for n, block in enumerate(soup.select('[data-locator="y-core-collapse-item"]')):

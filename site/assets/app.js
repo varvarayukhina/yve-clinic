@@ -23,7 +23,7 @@ const DIRS = [
   { name: 'Инъекционная косметология', cats: ['botulinoterapiya', 'konturnaya-plastika', 'biorevitalizaciya', 'kollagenostimulyaciya'] },
   { name: 'Аппаратная косметология', cats: ['tulievyj-lazer', 'smas-lifting', 'igolchatyj-rf', 'bipolyarnyj-rf', 'monopolyarnyj-rf', 'fototerapiya', 'fotodinamicheskaya-terapiya'] },
   { name: 'Эстетика лица', cats: ['estetika-lica'] },
-  { name: 'Трихология', cats: ['trihologiya'] },
+  { name: 'Трихология', cats: ['trihologiya', 'head-spa'] },
   { name: 'Капельницы', cats: ['kapelnicy'] },
   { name: 'Лазерная эпиляция', cats: ['epilyaciya'] },
 ];
@@ -217,6 +217,7 @@ const CARD = {
     : /^Липолитическая/.test(i.n) ? 'Липолитическая мезотерапия' : /Hair/.test(i.n) ? 'Мезотерапия кожи головы'
     : /^(Мезо|MESO|Фракционная)/.test(i.n) ? 'Мезотерапия лица' : 'Биоревитализация',
   'igolchatyj-rf': i => /^Волосистая/.test(i.n) ? 'Игольчатый RF для кожи головы' : /гипергидроз/i.test(i.n) ? 'Коррекция гипергидроза' : 'Игольчатый RF для лица и тела',
+  'head-spa': i => /^Дополнительно/.test(i.n) ? null : 'Head SPA',
   'tulievyj-lazer': i => /^Сыворотка/.test(i.n) ? null : /^Волосы/.test(i.n) ? 'Тулиевый лазер для кожи головы' : 'Тулиевый лазер для лица и тела',
 };
 const CARD_TITLE = { epilyaciya: 'Лазерная эпиляция', 'konturnaya-plastika': 'Контурная пластика губ' };
