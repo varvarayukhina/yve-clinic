@@ -306,16 +306,15 @@ def frame(title: str, desc: str) -> tuple[str, str]:
 
 def device_page(d: dict) -> str:
     head, foot = frame(f"{d['title']} — клиника YVE в Москве", d["lead"])
-    facts = "".join(f"<dt>{k}</dt><dd>{typo(v)}</dd>" for k, v in d["facts"])
+    facts = "".join(f"<dt>{typo(k)}</dt><dd>{typo(v)}</dd>" for k, v in d["facts"])
     sec = lambda sid, h, body: f'\n    <section id="{sid}">\n      <h2>{h}</h2>\n      {body}\n    </section>'
     note = lambda t: f'<p class="dev-note">{typo(t)}</p>' if t else ""
     body = (
         f'\n  <div class="page-head">\n    <p class="crumbs"><a class="link" href="apparaty.html">Аппараты клиники</a></p>\n'
         f'    <h1>{typo(d["title"])}</h1>\n    <p class="lead">{typo(d["lead"])}</p>\n'
         f'    <p class="todo">Черновик: согласовать с врачом</p>\n  </div>\n'
-        f'  <figure class="dev-photo"><img src="img/apparaty/{d["slug"]}.webp" alt="Аппарат {html.escape(d["name"])}" loading="lazy">'
-        f'<figcaption>Фото: производитель</figcaption></figure>\n'
-        f'  <div class="doc">\n    <dl class="dev-facts">{facts}</dl>'
+        f'  <div class="doc">\n    <div class="dev-spec"><dl class="dev-facts">{facts}</dl>'
+        f'<img src="img/apparaty/{d["slug"]}.webp" alt="Аппарат {html.escape(d["name"])}"></div>'
         + sec("chto", "Как это работает", "".join(f"<p>{typo(p)}</p>" for p in d["what"]))
         + sec("zadachi", "Для каких задач", ul(d["for"]) + note(d["for_note"]))
         + (sec("podgotovka", "Подготовка", ul(d["before"])) if d["before"] else "")
