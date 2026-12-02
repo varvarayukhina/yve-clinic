@@ -89,6 +89,8 @@ def main() -> None:
     OUT.write_text("// Прайс из YCLIENTS (n1676841). Сгенерирован tools/update_prices.py — руками не править.\n"
                    "window.CATALOG = " + json.dumps(out, ensure_ascii=False, indent=1) + ";\n")
     print(f"{OUT}: категорий {len(out)}, услуг {sum(len(c['items']) for c in out)}")
+    import stranicy  # страницы процедур и аппаратов, «pg» в services.js, прайс в uslugi.html
+    stranicy.main()
 
 
 if __name__ == "__main__":

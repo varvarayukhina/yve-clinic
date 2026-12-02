@@ -1,11 +1,11 @@
 """Страницы аппаратов клиники для пациентов: site/apparat-*.html и общая site/apparaty.html.
 
-    python3 tools/apparaty.py
-
 Порядок на странице: проблема → как работает → почему удобно → как проходит → после → кому нельзя.
 Пишем для человека, который выбирает процедуру, а не для клиники: без сносок и ссылок на документы.
 Но каждое утверждение — только из РУ, руководств производителей и их материалов; где что взято — sources/apparaty.md.
-Цены не показываем: ссылка ведёт в прайс (uslugi.html). Шапка и подвал — из site/svedeniya.html.
+Шапка и подвал — из site/svedeniya.html. Таблицу цен из прайса и сами файлы пишет tools/stranicy.py:
+
+    python3 tools/stranicy.py
 """
 import html
 import re
@@ -232,26 +232,32 @@ def frame(title: str, desc: str) -> tuple[str, str]:
     return head, foot
 
 
-def device_page(d: dict) -> str:
+def article(d: dict, crumb: tuple[str, str], img: str = "", extra: str = "") -> str:
+    """Страница-статья: проблема → как работает → почему удобно → как проходит → после → кому нельзя → extra (цены)."""
     head, foot = frame(f"{d['title']} — клиника YVE в Москве", d["lead"])
     sec = lambda sid, h, body: f'\n    <section id="{sid}">\n      <h2>{h}</h2>\n      {body}\n    </section>'
     ol = lambda items: '<ol class="dev-steps">' + "".join(f"<li>{typo(x)}</li>" for x in items) + "</ol>"
+    perks = f'<div class="dev-perks">{ul(d["perks"])}{img}</div>' if img else ul(d["perks"])
     body = (
-        f'\n  <div class="page-head">\n    <p class="crumbs"><a class="link" href="apparaty.html">Аппараты клиники</a></p>\n'
+        f'\n  <div class="page-head">\n    <p class="crumbs"><a class="link" href="{crumb[0]}">{crumb[1]}</a></p>\n'
         f'    <h1>{typo(d["title"])}</h1>\n    <p class="lead">{typo(d["lead"])}</p>\n'
         f'    <p class="todo">Черновик: согласовать с врачом</p>\n  </div>\n  <div class="doc">'
         + sec("znakomo", "Знакомо?", ul(d["pains"], "dev-pains"))
         + sec("kak-rabotaet", "Как это работает", ol(d["mech"]))
-        + sec("pochemu", "Почему это удобно",
-              f'<div class="dev-perks">{ul(d["perks"])}<img src="img/apparaty/{d["slug"]}.webp" alt="Аппарат {html.escape(d["name"])}" loading="lazy"></div>')
-        + (sec("podgotovka", "Перед процедурой", ul(d["before"])) if d["before"] else "")
-        + sec("kak-prohodit", "Как проходит процедура", ol(d["how"]) + f'<p class="dev-note">{typo(d["course"])}</p>')
+        + (sec("pochemu", "Почему это удобно", perks) if d.get("perks") else "")
+        + (sec("podgotovka", "Перед процедурой", ul(d["before"])) if d.get("before") else "")
+        + sec("kak-prohodit", "Как проходит процедура", ol(d["how"]) + (f'<p class="dev-note">{typo(d["course"])}</p>' if d.get("course") else ""))
         + sec("posle", "После", ul(d["after"]))
         + sec("komu-nelzya", "Кому нельзя", ul(d["contra"]))
-        + f'\n    <div class="dev-cta"><a class="btn btn-solid" href="{BOOK}" data-book>Записаться на&nbsp;консультацию</a>'
-        f'<a class="link" href="uslugi.html#{d["cat"]}">Цены — в&nbsp;прайсе</a></div>\n  </div>\n'
+        + extra
+        + f'\n    <div class="dev-cta"><a class="btn btn-solid" href="{BOOK}" data-book>Записаться на&nbsp;консультацию</a></div>\n  </div>\n'
     )
     return head + '<main id="main" class="wrap">' + body + "</main>" + foot
+
+
+def device_page(d: dict, extra: str = "") -> str:
+    img = f'<img src="img/apparaty/{d["slug"]}.webp" alt="Аппарат {html.escape(d["name"])}" loading="lazy">'
+    return article(d, ("apparaty.html", "Аппараты клиники"), img, extra)
 
 
 def hub_page() -> str:
@@ -266,8 +272,3 @@ def hub_page() -> str:
     return head + '<main id="main" class="wrap">' + body + "</main>" + foot
 
 
-if __name__ == "__main__":
-    for d in DEVICES:
-        (SITE / f"apparat-{d['slug']}.html").write_text(device_page(d))
-    (SITE / "apparaty.html").write_text(hub_page())
-    print("страниц:", len(DEVICES) + 1)

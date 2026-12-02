@@ -357,6 +357,8 @@ button.link { padding: 0; border: 0; background: none; font: inherit; color: inh
 .pcard { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: clamp(22px, 2.4vw, 30px); background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
 .pcard.open { grid-column: 1 / -1; }
 .pcard h3 { font: 500 clamp(22px, 2vw, 26px)/1.2 var(--body); letter-spacing: -.01em; hyphens: manual; }
+.pcard h3 a { color: inherit; text-decoration: none; }
+.pcard h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .pc-sub { margin-top: -6px; font-size: 16px; color: var(--muted); }
 .pc-req { font-size: 16.5px; line-height: 1.5; color: var(--muted); max-width: 40em; }
 .pc-hits { list-style: none; margin: 0; padding: 0; }
@@ -414,7 +416,7 @@ button.link { padding: 0; border: 0; background: none; font: inherit; color: inh
 .cat-title span { font-size: 16px; color: var(--muted); white-space: nowrap; }
 .svc-list { list-style: none; margin: 0; padding: 0; }
 .svc { display: grid; grid-template-columns: minmax(0, 1fr) 90px 130px 120px; gap: 6px 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); }
-.svc h4 { font: var(--svc-style) var(--svc-w) clamp(20px, 1.7vw, 23px)/1.3 var(--svc-font); letter-spacing: 0; }
+.svc h3, .svc h4 { font: var(--svc-style) var(--svc-w) clamp(20px, 1.7vw, 23px)/1.3 var(--svc-font); letter-spacing: 0; }
 .svc p { font-size: 16.5px; color: var(--muted); margin-top: 4px; max-width: 46em; }
 .svc .dur { font-size: 16px; color: var(--muted); white-space: nowrap; }
 .svc .price { font-size: 22px; text-align: right; }
@@ -568,7 +570,6 @@ button.link { padding: 0; border: 0; background: none; font: inherit; color: inh
 .dev-thumb { display: block; height: clamp(220px, 21vw, 290px); padding: 20px; background: var(--surface); }
 .dev-thumb img { display: block; width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; }
 .dev-link { font-size: 16px; font-weight: 500; white-space: nowrap; }
-.pc-sub .dev-link { margin-left: 8px; }
 .doc section p + p { margin-top: 12px; }
 @media (max-width: 600px) { .page-head h1 { font-size: clamp(32px, 9.4vw, 44px); } }
 
@@ -587,3 +588,10 @@ button.link { padding: 0; border: 0; background: none; font: inherit; color: inh
   .dev-perks { grid-template-columns: 1fr; padding: 22px 20px; }
   .dev-perks img { height: 170px; }
 }
+/* Страницы процедур и аппаратов: таблица цен, блок «Ещё», ссылки в статичном прайсе */
+#ceny .svc-list { padding-left: 0; border-top: 1.5px solid var(--ink); }
+#ceny .svc + .svc { margin-top: 0; }
+.doc .dev-more { display: flex; flex-wrap: wrap; gap: 12px 28px; list-style: none; padding: 0; font-size: 18px; }
+.doc .dev-more li + li { margin-top: 0; }
+#catalog-list .cat > .cat-title h2 { font-size: clamp(26px, 2.4vw, 34px); line-height: 1.1; }
+.svc h3 a, .svc h4 a { color: inherit; }
