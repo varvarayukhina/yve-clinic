@@ -559,13 +559,7 @@ button.link { padding: 0; border: 0; background: none; font: inherit; color: inh
 /* ---------- Страницы аппаратов ---------- */
 .crumbs { margin-bottom: 18px; font-size: 16px; }
 .page-head .todo { display: inline-block; margin-top: 20px; }
-.dev-spec { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 24px 40px; align-items: center; padding: 28px 32px; border-radius: var(--r-lg); background: var(--surface); }
-.dev-spec img { display: block; width: 100%; height: 220px; object-fit: contain; }
-.doc .dev-spec .dev-facts { grid-template-columns: minmax(0, 11em) 1fr; }
-@media (max-width: 760px) {
-  .dev-spec { grid-template-columns: 1fr; padding: 24px 20px; }
-  .dev-spec img { height: 180px; }
-}
+
 .doc ol { padding-left: 1.3em; }
 .doc ol li + li { margin-top: 10px; }
 .dev-note { margin-top: 16px; color: var(--muted); }
@@ -577,3 +571,22 @@ button.link { padding: 0; border: 0; background: none; font: inherit; color: inh
 .pc-sub .dev-link { margin-left: 8px; }
 .doc section p + p { margin-top: 12px; }
 @media (max-width: 600px) { .page-head h1 { font-size: clamp(32px, 9.4vw, 44px); } }
+
+/* Страница аппарата: проблема → схема → удобство */
+.dev-pains { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .dev-pains { grid-template-columns: 1fr; } }
+.doc .dev-pains li { margin: 0; padding: 18px 20px; border-radius: 16px; background: var(--surface); font-size: 18px; line-height: 1.45; }
+.dg { margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card); }
+.dg img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.doc .dev-steps { counter-reset: st; list-style: none; padding: 0; margin-top: 24px; }
+.doc .dev-steps li { counter-increment: st; position: relative; padding-left: 48px; margin: 0; }
+.doc .dev-steps li + li { margin-top: 14px; }
+.dev-steps li::before { content: counter(st); position: absolute; left: 0; top: -2px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--btn-bg); color: var(--btn-fg); font-weight: 600; font-size: 16px; }
+.dev-perks { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 24px 40px; align-items: center; padding: 24px 28px; border-radius: var(--r-lg); background: var(--surface); }
+.doc .dev-perks ul { margin: 0; }
+.dev-perks img { display: block; width: 100%; height: 220px; object-fit: contain; }
+@media (max-width: 760px) {
+  .dev-perks { grid-template-columns: 1fr; padding: 22px 20px; }
+  .dev-perks img { height: 170px; }
+  .dg { padding: 10px; }
+}
