@@ -414,14 +414,14 @@ if (cardsEl && list) {
   document.querySelectorAll('.dir-block, .grp-block').forEach(s => spy.observe(s));
 }
 
-/* Поиск на главной: подсказки из прайса, Enter — весь список в каталоге */
+/* Поиск на главной: подсказки из прайса без цен (цены — только в прайсе), Enter — весь список в каталоге */
 const find = document.getElementById('find-q');
 if (find) {
   const out = document.querySelector('.find-results');
   find.addEventListener('input', () => {
     const raw = find.value.trim();
     const hits = search(raw);
-    out.innerHTML = !hits ? '' : hits.slice(0, 6).map(i => `<li><a href="uslugi.html?q=${encodeURIComponent(i.n)}"><span>${esc(i.n)}<small>${esc(i.base)}</small></span><b>${rub(i.p)}</b></a></li>`).join('')
+    out.innerHTML = !hits ? '' : hits.slice(0, 6).map(i => `<li><a href="uslugi.html?q=${encodeURIComponent(i.n)}"><span>${esc(i.n)}<small>${esc(i.base)}</small></span></a></li>`).join('')
       + (hits.length > 6 ? `<li class="more"><a class="link" href="uslugi.html?q=${encodeURIComponent(raw)}">Показать все: ${services(hits.length)}</a></li>` : '')
       + (!hits.length ? `<li class="none">По запросу <q>${esc(raw)}</q> ничего нет. <button class="link" type="button" data-lead>Оставьте заявку</button> — подскажем.</li>` : '');
   });
