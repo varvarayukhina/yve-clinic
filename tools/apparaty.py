@@ -320,8 +320,7 @@ def device_page(d: dict) -> str:
         + (sec("podgotovka", "Подготовка", ul(d["before"])) if d["before"] else "")
         + sec("kak", "Как проходит процедура", "<ol>" + "".join(f"<li>{typo(x)}</li>" for x in d["how"]) + "</ol>" + note(d["course"]))
         + sec("posle", "После процедуры", ul(d["after"]))
-        + sec("protivopokazaniya", "Противопоказания", ul(d["contra"]) + note(d["contra_note"])
-              + note("Это не полный перечень. Можно ли вам эту процедуру, врач решит на консультации."))
+        + sec("protivopokazaniya", "Противопоказания", ul(d["contra"]) + note(d["contra_note"]))
         + f'\n    <div class="dev-cta"><a class="btn btn-solid" href="{BOOK}" data-book>Записаться на&nbsp;консультацию</a>'
         f'<a class="link" href="uslugi.html#{d["cat"]}">Цены — в&nbsp;прайсе</a></div>\n  </div>\n'
     )
