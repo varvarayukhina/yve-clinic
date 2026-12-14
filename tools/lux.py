@@ -74,6 +74,10 @@ def main() -> None:
     # в названиях программ «+» — отдельной латунной строкой: две процедуры за визит видно сразу
     s = s.replace("</body>", """<script>document.querySelectorAll('.offer h3').forEach(h => { h.innerHTML = h.innerHTML.replace(' + ', '<span class="lx-plus" aria-hidden="true">+</span><span class="visually-hidden"> и </span>'); });</script>
 </body>""", 1)
+    # «С чего начнём» в две строки: заголовок | подводка, поиск | популярное + список процедур
+    s = s.replace('\n        <a class="link dirs-all" href="uslugi.html">Список процедур</a>', '', 1)
+    s = s.replace('        <p class="find-tags">Популярное:', '        <div class="lx-find-side">\n        <p class="find-tags">Популярное:', 1)
+    s = s.replace('чистка лица</a>\n        </p>', 'чистка лица</a>\n        </p>\n        <a class="link dirs-all" href="uslugi.html">Список процедур</a>\n        </div>', 1)
     s = s.replace("<title>YVE — клиника", "<title>Вариант «лакшери» · YVE — клиника", 1)
     (SITE / "lux.html").write_text(s)
     print("site/lux.html")

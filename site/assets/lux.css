@@ -315,3 +315,25 @@
 @media (max-width: 760px) {
   .lux .lx-hero-meta { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 18px; font-size: 19px; }
 }
+
+/* «С чего начнём» — две строки на одной сетке 5 к 7: заголовок | подводка, поиск | популярное */
+.lux .dirs-head > div { display: contents; }
+.lux .find { max-width: none; }
+@media (min-width: 861px) {
+  .lux .dirs-head, .lux .find { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--lx-gap); }
+  .lux .dirs-head { align-items: end; }
+  .lux .dirs-head .h2 { margin: 0; }
+  .lux .dirs-note { margin: 0; padding-bottom: 8px; }
+  .lux .find { align-items: center; }
+  .lux .find-form { grid-column: 1; grid-row: 1; }
+  .lux .lx-find-side { grid-column: 2; grid-row: 1; }
+  .lux .find-results { grid-column: 1; grid-row: 2; }
+}
+.lx-find-side { display: flex; align-items: center; justify-content: space-between; gap: 12px 40px; }
+.lux .find-tags { margin: 0; flex-wrap: wrap; gap: 6px 22px; color: var(--muted); }
+.lux .find-tags a { padding: 0; border: 0; text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 1px; text-underline-offset: .3em; }
+.lux .find-tags a:hover { text-decoration-color: var(--ink); }
+.lux .lx-find-side .dirs-all { flex: none; }
+@media (max-width: 860px) {
+  .lx-find-side { flex-direction: column; align-items: flex-start; margin-top: 18px; }
+}
