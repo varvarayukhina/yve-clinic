@@ -75,7 +75,7 @@
 .lx-hero-img img { object-fit: cover; object-position: 30% 50%; animation: lx-settle 2.4s var(--ease-out) both; }
 .lx-hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
   background:
-    radial-gradient(90% 70% at 50% 50%, rgba(20, 21, 15, .62) 0%, rgba(20, 21, 15, .22) 100%),
+    radial-gradient(ellipse 48% 42% at 50% 58%, rgba(20, 21, 15, .78) 0%, rgba(20, 21, 15, .55) 55%, rgba(20, 21, 15, .18) 100%),
     linear-gradient(to top, rgba(20, 21, 15, .94) 0%, rgba(20, 21, 15, .45) 38%, rgba(20, 21, 15, .12) 100%); }
 @keyframes lx-settle { from { transform: scale(1.06); } to { transform: none; } }
 .lx-hero-in { width: 100%; padding-top: 140px; text-align: center; display: grid; justify-items: center; }
@@ -87,7 +87,8 @@
 
 /* ---------- Основательницы ---------- */
 .lx-manifest { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(96px, 12vw, 180px); background: var(--night); color: var(--champagne); text-align: center; }
-.lx-manifest::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url(../img/lux/shadow.webp) center / cover; opacity: .2; filter: grayscale(1) contrast(1.1); }
+.lx-manifest::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url(../img/lux/shadow.webp) center / cover; opacity: .16; filter: grayscale(1);
+  -webkit-mask: radial-gradient(ellipse 46% 60% at 50% 50%, transparent 55%, #000 100%); mask: radial-gradient(ellipse 46% 60% at 50% 50%, transparent 55%, #000 100%); }
 .lx-manifest .wrap { display: grid; justify-items: center; }
 .lx-manifest h2 { font: 500 clamp(40px, 5.6vw, 80px)/1.04 var(--display); letter-spacing: -.02em; }
 .lx-manifest p { max-width: 36em; margin-top: 26px; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.6; color: var(--dim); }
