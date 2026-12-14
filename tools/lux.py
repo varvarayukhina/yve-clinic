@@ -34,10 +34,13 @@ HERO = f"""<section class="hero lx-hero" aria-labelledby="hero-title">
 
   <section class="lx-manifest" aria-labelledby="manifest-title">
     <div class="wrap">
+      <img class="lx-manifest-img" src="img/lux/lamp.webp" alt="" loading="lazy" width="1122" height="1402">
+      <div class="lx-manifest-text">
       <h2 id="manifest-title">Клинику основали врачи</h2>
       <p class="lx-manifest-names"><b>Алина Андреевна Исмаилова</b>&nbsp;— врач-косметолог, генеральный директор. <b>Елена Валерьевна Яруткина</b>&nbsp;— главный врач и&nbsp;ведущий трихолог.</p>
       <p>Каждый план процедур начинается с&nbsp;разговора и&nbsp;осмотра. Врач объясняет, что даст процедура, и&nbsp;говорит прямо, если она не&nbsp;нужна.</p>
       <a class="lx-more" href="#vrach">Познакомиться с&nbsp;командой</a>
+      </div>
     </div>
   </section>"""
 
@@ -48,11 +51,15 @@ def main() -> None:
     s, n2 = re.subn(r'(<link rel="stylesheet" href="assets/style.css">)', r'\1\n<link rel="stylesheet" href="assets/lux.css">', s, count=1)
     s, n3 = re.subn(r"<body>", '<body class="lux">', s, count=1)
     # фото в Head SPA и «Первый визит»
-    s, n4 = re.subn(r'(<div class="wrap headspa-grid">)', r'\1\n      <img class="lx-photo" src="img/lux/spa.webp" alt="" loading="lazy" width="1400" height="2100">', s, count=1)
+    s, n4 = re.subn(r'(<div class="wrap headspa-grid">)', r'\1\n      <img class="lx-photo" src="img/lux/bowl.webp" alt="" loading="lazy" width="1122" height="1402">', s, count=1)
     s, n5 = re.subn(r'(<div class="visit-intro">.*?)(\s*</div>)',
-                    r'\1\n        <img class="lx-photo lx-visit-photo" src="img/lux/branch.webp" alt="" loading="lazy" width="1200" height="1800">\2', s, count=1, flags=re.S)
-    if (n1, n2, n3, n4, n5) != (1, 1, 1, 1, 1):
-        sys.exit(f"index.html изменился, замены не сработали: {(n1, n2, n3, n4, n5)}")
+                    r'\1\n        <img class="lx-photo lx-visit-photo" src="img/lux/serum.webp" alt="" loading="lazy" width="1122" height="1402">\2', s, count=1, flags=re.S)
+    # пауза-фактура после направлений и фото в «Частых вопросах»
+    s, n6 = re.subn(r'(<section class="band" id="napravleniya".*?</section>)',
+                    lambda m: m.group(1) + '\n\n  <div class="lx-pause"><img src="img/lux/travertine.webp" alt="" loading="lazy" width="1774" height="887"></div>', s, count=1, flags=re.S)
+    s, n7 = re.subn(r'(<p class="faq-note">.*?</p>)', r'\1\n        <img class="lx-photo lx-faq-photo" src="img/lux/towels.webp" alt="" loading="lazy" width="1122" height="1402">', s, count=1, flags=re.S)
+    if (n1, n2, n3, n4, n5, n6, n7) != (1, 1, 1, 1, 1, 1, 1):
+        sys.exit(f"index.html изменился, замены не сработали: {(n1, n2, n3, n4, n5, n6, n7)}")
     s = s.replace("<title>YVE — клиника", "<title>Вариант «лакшери» · YVE — клиника", 1)
     (SITE / "lux.html").write_text(s)
     print("site/lux.html")
