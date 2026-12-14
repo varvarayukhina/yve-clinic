@@ -52,8 +52,8 @@ def main() -> None:
     s, n3 = re.subn(r"<body>", '<body class="lux">', s, count=1)
     # фото в Head SPA и «Первый визит»
     s, n4 = re.subn(r'(<div class="wrap headspa-grid">)', r'\1\n      <img class="lx-photo" src="img/lux/headspa.webp" alt="" loading="lazy" width="1536" height="1024">', s, count=1)
-    s, n5 = re.subn(r'(<div class="visit-intro">.*?)(\s*</div>)',
-                    r'\1\n        <img class="lx-photo lx-visit-photo" src="img/lux/talk.webp" alt="" loading="lazy" width="1536" height="1024">\2', s, count=1, flags=re.S)
+    s, n5 = re.subn(r'(<section class="band dark" id="vizit"[^>]*>\s*<div class="wrap">)',
+                    r'\1\n      <img class="lx-photo lx-visit-photo" src="img/lux/talk.webp" alt="" loading="lazy" width="1536" height="1024">', s, count=1)
     # пауза-фактура после направлений и фото в «Частых вопросах»
     s, n6 = re.subn(r'(<section class="band" id="napravleniya".*?</section>)',
                     lambda m: m.group(1) + '\n\n  <div class="lx-pause"><img src="img/lux/travertine.webp" alt="" loading="lazy" width="1774" height="887"></div>', s, count=1, flags=re.S)

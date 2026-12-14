@@ -139,7 +139,7 @@
 .lux .offer-act .link { color: var(--brass); }
 
 /* ---------- Первый визит ---------- */
-.lux .lx-visit-photo { width: 100%; max-width: 420px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 85% 50%; margin-top: 48px; }
+.lux .lx-visit-photo { grid-column: 1 / -1; width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: 60% 35%; margin-bottom: clamp(24px, 3vw, 48px); }
 .lx-pause img { width: 100%; height: clamp(220px, 32vw, 460px); object-fit: cover; }
 .lux .lx-faq-photo { width: 100%; max-width: 420px; aspect-ratio: 4 / 5; object-fit: cover; margin-top: 40px; }
 .lux .step::before { font: 500 56px/1 var(--display); }
@@ -175,7 +175,7 @@
   .lx-manifest-img { aspect-ratio: 4 / 3; }
   .lux .lx-faq-photo { display: none; }
   .lx-hero-meta { gap: 4px 24px; font-size: 16px; }
-  .lux .lx-visit-photo { max-width: none; aspect-ratio: 4 / 3; object-position: 75% 40%; }
+  .lux .lx-visit-photo { aspect-ratio: 4 / 3; object-position: 72% 40%; }
   .lux .logo b { font-size: 26px; letter-spacing: .12em; margin-right: -.12em; }
   .lux .header .btn, .lux .header.on-hero .btn { padding: 0 14px; letter-spacing: .06em; }
   .lux .btn { letter-spacing: .06em; padding: 0 20px; }
@@ -189,7 +189,8 @@
 /* Крупнее основной текст: на десктопе 18–22px, кнопки и подписи 17px */
 .lux { --bsize: 19px; }
 .lux .lead { font-size: clamp(19px, 1.6vw, 22px); }
-.lux .nav, .lux .h-phone { font-size: 17px; }
+.lux .nav { font-size: 16px; gap: 24px; }
+.lux .h-phone { font-size: 17px; }
 .lux .btn { font-size: 17px; }
 .lux .header .btn { font-size: 16px; }
 .lx-hero .hero-text { font-size: clamp(19px, 1.65vw, 23px); }
@@ -201,3 +202,20 @@
 .lux .step p { font-size: 19px; }
 .lux .find-tags, .lux .contacts dt, .lux .footer, .lux .footer-legal, .lux .offer-act, .lux .place-rating p { font-size: 17px; }
 .lux .find-field input { font-size: 21px; }
+
+/* Одна сетка для всех двухколоночных блоков: 5 к 7, один зазор, верхние края на одной линии */
+.lux { --lx-gap: clamp(40px, 6vw, 96px); }
+.lux .lx-manifest .wrap, .lux .headspa-grid, .lux .dark > .wrap, .lux .faq, .lux .doctor, .lux .offers-head, .lux .contacts {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--lx-gap); align-items: start; }
+.lux .offers-head { align-items: end; }
+.lux .lx-manifest .wrap, .lux .doctor { align-items: center; }
+.lux .visit-intro { top: 110px; }
+.lux .steps { border-top: 0; }
+.lux .step:first-child { padding-top: 6px; }
+@media (min-width: 761px) {
+  .lx-hero-in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--lx-gap); justify-items: start; }
+  .lx-hero-in > * { grid-column: 2; width: auto; max-width: 640px; }
+}
+@media (max-width: 860px) {
+  .lux .lx-manifest .wrap, .lux .headspa-grid, .lux .dark > .wrap, .lux .faq, .lux .doctor, .lux .offers-head, .lux .contacts { grid-template-columns: minmax(0, 1fr); }
+}
