@@ -239,3 +239,17 @@
 .lux .offer-act { margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(242, 235, 220, .16); color: var(--dim); font-size: 17px; }
 .lux .offer-act .link { padding: 14px 22px; background: var(--brass); color: var(--night); text-decoration: none; font-weight: 600; font-size: 16px; letter-spacing: .1em; text-transform: uppercase; }
 .lux .offer-act .link:hover { background: var(--champagne); }
+
+/* Первый экран: кадр процедуры на весь экран, лицо и руки врача сверху, текст — по нижнему краю на затемнении */
+@media (min-width: 761px) {
+  .lx-hero-img img { object-position: 50% 30%; }
+  .lx-hero::before { background:
+    linear-gradient(to top, rgba(20, 21, 15, .97) 0%, rgba(20, 21, 15, .8) 26%, rgba(20, 21, 15, .2) 56%, rgba(20, 21, 15, .1) 78%, rgba(20, 21, 15, .55) 100%); }
+  .lx-hero-in { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; row-gap: 0; padding-top: 52vh; }
+  .lx-hero-in > * { max-width: none; }
+  .lx-hero-in > h1 { grid-column: 1; grid-row: 1 / span 2; align-self: end; }
+  .lx-hero-in > .hero-text { grid-column: 2; grid-row: 1; margin: 0; }
+  .lx-hero-in > .hero-actions { grid-column: 2; grid-row: 2; }
+  .lx-hero-meta { margin-top: clamp(32px, 4vh, 56px); }
+}
+@media (max-width: 760px) { .lux .btn { font-size: 16px; letter-spacing: .04em; padding: 0 16px; } }

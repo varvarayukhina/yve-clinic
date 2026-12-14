@@ -15,7 +15,7 @@ BOOK = "https://n1676841.yclients.ru/company/1501872/personal/menu?o="
 HERO = f"""<section class="hero lx-hero" aria-labelledby="hero-title">
     <picture class="lx-hero-img">
       <source media="(max-width: 760px)" srcset="img/lux/hero-tall.webp">
-      <img src="img/lux/hero-wide.webp" alt="" width="2400" height="1500" fetchpriority="high">
+      <img src="img/lux/hero-wide.webp" alt="" width="3072" height="2048" fetchpriority="high">
     </picture>
     <div class="wrap lx-hero-in">
       <h1 id="hero-title">Косметология<br>и&nbsp;трихология</h1>
@@ -60,7 +60,7 @@ def main() -> None:
     # в направлениях — свои кадры процедур
     for old, new in [('src="img/dir-inject.jpg" alt="" loading="lazy" width="900" height="700"', 'src="img/lux/mark.webp" alt="" loading="lazy" width="1122" height="1402"'),
                      ('src="img/dir-device.jpg" alt="" loading="lazy" width="1600" height="1262"', 'src="img/lux/device.webp" alt="" loading="lazy" width="1122" height="1402"'),
-                     ('src="img/dir-care.jpg" alt="" loading="lazy" width="900" height="600"', 'src="img/lux/care.webp" alt="" loading="lazy" width="1536" height="1024" style="object-position: 52% 50%"'),
+                     ('src="img/dir-care.jpg" alt="" loading="lazy" width="900" height="600"', 'src="img/lux/still.webp" alt="" loading="lazy" width="1536" height="1024" style="object-position: 22% 60%"'),
                      ('src="img/dir-hair.jpg" alt="" loading="lazy" width="1600" height="1067" style="object-position: 50% 37%"', 'src="img/lux/tricho.webp" alt="" loading="lazy" width="1122" height="1402"')]:
         if s.count(old) != 1:
             sys.exit(f"Нет картинки направления: {old[:40]}")
