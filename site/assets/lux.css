@@ -89,7 +89,7 @@
 /* ---------- Основательницы ---------- */
 .lx-manifest { padding-block: clamp(96px, 11vw, 168px); background: var(--night); color: var(--champagne); }
 .lx-manifest .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px clamp(40px, 7vw, 120px); align-items: center; }
-.lx-manifest-img { width: 100%; aspect-ratio: 4 / 5; max-height: 76vh; object-fit: cover; object-position: 50% 60%; }
+.lx-manifest-img { width: 100%; aspect-ratio: 4 / 5; max-height: 76vh; object-fit: cover; object-position: 48% 50%; }
 .lx-manifest h2 { font: 500 clamp(40px, 5.6vw, 80px)/1.04 var(--display); letter-spacing: -.02em; }
 .lx-manifest p { max-width: 36em; margin-top: 26px; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.6; color: var(--dim); }
 .lx-manifest .lx-manifest-names { margin-top: clamp(28px, 3vw, 40px); font: 400 clamp(21px, 1.9vw, 26px)/1.45 var(--display); color: var(--champagne); max-width: 30em; }
@@ -116,7 +116,7 @@
 .lux .headspa .headspa-who { color: var(--brass); font-weight: 600; }
 .lux .headspa-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; align-items: start; }
 .lux .headspa-facts { align-self: start; }
-.lux .headspa-grid .lx-photo { grid-row: span 2; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.lux .headspa-grid .lx-photo { grid-row: span 2; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 62% 75%; }
 .lux .headspa-facts { border-top-color: var(--brass); }
 .lux .headspa-facts > div { border-bottom-color: rgba(242, 235, 220, .16); }
 .lux .headspa-facts dt { color: var(--champagne); }
@@ -139,7 +139,7 @@
 .lux .offer-act .link { color: var(--brass); }
 
 /* ---------- Первый визит ---------- */
-.lux .lx-visit-photo { width: 100%; max-width: 380px; aspect-ratio: 4 / 5; object-fit: cover; margin-top: 48px; }
+.lux .lx-visit-photo { width: 100%; max-width: 420px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 85% 50%; margin-top: 48px; }
 .lx-pause img { width: 100%; height: clamp(220px, 32vw, 460px); object-fit: cover; }
 .lux .lx-faq-photo { width: 100%; max-width: 420px; aspect-ratio: 4 / 5; object-fit: cover; margin-top: 40px; }
 .lux .step::before { font: 500 56px/1 var(--display); }
@@ -175,7 +175,7 @@
   .lx-manifest-img { aspect-ratio: 4 / 3; }
   .lux .lx-faq-photo { display: none; }
   .lx-hero-meta { gap: 4px 24px; font-size: 16px; }
-  .lux .lx-visit-photo { display: none; }
+  .lux .lx-visit-photo { max-width: none; aspect-ratio: 4 / 3; object-position: 75% 40%; }
   .lux .logo b { font-size: 26px; letter-spacing: .12em; margin-right: -.12em; }
   .lux .header .btn, .lux .header.on-hero .btn { padding: 0 14px; letter-spacing: .06em; }
   .lux .btn { letter-spacing: .06em; padding: 0 20px; }

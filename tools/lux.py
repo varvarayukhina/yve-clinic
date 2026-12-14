@@ -34,7 +34,7 @@ HERO = f"""<section class="hero lx-hero" aria-labelledby="hero-title">
 
   <section class="lx-manifest" aria-labelledby="manifest-title">
     <div class="wrap">
-      <img class="lx-manifest-img" src="img/lux/lamp.webp" alt="" loading="lazy" width="1122" height="1402">
+      <img class="lx-manifest-img" src="img/lux/care.webp" alt="" loading="lazy" width="1536" height="1024">
       <div class="lx-manifest-text">
       <h2 id="manifest-title">Клинику основали врачи</h2>
       <p class="lx-manifest-names"><b>Алина Андреевна Исмаилова</b>&nbsp;— врач-косметолог, генеральный директор. <b>Елена Валерьевна Яруткина</b>&nbsp;— главный врач и&nbsp;ведущий трихолог.</p>
@@ -51,15 +51,22 @@ def main() -> None:
     s, n2 = re.subn(r'(<link rel="stylesheet" href="assets/style.css">)', r'\1\n<link rel="stylesheet" href="assets/lux.css">', s, count=1)
     s, n3 = re.subn(r"<body>", '<body class="lux">', s, count=1)
     # фото в Head SPA и «Первый визит»
-    s, n4 = re.subn(r'(<div class="wrap headspa-grid">)', r'\1\n      <img class="lx-photo" src="img/lux/bowl.webp" alt="" loading="lazy" width="1122" height="1402">', s, count=1)
+    s, n4 = re.subn(r'(<div class="wrap headspa-grid">)', r'\1\n      <img class="lx-photo" src="img/lux/headspa.webp" alt="" loading="lazy" width="1536" height="1024">', s, count=1)
     s, n5 = re.subn(r'(<div class="visit-intro">.*?)(\s*</div>)',
-                    r'\1\n        <img class="lx-photo lx-visit-photo" src="img/lux/serum.webp" alt="" loading="lazy" width="1122" height="1402">\2', s, count=1, flags=re.S)
+                    r'\1\n        <img class="lx-photo lx-visit-photo" src="img/lux/talk.webp" alt="" loading="lazy" width="1536" height="1024">\2', s, count=1, flags=re.S)
     # пауза-фактура после направлений и фото в «Частых вопросах»
     s, n6 = re.subn(r'(<section class="band" id="napravleniya".*?</section>)',
                     lambda m: m.group(1) + '\n\n  <div class="lx-pause"><img src="img/lux/travertine.webp" alt="" loading="lazy" width="1774" height="887"></div>', s, count=1, flags=re.S)
     s, n7 = re.subn(r'(<p class="faq-note">.*?</p>)', r'\1\n        <img class="lx-photo lx-faq-photo" src="img/lux/towels.webp" alt="" loading="lazy" width="1122" height="1402">', s, count=1, flags=re.S)
     if (n1, n2, n3, n4, n5, n6, n7) != (1, 1, 1, 1, 1, 1, 1):
         sys.exit(f"index.html изменился, замены не сработали: {(n1, n2, n3, n4, n5, n6, n7)}")
+    # в направлениях — свои кадры процедур
+    for old, new in [('src="img/dir-inject.jpg" alt="" loading="lazy" width="900" height="700"', 'src="img/lux/mark.webp" alt="" loading="lazy" width="1122" height="1402"'),
+                     ('src="img/dir-device.jpg" alt="" loading="lazy" width="1600" height="1262"', 'src="img/lux/device.webp" alt="" loading="lazy" width="1122" height="1402"'),
+                     ('src="img/dir-hair.jpg" alt="" loading="lazy" width="1600" height="1067" style="object-position: 50% 37%"', 'src="img/lux/tricho.webp" alt="" loading="lazy" width="1122" height="1402"')]:
+        if s.count(old) != 1:
+            sys.exit(f"Нет картинки направления: {old[:40]}")
+        s = s.replace(old, new)
     s = s.replace("<title>YVE — клиника", "<title>Вариант «лакшери» · YVE — клиника", 1)
     (SITE / "lux.html").write_text(s)
     print("site/lux.html")
