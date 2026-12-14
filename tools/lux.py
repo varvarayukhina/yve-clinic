@@ -57,6 +57,10 @@ def main() -> None:
         sys.exit("Нет блока «Программы сезона»")
     s = s[:m.start()] + s[m.end():]
     s = s.replace('\n  <section class="band headspa"', m.group(0) + '\n  <section class="band headspa"', 1)
+    # фото основательниц и интерьера — в тёплой цветокоррекции (копии в img/lux, оригиналы не трогаем)
+    for n in ["place-lounge", "place-entrance", "place-reception", "place-mirror", "place-room"]:
+        s = s.replace(f'src="img/{n}.jpg"', f'src="img/lux/{n}.webp"')
+    s = s.replace('src="img/founder.webp"', 'src="img/lux/founder.webp"')
     # в направлениях — свои кадры процедур
     for old, new in [('src="img/dir-inject.jpg" alt="" loading="lazy" width="900" height="700"', 'src="img/lux/mark.webp" alt="" loading="lazy" width="1122" height="1402"'),
                      ('src="img/dir-device.jpg" alt="" loading="lazy" width="1600" height="1262"', 'src="img/lux/device.webp" alt="" loading="lazy" width="1122" height="1402"'),

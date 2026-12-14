@@ -231,7 +231,7 @@
 /* Программы сезона — латунная полоса с тёмными карточками, сразу после направлений: акции должны цеплять глаз */
 .lux .offers { background: var(--brass); color: var(--night); }
 .lux .offers .h2 { color: var(--night); }
-.lux .offers .lead, .lux .offer-foot { color: #2a2513; }
+.lux .offers .lead, .lux .offer-foot { color: var(--night); }
 .lux .offer-list { gap: clamp(16px, 2vw, 24px); }
 .lux .offer { padding: clamp(28px, 2.6vw, 40px) clamp(24px, 2.4vw, 36px) clamp(24px, 2.2vw, 32px); border-top: 0; background: var(--night); color: var(--champagne); }
 .lux .offer h3 { font: 500 clamp(26px, 2.3vw, 34px)/1.15 var(--display); color: var(--champagne); }
@@ -253,3 +253,40 @@
   .lx-hero-meta { margin-top: clamp(32px, 4vh, 56px); }
 }
 @media (max-width: 760px) { .lux .btn { font-size: 16px; letter-spacing: .04em; padding: 0 16px; } }
+
+/* ---------- Правки по финальному ревью ---------- */
+/* фото: HTML-атрибут height не должен ломать пропорции */
+.lux .headspa-grid .lx-photo, .lux .lx-faq-photo, .lux .lx-manifest-img { height: auto; }
+/* Head SPA: фото справа — разбивает повтор «фото слева» */
+@media (min-width: 861px) {
+  .lux .headspa-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .lux .headspa-grid .lx-photo { grid-column: 2; grid-row: 1 / span 2; }
+  .lux .headspa-intro, .lux .headspa-facts { grid-column: 1; }
+}
+/* антиква — только крупно; мелкие заголовки — Golos */
+.lux h3 { hyphens: manual; }
+.lux .qa summary { font: 500 clamp(19px, 1.5vw, 21px)/1.4 var(--body); }
+.lux .contacts dd { font: 500 clamp(19px, 1.6vw, 22px)/1.4 var(--body); }
+.lux .step h3 { font: 600 clamp(21px, 1.7vw, 24px)/1.3 var(--body); }
+.lux .offer h3 { font: 500 clamp(30px, 2.5vw, 36px)/1.12 var(--display); }
+.lux .dir-card h3 { font-size: clamp(28px, 2.4vw, 34px); }
+.lux .doc-person .h3 { font-size: clamp(30px, 2.6vw, 38px); }
+/* выравнивание */
+.lux .doctor { align-items: start; }
+.lx-hero-meta { justify-content: flex-start; text-align: left; }
+.lux .find-tags { flex-wrap: wrap; overflow: visible; white-space: normal; }
+.lux .place-rating iframe { display: none; }
+@media (min-width: 761px) { .lux .header .logo { position: absolute; left: 50%; translate: -50% 0; margin: 0; } }
+/* пауза-фактура — короче */
+.lx-pause img { height: clamp(140px, 14vw, 200px); }
+/* плашка-помощник в языке страницы: без скруглений и широкой тени */
+.lux .helper-bubble { border-radius: 0; border: 1px solid var(--brass); box-shadow: 0 10px 24px -18px rgba(20, 21, 15, .6); background: var(--night); color: var(--champagne); }
+.lux .helper-say { color: var(--champagne); }
+.lux .helper-x { color: var(--dim); }
+.lux .helper-btn { box-shadow: none; }
+@media (max-width: 760px) {
+  .lx-hero-meta { justify-content: center; text-align: center; }
+  .lux .header .wrap { gap: 16px; }
+  .lux .header .btn, .lux .header.on-hero .btn { padding: 0 12px; letter-spacing: .02em; font-size: 16px; }
+  .lux .logo b { font-size: 24px; letter-spacing: .1em; margin-right: -.1em; }
+}
