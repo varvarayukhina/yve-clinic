@@ -119,7 +119,7 @@ document.addEventListener('click', e => {
 });
 
 /* Заявка на перезвон: окошко справа внизу «Хочу быть красивой, но не знаю, с чего начать» */
-const lead = panel('book lead', `<div class="book-bar"><b id="lead-title">Хочу быть красивой, но не знаю, с чего начать</b><button class="book-close" type="button" aria-label="Закрыть">${closeIcon}</button></div>
+const lead = panel('book lead', `<div class="book-bar"><b id="lead-title">Хочу быть красивой, но&nbsp;не&nbsp;знаю, с&nbsp;чего начать</b><button class="book-close" type="button" aria-label="Закрыть">${closeIcon}</button></div>
   <form class="lead-form">
     <p class="lead-intro">Оставьте телефон — администратор перезвонит, ответит на вопросы и поможет выбрать первый шаг.</p>
     <label class="field">Имя<input name="name" autocomplete="given-name" required></label>
