@@ -89,7 +89,8 @@
 /* ---------- Основательницы ---------- */
 .lx-manifest { padding-block: clamp(96px, 11vw, 168px); background: var(--night); color: var(--champagne); }
 .lx-manifest .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px clamp(40px, 7vw, 120px); align-items: center; }
-.lx-manifest-img { width: 100%; aspect-ratio: 4 / 5; max-height: 76vh; object-fit: cover; object-position: 48% 50%; }
+.lx-manifest-img { width: 100%; aspect-ratio: 4 / 5; max-height: 80vh; object-fit: cover; object-position: 50% 30%; }
+.lux .portrait img { object-position: 45% 50%; }
 .lx-manifest h2 { font: 500 clamp(40px, 5.6vw, 80px)/1.04 var(--display); letter-spacing: -.02em; }
 .lx-manifest p { max-width: 36em; margin-top: 26px; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.6; color: var(--dim); }
 .lx-manifest .lx-manifest-names { margin-top: clamp(28px, 3vw, 40px); font: 400 clamp(21px, 1.9vw, 26px)/1.45 var(--display); color: var(--champagne); max-width: 30em; }
@@ -219,3 +220,10 @@
 @media (max-width: 860px) {
   .lux .lx-manifest .wrap, .lux .headspa-grid, .lux .dark > .wrap, .lux .faq, .lux .doctor, .lux .offers-head, .lux .contacts { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Основательницы: каждая отдельной строкой, имя крупно, должность под ним */
+.lx-founders { margin-top: clamp(28px, 3vw, 40px); display: grid; gap: clamp(20px, 2vw, 28px); }
+.lx-founders p { margin: 0; display: grid; gap: 6px; }
+.lx-founders b { font: 500 clamp(24px, 2.2vw, 30px)/1.2 var(--display); color: var(--brass); }
+.lx-founders span { font-size: clamp(18px, 1.5vw, 20px); color: var(--dim); }
+.lx-manifest .lx-founders + p { margin-top: clamp(28px, 3vw, 40px); }

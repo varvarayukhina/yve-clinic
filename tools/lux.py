@@ -34,10 +34,13 @@ HERO = f"""<section class="hero lx-hero" aria-labelledby="hero-title">
 
   <section class="lx-manifest" aria-labelledby="manifest-title">
     <div class="wrap">
-      <img class="lx-manifest-img" src="img/lux/care.webp" alt="" loading="lazy" width="1536" height="1024">
+      <img class="lx-manifest-img" src="img/founder.webp" alt="Алина Андреевна Исмаилова и Елена Валерьевна Яруткина у входа в клинику YVE" loading="lazy" width="947" height="1400">
       <div class="lx-manifest-text">
-      <h2 id="manifest-title">Клинику основали врачи</h2>
-      <p class="lx-manifest-names"><b>Алина Андреевна Исмаилова</b>&nbsp;— врач-косметолог, генеральный директор. <b>Елена Валерьевна Яруткина</b>&nbsp;— главный врач и&nbsp;ведущий трихолог.</p>
+      <h2 id="manifest-title">Ваша красота&nbsp;— в&nbsp;руках врачей</h2>
+      <div class="lx-founders">
+        <p><b>Алина Андреевна Исмаилова</b><span>врач-косметолог, генеральный директор</span></p>
+        <p><b>Елена Валерьевна Яруткина</b><span>главный врач, ведущий трихолог</span></p>
+      </div>
       <p>Каждый план процедур начинается с&nbsp;разговора и&nbsp;осмотра. Врач объясняет, что даст процедура, и&nbsp;говорит прямо, если она не&nbsp;нужна.</p>
       <a class="lx-more" href="#vrach">Познакомиться с&nbsp;командой</a>
       </div>
@@ -60,6 +63,10 @@ def main() -> None:
     s, n7 = re.subn(r'(<p class="faq-note">.*?</p>)', r'\1\n        <img class="lx-photo lx-faq-photo" src="img/lux/towels.webp" alt="" loading="lazy" width="1122" height="1402">', s, count=1, flags=re.S)
     if (n1, n2, n3, n4, n5, n6, n7) != (1, 1, 1, 1, 1, 1, 1):
         sys.exit(f"index.html изменился, замены не сработали: {(n1, n2, n3, n4, n5, n6, n7)}")
+    old = '<div class="portrait"><img src="img/founder.webp" alt="Алина Андреевна Исмаилова и Елена Валерьевна Яруткина у входа в клинику YVE" loading="lazy" width="947" height="1400"></div>'
+    if s.count(old) != 1:
+        sys.exit("Нет фото в «Команде»")
+    s = s.replace(old, '<div class="portrait"><img src="img/lux/care.webp" alt="" loading="lazy" width="1536" height="1024"></div>')
     # в направлениях — свои кадры процедур
     for old, new in [('src="img/dir-inject.jpg" alt="" loading="lazy" width="900" height="700"', 'src="img/lux/mark.webp" alt="" loading="lazy" width="1122" height="1402"'),
                      ('src="img/dir-device.jpg" alt="" loading="lazy" width="1600" height="1262"', 'src="img/lux/device.webp" alt="" loading="lazy" width="1122" height="1402"'),
