@@ -18,7 +18,7 @@ HERO = f"""<section class="hero lx-hero" aria-labelledby="hero-title">
       <img src="img/lux/hero-wide.webp" alt="" width="3072" height="2048" fetchpriority="high">
     </picture>
     <div class="wrap lx-hero-in">
-      <h1 id="hero-title">Косметология<br>и&nbsp;трихология</h1>
+      <h1 id="hero-title"><span class="lx-eyebrow">Клиника YVE</span>Косметология<br>и&nbsp;трихология</h1>
       <p class="hero-text">Красота, какой её задумала природа. Врач назначает только то, что нужно именно вам,&nbsp;— и&nbsp;ничего лишнего.</p>
       <div class="hero-actions">
         <a class="btn btn-solid" href="{BOOK}" data-book>Записаться на&nbsp;консультацию</a>
@@ -28,7 +28,7 @@ HERO = f"""<section class="hero lx-hero" aria-labelledby="hero-title">
     <div class="wrap lx-hero-meta">
       <p><small>Адрес</small><a href="https://yandex.ru/maps/org/yve_clinic/126425808715/" target="_blank" rel="noopener">Москва, ул.&nbsp;1812 года, 8к1</a></p>
       <p><small>Часы работы</small><span>Ежедневно, 10:00–22:00</span></p>
-      <p><small>Яндекс Карты</small><span>«Хорошее место» 2026</span></p>
+      <p class="lx-meta-end"><small>Яндекс Карты</small><span>«Хорошее место» 2026</span></p>
     </div>
   </section>"""
 

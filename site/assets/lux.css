@@ -302,10 +302,7 @@
   .lux .h-phone { font-size: 18px; letter-spacing: .01em; }
   .lux .header .btn, .lux .header.on-hero .btn { min-height: 50px; padding: 0 26px; font-size: 16px; letter-spacing: .14em; }
 }
-@media (min-width: 1600px) {
-  .lux .logo small { display: block; font: 400 16px/1.25 var(--body); color: var(--dim); max-width: 10em; letter-spacing: .01em; }
-  .lux .logo { align-items: center; gap: 18px; }
-}
+.lux .nav a { white-space: nowrap; }
 .lux .header:not(.on-hero) { border-bottom-color: rgba(201, 171, 115, .35); }
 
 /* Подписи первого экрана: подпись латунью над значением, крупно */
@@ -336,4 +333,16 @@
 .lux .lx-find-side .dirs-all { flex: none; }
 @media (max-width: 860px) {
   .lx-find-side { flex-direction: column; align-items: flex-start; margin-top: 18px; }
+}
+
+/* Первый экран: название клиники над заголовком, правый блок не выше заголовка, подписи на всю ширину */
+.lx-eyebrow { display: block; margin-bottom: clamp(14px, 1.6vw, 22px); font: 500 17px/1.2 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--brass); }
+@media (min-width: 761px) {
+  .lx-hero-in { grid-template-columns: max-content minmax(0, 1fr); column-gap: clamp(40px, 5vw, 64px); padding-top: 34vh; }
+  .lx-hero-in > .hero-text, .lx-hero-in > .hero-actions { justify-self: end; width: min(100%, 600px); }
+  .lx-hero .hero-text { font-size: clamp(19px, 1.45vw, 21px); color: var(--champagne); }
+  .lx-hero .hero-actions { flex-wrap: wrap; gap: 12px; }
+  .lx-hero .hero-actions .btn { font-size: 16px; letter-spacing: .08em; padding: 0 20px; }
+  .lux .lx-hero-meta { margin-top: clamp(44px, 6.5vh, 80px); display: flex; justify-content: space-between; }
+  .lx-hero-meta .lx-meta-end { text-align: right; }
 }
