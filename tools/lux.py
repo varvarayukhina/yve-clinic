@@ -65,6 +65,8 @@ def main() -> None:
     for old, new in [('src="img/dir-inject.jpg" alt="" loading="lazy" width="900" height="700"', 'src="img/lux/mark.webp" alt="" loading="lazy" width="1122" height="1402"'),
                      ('src="img/dir-device.jpg" alt="" loading="lazy" width="1600" height="1262"', 'src="img/lux/device.webp" alt="" loading="lazy" width="1122" height="1402"'),
                      ('src="img/dir-care.jpg" alt="" loading="lazy" width="900" height="600"', 'src="img/lux/still.webp" alt="" loading="lazy" width="1536" height="1024" style="object-position: 22% 60%"'),
+                     ('src="img/dir-iv.jpg" alt="" loading="lazy" width="1600" height="1282" style="object-position: 50% 48%"', 'src="img/lux/iv.webp" alt="" loading="lazy" width="1122" height="1402"'),
+                     ('src="img/dir-laser.jpg" alt="" loading="lazy" width="1600" height="1067" style="object-position: 50% 44%"', 'src="img/lux/laser.webp" alt="" loading="lazy" width="1122" height="1402"'),
                      ('src="img/dir-hair.jpg" alt="" loading="lazy" width="1600" height="1067" style="object-position: 50% 37%"', 'src="img/lux/tricho.webp" alt="" loading="lazy" width="1122" height="1402"')]:
         if s.count(old) != 1:
             sys.exit(f"Нет картинки направления: {old[:40]}")
