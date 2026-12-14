@@ -13,3 +13,11 @@ apparaty/*.webp — фото аппаратов с сайтов производ
   lumecca.webp — inmodemd.com (Lumecca Peak); forma.webp — inmodemd.com; diolaze-xl.webp — invasive.ru (ООО «КИТ МЕД»);
   lasemd-ultra.webp — cynosure.com; vivace.webp — shenb.com; ultraformer-mpt.webp — cartessaaesthetics.com;
   volnewmer.webp — classys.com (кадр без логотипа); revixan.webp — revixan.ru (REVIXAN MIDI PLUS)
+
+Вариант «лакшери» (lux.html), фото Unsplash, лицензия Unsplash License (бесплатно, в том числе для коммерческого использования):
+- img/lux/hero-wide.webp, hero-tall.webp — https://unsplash.com/photos/olive-leaves-on-textured-wall-zXfwBxYqGYA
+- img/lux/shadow.webp — https://unsplash.com/photos/shadows-of-branches-fall-upon-the-surface-umswCCtFt3c
+- img/lux/spa.webp — https://unsplash.com/photos/a-couple-of-candles-sitting-on-top-of-a-table-q8xEBCO6DQg
+- img/lux/branch.webp — https://unsplash.com/photos/olive-branch-in-a-clear-glass-bottle-with-water-Ce3wzkvxNHk
+Это настроечные кадры, не интерьер и не пациенты клиники; для запуска — заменить своей съёмкой.
+

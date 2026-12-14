@@ -1,0 +1,174 @@
+/* Вариант «лакшери» главной (lux.html): вечерняя олива, латунь, крупная антиква.
+   Подключается после style.css и меняет только подачу; разметка и скрипты — как на index.html. */
+.lux {
+  --night: #14150f;
+  --olive: #22241a;
+  --olive-2: #2b2d21;
+  --brass: #c9ab73;
+  --brass-deep: #b0915a;
+  --champagne: #f2ebdc;
+  --dim: #d3c9b3;
+
+  --bg: #ebe9e0;
+  --surface: #e3e0d4;
+  --card: #f4f2ea;
+  --ink: #1b1c14;
+  --muted: #4a4a3c;
+  --line: rgba(27, 28, 20, .18);
+  --accent: #4b4e33;
+
+  --btn-bg: var(--olive);
+  --btn-fg: var(--champagne);
+  --btn-hover: var(--night);
+  --btn-r: 0;
+  --r: 0;
+  --r-lg: 0;
+
+  --hero-bg: var(--night);
+  --hero-ink: var(--champagne);
+  --hero-muted: var(--dim);
+  --hero-line: rgba(201, 171, 115, .45);
+  --hero-btn-bg: var(--brass);
+  --hero-btn-fg: var(--night);
+
+  --deep-bg: var(--olive);
+  --deep-ink: var(--champagne);
+  --deep-muted: var(--dim);
+  --deep-line: rgba(242, 235, 220, .18);
+  --deep-accent: var(--brass);
+
+  --display: "Noto Serif Display", Georgia, serif;
+  --big: "Noto Serif Display", Georgia, serif;
+  --dw: 500;
+  --dt: -.015em;
+  --h2: clamp(36px, 4.6vw, 64px);
+  --h3: clamp(26px, 2.4vw, 34px);
+  scrollbar-color: var(--brass-deep) var(--night);
+}
+.lux ::selection { background: var(--brass); color: var(--night); }
+.lux :focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+.lux h2, .lux h3 { font-weight: 500; }
+
+/* Кнопки: прямоугольник, капитель с разрядкой */
+.lux .btn { min-height: 54px; padding: 0 30px; border-width: 1px; font: 600 16px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; }
+.lux .btn-solid:hover { background: var(--night); border-color: var(--night); color: var(--champagne); }
+.lux .btn-ghost:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.lux .hero .btn-solid:hover, .lux .dark .btn-solid:hover, .lux .lx-dark .btn-solid:hover { background: var(--champagne); border-color: var(--champagne); color: var(--night); }
+.lux .hero .btn-ghost, .lux .dark .btn-ghost { border-color: rgba(242, 235, 220, .7); }
+.lux .hero .btn-ghost:hover, .lux .dark .btn-ghost:hover { background: var(--champagne); border-color: var(--champagne); color: var(--night); }
+
+/* Шапка: всегда вечерняя */
+.lux .header { color: var(--champagne); background: color-mix(in srgb, var(--night) 94%, transparent); border-color: rgba(201, 171, 115, .22); }
+.lux .header.on-hero { background: linear-gradient(to bottom, rgba(20, 21, 15, .7), transparent); }
+.lux .logo b { font: 500 32px/1 var(--display); letter-spacing: .32em; margin-right: -.32em; color: var(--champagne); }
+.lux .logo small { color: var(--dim); font-weight: 400; }
+.lux .nav { font-weight: 500; }
+.lux .nav a:hover { text-decoration-color: var(--brass); }
+.lux .header .btn, .lux .header.on-hero .btn { min-height: 44px; padding: 0 20px; background: transparent; border-color: var(--brass); color: var(--champagne); }
+.lux .header .btn:hover { background: var(--brass); border-color: var(--brass); color: var(--night); }
+.lux .menu-panel { background: var(--night); color: var(--champagne); border-color: rgba(201, 171, 115, .3); }
+
+/* ---------- Первый экран ---------- */
+.lx-hero { display: flex; flex-direction: column; justify-content: flex-end; min-height: 100svh; }
+.lx-hero-img, .lx-hero-img img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lx-hero-img { z-index: -2; }
+.lx-hero-img img { object-fit: cover; object-position: 30% 50%; animation: lx-settle 2.4s var(--ease-out) both; }
+.lx-hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(90% 70% at 50% 50%, rgba(20, 21, 15, .62) 0%, rgba(20, 21, 15, .22) 100%),
+    linear-gradient(to top, rgba(20, 21, 15, .94) 0%, rgba(20, 21, 15, .45) 38%, rgba(20, 21, 15, .12) 100%); }
+@keyframes lx-settle { from { transform: scale(1.06); } to { transform: none; } }
+.lx-hero-in { width: 100%; padding-top: 140px; text-align: center; display: grid; justify-items: center; }
+.lx-hero h1 { font: 500 clamp(46px, 7.4vw, 96px)/1.02 var(--display); letter-spacing: -.02em; color: var(--champagne); }
+.lx-hero .hero-text { margin: clamp(22px, 2.6vw, 34px) auto 0; max-width: 30em; font-size: clamp(18px, 1.5vw, 21px); font-weight: 400; line-height: 1.55; color: var(--dim); }
+.lx-hero .hero-actions { justify-content: center; margin-top: clamp(28px, 3vw, 40px); }
+.lx-hero-meta { width: 100%; display: flex; flex-wrap: wrap; justify-content: center; text-align: center; gap: 6px 40px; margin-top: clamp(48px, 7vh, 88px); padding-block: 22px clamp(22px, 3vh, 32px); border-top: 1px solid var(--hero-line); font-size: 16px; color: var(--dim); }
+.lx-hero-meta a { color: var(--champagne); text-decoration: underline; text-decoration-color: rgba(201, 171, 115, .6); text-underline-offset: .3em; text-decoration-thickness: 1px; }
+
+/* ---------- Основательницы ---------- */
+.lx-manifest { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(96px, 12vw, 180px); background: var(--night); color: var(--champagne); text-align: center; }
+.lx-manifest::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url(../img/lux/shadow.webp) center / cover; opacity: .2; filter: grayscale(1) contrast(1.1); }
+.lx-manifest .wrap { display: grid; justify-items: center; }
+.lx-manifest h2 { font: 500 clamp(40px, 5.6vw, 80px)/1.04 var(--display); letter-spacing: -.02em; }
+.lx-manifest p { max-width: 36em; margin-top: 26px; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.6; color: var(--dim); }
+.lx-manifest .lx-manifest-names { margin-top: clamp(28px, 3vw, 40px); font: 400 clamp(21px, 1.9vw, 26px)/1.45 var(--display); color: var(--champagne); max-width: 30em; }
+.lx-manifest b { font-weight: 500; color: var(--brass); }
+.lx-more { margin-top: 36px; color: var(--brass); font-size: 16px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .45em; }
+.lx-more:hover { color: var(--champagne); }
+
+/* ---------- Направления ---------- */
+.lux .dirs-head { margin-bottom: clamp(32px, 4vw, 56px); }
+.lux .dirs-all { font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: 16px; }
+.lux .find-field input { height: 58px; border: 0; border-bottom: 1px solid var(--ink); background: transparent; padding: 0 4px; font: 400 20px var(--body); }
+.lux .find-field .btn { height: 58px; }
+.lux .find-tags a { border-width: 1px; }
+.lux .dir-cards { gap: clamp(36px, 4vw, 56px) clamp(20px, 2.4vw, 36px); }
+.lux .dir-card a { border: 0; border-radius: 0; background: transparent; overflow: visible; }
+.lux .dir-card img { aspect-ratio: 4 / 5; filter: saturate(.82) contrast(1.02); }
+.lux .dc-body { padding: 22px 0 0; gap: 10px; border-top: 0; }
+.lux .dir-card h3 { font: 500 clamp(26px, 2.2vw, 32px)/1.12 var(--display); }
+.lux .dc-arrow { color: var(--accent); }
+
+/* ---------- Head SPA ---------- */
+.lux .headspa { background: var(--olive); color: var(--champagne); }
+.lux .headspa .lead, .lux .headspa .headspa-facts dd { color: var(--dim); }
+.lux .headspa .headspa-who { color: var(--brass); font-weight: 600; }
+.lux .headspa-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; align-items: start; }
+.lux .headspa-facts { align-self: start; }
+.lux .headspa-grid .lx-photo { grid-row: span 2; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 70% 45%; }
+.lux .headspa-facts { border-top-color: var(--brass); }
+.lux .headspa-facts > div { border-bottom-color: rgba(242, 235, 220, .16); }
+.lux .headspa-facts dt { color: var(--champagne); }
+.lux .headspa .btn-solid { background: var(--brass); border-color: var(--brass); color: var(--night); }
+.lux .headspa .btn-solid:hover { background: var(--champagne); border-color: var(--champagne); }
+.lux .headspa .link { color: var(--champagne); text-decoration-color: rgba(201, 171, 115, .7); }
+
+/* ---------- Команда ---------- */
+.lux .portrait img { filter: saturate(.9); }
+.lux .doc-person .h3 { font: 500 var(--h3)/1.15 var(--display); }
+
+/* ---------- Программы ---------- */
+.lux .offers { background: var(--night); color: var(--champagne); }
+.lux .offers .lead, .lux .offer-foot { color: var(--dim); }
+.lux .offer-list { gap: 0 clamp(20px, 2.4vw, 40px); }
+.lux .offer { padding: 28px 0 22px; border-radius: 0; background: transparent; box-shadow: none; border-top: 1px solid var(--brass); }
+.lux .offer h3 { font: 500 clamp(24px, 2vw, 30px)/1.18 var(--display); color: var(--champagne); }
+.lux .offer p { color: var(--dim); }
+.lux .offer-act { border-top-color: rgba(242, 235, 220, .16); color: var(--dim); }
+.lux .offer-act .link { color: var(--brass); }
+
+/* ---------- Первый визит ---------- */
+.lux .lx-visit-photo { width: 100%; max-width: 360px; aspect-ratio: 3 / 4; object-fit: cover; margin-top: 48px; filter: grayscale(.25); }
+.lux .step::before { font: 500 56px/1 var(--display); }
+.lux .step h3 { font: 500 clamp(24px, 2.1vw, 30px)/1.2 var(--display); }
+
+/* ---------- Вопросы, контакты, подвал ---------- */
+.lux .qa summary { font: 500 clamp(21px, 1.8vw, 25px)/1.3 var(--display); }
+.lux .qa { border-top-color: var(--line); }
+.lux #kontakty { background: var(--surface); }
+.lux .contacts dd { font-family: var(--display); }
+.lux .place-map img { border: 0; }
+.lux .footer { background: var(--night); color: var(--dim); }
+.lux .footer .logo b { color: var(--champagne); }
+.lux .footer-legal { border-top-color: rgba(201, 171, 115, .3); }
+.lux .warning { color: var(--champagne); }
+.lux .helper-btn { background: var(--night); color: var(--brass); border-color: var(--brass); }
+
+@media (max-width: 860px) {
+  .lux .headspa-grid { grid-template-columns: 1fr; }
+  .lux .headspa-grid .lx-photo { grid-row: auto; aspect-ratio: 4 / 3; }
+}
+@media (max-width: 760px) {
+  .lx-hero h1 { font-size: clamp(40px, 11vw, 56px); }
+  .lx-hero-img img { object-position: 40% 50%; }
+  .lx-hero-meta { gap: 4px 24px; font-size: 16px; }
+  .lux .lx-visit-photo { display: none; }
+  .lux .logo b { font-size: 26px; letter-spacing: .12em; margin-right: -.12em; }
+  .lux .header .btn, .lux .header.on-hero .btn { padding: 0 14px; letter-spacing: .06em; }
+  .lux .btn { letter-spacing: .06em; padding: 0 20px; }
+  .lx-hero .hero-actions { width: 100%; }
+  .lx-hero .hero-actions .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lx-hero-img img { animation: none; }
+}
