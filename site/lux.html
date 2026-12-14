@@ -197,7 +197,7 @@
           <h2 class="h2" id="dirs-title">С&nbsp;чего начнём</h2>
           <p class="lead dirs-note">Лицо, волосы, тело&nbsp;— выберите, чему сегодня хочется уделить внимание.</p>
         </div>
-        <a class="link dirs-all" href="uslugi.html">Весь прайс</a>
+        <a class="link dirs-all" href="uslugi.html">Список процедур</a>
       </div>
       <div class="find">
         <form class="find-form" action="uslugi.html" role="search">
@@ -426,5 +426,6 @@
 
 <script src="assets/services.js"></script>
 <script src="assets/app.js"></script>
+<script>document.querySelectorAll('.offer h3').forEach(h => { h.innerHTML = h.innerHTML.replace(' + ', '<span class="lx-plus" aria-hidden="true">+</span><span class="visually-hidden"> и </span>'); });</script>
 </body>
 </html>

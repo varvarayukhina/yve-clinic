@@ -189,8 +189,10 @@
 
 /* Одна сетка для всех двухколоночных блоков: 5 к 7, один зазор, верхние края на одной линии */
 .lux { --lx-gap: clamp(40px, 6vw, 96px); }
-.lux .lux .offers-head { align-items: end; }
-.lux .lux .visit-intro { top: 110px; }
+.lux .headspa-grid, .lux .dark > .wrap, .lux .faq, .lux .doctor, .lux .offers-head, .lux .contacts {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--lx-gap); align-items: start; }
+.lux .offers-head { align-items: end; }
+.lux .visit-intro { top: 110px; }
 .lux .steps { border-top: 0; }
 .lux .step:first-child { padding-top: 6px; }
 @media (min-width: 761px) {
@@ -198,7 +200,8 @@
   .lx-hero-in > * { grid-column: 2; width: auto; max-width: 640px; }
 }
 @media (max-width: 860px) {
-  .lux }
+  .lux .headspa-grid, .lux .dark > .wrap, .lux .faq, .lux .doctor, .lux .offers-head, .lux .contacts { grid-template-columns: minmax(0, 1fr); }
+}
 
 
 /* Программы сезона — латунная полоса с тёмными карточками, сразу после направлений: акции должны цеплять глаз */
@@ -229,7 +232,8 @@
 
 /* ---------- Правки по финальному ревью ---------- */
 /* фото: HTML-атрибут height не должен ломать пропорции */
-.lux .headspa-grid .lx-photo, .lux .lx-faq-photo, .lux /* Head SPA: фото справа — разбивает повтор «фото слева» */
+.lux .headspa-grid .lx-photo, .lux .lx-faq-photo { height: auto; }
+/* Head SPA: фото справа — разбивает повтор «фото слева» */
 @media (min-width: 861px) {
   .lux .headspa-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
   .lux .headspa-grid .lx-photo { grid-column: 2; grid-row: 1 / span 2; }
@@ -240,7 +244,7 @@
 .lux .qa summary { font: 500 clamp(19px, 1.5vw, 21px)/1.4 var(--body); }
 .lux .contacts dd { font: 500 clamp(19px, 1.6vw, 22px)/1.4 var(--body); }
 .lux .step h3 { font: 600 clamp(21px, 1.7vw, 24px)/1.3 var(--body); }
-.lux .offer h3 { font: 500 clamp(30px, 2.5vw, 36px)/1.12 var(--display); }
+.lux .offer h3 { font: 500 clamp(26px, 2.1vw, 32px)/1.12 var(--display); hyphens: auto; }
 .lux .dir-card h3 { font-size: clamp(28px, 2.4vw, 34px); }
 .lux .doc-person .h3 { font-size: clamp(30px, 2.6vw, 38px); }
 /* выравнивание */
@@ -271,3 +275,20 @@
 .lux .dark .btn-solid:hover { background: var(--champagne); border-color: var(--champagne); }
 /* окна записи и заявки — прямоугольные */
 .lux dialog.book { border-radius: 0; }
+
+/* ---------- Второй заход ревью ---------- */
+/* помощник не закрывает кнопки первого экрана: появляется, когда первый экран пройден */
+.lux:has(.header.on-hero) .helper { opacity: 0; visibility: hidden; pointer-events: none; }
+.lux .helper { transition: opacity .4s var(--ease-out), visibility .4s; }
+.lux .helper-btn { border-radius: 0; }
+/* программы: «+» латунью между двумя процедурами */
+.lx-plus { display: block; margin: 4px 0; font: 400 1.5em/1 var(--display); color: var(--brass); }
+/* шапка на десктопе: логотип слева, меню и запись справа */
+@media (min-width: 761px) {
+  .lux .header .logo { position: static; translate: none; order: -2; margin-right: auto; }
+  .lux .nav { order: -1; margin-right: 24px; }
+}
+/* первый экран на десктопе: лицо выше текста — кадр сдвинут вверх */
+@media (min-width: 761px) {
+  .lx-hero-img img { top: -18%; height: 118%; object-position: 50% 20%; }
+}

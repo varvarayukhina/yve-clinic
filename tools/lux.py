@@ -69,6 +69,9 @@ def main() -> None:
         if s.count(old) != 1:
             sys.exit(f"Нет картинки направления: {old[:40]}")
         s = s.replace(old, new)
+    # в названиях программ «+» — отдельной латунной строкой: две процедуры за визит видно сразу
+    s = s.replace("</body>", """<script>document.querySelectorAll('.offer h3').forEach(h => { h.innerHTML = h.innerHTML.replace(' + ', '<span class="lx-plus" aria-hidden="true">+</span><span class="visually-hidden"> и </span>'); });</script>
+</body>""", 1)
     s = s.replace("<title>YVE — клиника", "<title>Вариант «лакшери» · YVE — клиника", 1)
     (SITE / "lux.html").write_text(s)
     print("site/lux.html")
