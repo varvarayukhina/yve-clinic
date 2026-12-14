@@ -30,21 +30,6 @@ HERO = f"""<section class="hero lx-hero" aria-labelledby="hero-title">
       <span>Ежедневно, 10:00–22:00</span>
       <span>«Хорошее место» 2026 по&nbsp;версии Яндекс Карт</span>
     </div>
-  </section>
-
-  <section class="lx-manifest" aria-labelledby="manifest-title">
-    <div class="wrap">
-      <img class="lx-manifest-img" src="img/founder.webp" alt="Алина Андреевна Исмаилова и Елена Валерьевна Яруткина у входа в клинику YVE" loading="lazy" width="947" height="1400">
-      <div class="lx-manifest-text">
-      <h2 id="manifest-title">Ваша красота&nbsp;— в&nbsp;руках врачей</h2>
-      <div class="lx-founders">
-        <p><b>Алина Андреевна Исмаилова</b><span>врач-косметолог, генеральный директор</span></p>
-        <p><b>Елена Валерьевна Яруткина</b><span>главный врач, ведущий трихолог</span></p>
-      </div>
-      <p>Каждый план процедур начинается с&nbsp;разговора и&nbsp;осмотра. Врач объясняет, что даст процедура, и&nbsp;говорит прямо, если она не&nbsp;нужна.</p>
-      <a class="lx-more" href="#vrach">Познакомиться с&nbsp;командой</a>
-      </div>
-    </div>
   </section>"""
 
 
@@ -53,23 +38,29 @@ def main() -> None:
     s, n1 = re.subn(r'<section class="hero".*?</section>', lambda m: HERO, s, count=1, flags=re.S)
     s, n2 = re.subn(r'(<link rel="stylesheet" href="assets/style.css">)', r'\1\n<link rel="stylesheet" href="assets/lux.css">', s, count=1)
     s, n3 = re.subn(r"<body>", '<body class="lux">', s, count=1)
-    # фото в Head SPA и «Первый визит»
+    # фото в Head SPA
     s, n4 = re.subn(r'(<div class="wrap headspa-grid">)', r'\1\n      <img class="lx-photo" src="img/lux/headspa.webp" alt="" loading="lazy" width="1536" height="1024">', s, count=1)
-    s, n5 = re.subn(r'(<section class="band dark" id="vizit"[^>]*>\s*<div class="wrap">)',
-                    r'\1\n      <img class="lx-photo lx-visit-photo" src="img/lux/talk.webp" alt="" loading="lazy" width="1536" height="1024">', s, count=1)
-    # пауза-фактура после направлений и фото в «Частых вопросах»
-    s, n6 = re.subn(r'(<section class="band" id="napravleniya".*?</section>)',
+    n5 = 1
+    # пауза-фактура после Head SPA и фото в «Частых вопросах»
+    s, n6 = re.subn(r'(<section class="band headspa" id="head-spa".*?</section>)',
                     lambda m: m.group(1) + '\n\n  <div class="lx-pause"><img src="img/lux/travertine.webp" alt="" loading="lazy" width="1774" height="887"></div>', s, count=1, flags=re.S)
     s, n7 = re.subn(r'(<p class="faq-note">.*?</p>)', r'\1\n        <img class="lx-photo lx-faq-photo" src="img/lux/towels.webp" alt="" loading="lazy" width="1122" height="1402">', s, count=1, flags=re.S)
     if (n1, n2, n3, n4, n5, n6, n7) != (1, 1, 1, 1, 1, 1, 1):
         sys.exit(f"index.html изменился, замены не сработали: {(n1, n2, n3, n4, n5, n6, n7)}")
-    old = '<div class="portrait"><img src="img/founder.webp" alt="Алина Андреевна Исмаилова и Елена Валерьевна Яруткина у входа в клинику YVE" loading="lazy" width="947" height="1400"></div>'
+    old = '<h2 class="h2" id="doctor-title">Команда клиники</h2>'
     if s.count(old) != 1:
-        sys.exit("Нет фото в «Команде»")
-    s = s.replace(old, '<div class="portrait"><img src="img/lux/care.webp" alt="" loading="lazy" width="1536" height="1024"></div>')
+        sys.exit("Нет заголовка «Команда клиники»")
+    s = s.replace(old, '<h2 class="h2" id="doctor-title">Ваша красота&nbsp;— в&nbsp;руках врачей</h2>')
+    # программы сезона — сразу после направлений
+    m = re.search(r'\n  <section class="band offers" id="kompleksy".*?</section>\n', s, flags=re.S)
+    if not m:
+        sys.exit("Нет блока «Программы сезона»")
+    s = s[:m.start()] + s[m.end():]
+    s = s.replace('\n  <section class="band headspa"', m.group(0) + '\n  <section class="band headspa"', 1)
     # в направлениях — свои кадры процедур
     for old, new in [('src="img/dir-inject.jpg" alt="" loading="lazy" width="900" height="700"', 'src="img/lux/mark.webp" alt="" loading="lazy" width="1122" height="1402"'),
                      ('src="img/dir-device.jpg" alt="" loading="lazy" width="1600" height="1262"', 'src="img/lux/device.webp" alt="" loading="lazy" width="1122" height="1402"'),
+                     ('src="img/dir-care.jpg" alt="" loading="lazy" width="900" height="600"', 'src="img/lux/care.webp" alt="" loading="lazy" width="1536" height="1024" style="object-position: 52% 50%"'),
                      ('src="img/dir-hair.jpg" alt="" loading="lazy" width="1600" height="1067" style="object-position: 50% 37%"', 'src="img/lux/tricho.webp" alt="" loading="lazy" width="1122" height="1402"')]:
         if s.count(old) != 1:
             sys.exit(f"Нет картинки направления: {old[:40]}")

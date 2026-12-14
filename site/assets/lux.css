@@ -227,3 +227,15 @@
 .lx-founders b { font: 500 clamp(24px, 2.2vw, 30px)/1.2 var(--display); color: var(--brass); }
 .lx-founders span { font-size: clamp(18px, 1.5vw, 20px); color: var(--dim); }
 .lx-manifest .lx-founders + p { margin-top: clamp(28px, 3vw, 40px); }
+
+/* Программы сезона — латунная полоса с тёмными карточками, сразу после направлений: акции должны цеплять глаз */
+.lux .offers { background: var(--brass); color: var(--night); }
+.lux .offers .h2 { color: var(--night); }
+.lux .offers .lead, .lux .offer-foot { color: #2a2513; }
+.lux .offer-list { gap: clamp(16px, 2vw, 24px); }
+.lux .offer { padding: clamp(28px, 2.6vw, 40px) clamp(24px, 2.4vw, 36px) clamp(24px, 2.2vw, 32px); border-top: 0; background: var(--night); color: var(--champagne); }
+.lux .offer h3 { font: 500 clamp(26px, 2.3vw, 34px)/1.15 var(--display); color: var(--champagne); }
+.lux .offer p { color: var(--dim); }
+.lux .offer-act { margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(242, 235, 220, .16); color: var(--dim); font-size: 17px; }
+.lux .offer-act .link { padding: 14px 22px; background: var(--brass); color: var(--night); text-decoration: none; font-weight: 600; font-size: 16px; letter-spacing: .1em; text-transform: uppercase; }
+.lux .offer-act .link:hover { background: var(--champagne); }
