@@ -292,3 +292,26 @@
 @media (min-width: 761px) {
   .lx-hero-img img { top: -18%; height: 118%; object-position: 50% 20%; }
 }
+
+/* Шапка: крупнее и спокойнее — выше полоса, крупные пункты, логотип с разрядкой */
+@media (min-width: 961px) {
+  .lux .header .wrap { height: 92px; gap: 32px; }
+  .lux .logo b { font: 500 38px/1 var(--display); letter-spacing: .34em; margin-right: -.34em; }
+  .lux .nav { gap: 30px; font-size: 18px; }
+  .lux .nav a { padding-block: 8px; }
+  .lux .h-phone { font-size: 18px; letter-spacing: .01em; }
+  .lux .header .btn, .lux .header.on-hero .btn { min-height: 50px; padding: 0 26px; font-size: 16px; letter-spacing: .14em; }
+}
+@media (min-width: 1600px) {
+  .lux .logo small { display: block; font: 400 16px/1.25 var(--body); color: var(--dim); max-width: 10em; letter-spacing: .01em; }
+  .lux .logo { align-items: center; gap: 18px; }
+}
+.lux .header:not(.on-hero) { border-bottom-color: rgba(201, 171, 115, .35); }
+
+/* Подписи первого экрана: подпись латунью над значением, крупно */
+.lux .lx-hero-meta { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 14px clamp(40px, 6vw, 96px); font-size: 20px; color: var(--champagne); }
+.lx-hero-meta p { margin: 0; display: grid; gap: 6px; }
+.lx-hero-meta small { font: 500 16px/1.2 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--brass); }
+@media (max-width: 760px) {
+  .lux .lx-hero-meta { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 18px; font-size: 19px; }
+}
