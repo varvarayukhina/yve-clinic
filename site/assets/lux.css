@@ -86,17 +86,7 @@
 .lx-hero-meta { width: 100%; display: flex; flex-wrap: wrap; justify-content: center; text-align: center; gap: 6px 40px; margin-top: clamp(48px, 7vh, 88px); padding-block: 22px clamp(22px, 3vh, 32px); border-top: 1px solid var(--hero-line); font-size: 16px; color: var(--dim); }
 .lx-hero-meta a { color: var(--champagne); text-decoration: underline; text-decoration-color: rgba(201, 171, 115, .6); text-underline-offset: .3em; text-decoration-thickness: 1px; }
 
-/* ---------- Основательницы ---------- */
-.lx-manifest { padding-block: clamp(96px, 11vw, 168px); background: var(--night); color: var(--champagne); }
-.lx-manifest .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px clamp(40px, 7vw, 120px); align-items: center; }
-.lx-manifest-img { width: 100%; aspect-ratio: 4 / 5; max-height: 80vh; object-fit: cover; object-position: 50% 30%; }
 .lux .portrait img { object-position: 45% 50%; }
-.lx-manifest h2 { font: 500 clamp(40px, 5.6vw, 80px)/1.04 var(--display); letter-spacing: -.02em; }
-.lx-manifest p { max-width: 36em; margin-top: 26px; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.6; color: var(--dim); }
-.lx-manifest .lx-manifest-names { margin-top: clamp(28px, 3vw, 40px); font: 400 clamp(21px, 1.9vw, 26px)/1.45 var(--display); color: var(--champagne); max-width: 30em; }
-.lx-manifest b { font-weight: 500; color: var(--brass); }
-.lx-more { margin-top: 36px; color: var(--brass); font-size: 16px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .45em; }
-.lx-more:hover { color: var(--champagne); }
 
 /* ---------- Направления ---------- */
 .lux .dirs-head { margin-bottom: clamp(32px, 4vw, 56px); }
@@ -140,7 +130,6 @@
 .lux .offer-act .link { color: var(--brass); }
 
 /* ---------- Первый визит ---------- */
-.lux .lx-visit-photo { grid-column: 1 / -1; width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: 60% 35%; margin-bottom: clamp(24px, 3vw, 48px); }
 .lx-pause img { width: 100%; height: clamp(220px, 32vw, 460px); object-fit: cover; }
 .lux .lx-faq-photo { width: 100%; max-width: 420px; aspect-ratio: 4 / 5; object-fit: cover; margin-top: 40px; }
 .lux .step::before { font: 500 56px/1 var(--display); }
@@ -172,12 +161,9 @@
   .lx-hero-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--night) 0%, rgba(20, 21, 15, 0) 38%), linear-gradient(to bottom, rgba(20, 21, 15, .6) 0%, rgba(20, 21, 15, 0) 22%); }
   .lx-hero-in { justify-items: center; text-align: center; padding-top: 8px; margin-top: -48px; position: relative; }
   .lx-hero .hero-actions { justify-content: center; }
-  .lx-manifest .wrap { grid-template-columns: 1fr; }
-  .lx-manifest-img { aspect-ratio: 4 / 3; }
-  .lux .lx-faq-photo { display: none; }
+      .lux .lx-faq-photo { display: none; }
   .lx-hero-meta { gap: 4px 24px; font-size: 16px; }
-  .lux .lx-visit-photo { aspect-ratio: 4 / 3; object-position: 72% 40%; }
-  .lux .logo b { font-size: 26px; letter-spacing: .12em; margin-right: -.12em; }
+    .lux .logo b { font-size: 26px; letter-spacing: .12em; margin-right: -.12em; }
   .lux .header .btn, .lux .header.on-hero .btn { padding: 0 14px; letter-spacing: .06em; }
   .lux .btn { letter-spacing: .06em; padding: 0 20px; }
   .lx-hero .hero-actions { width: 100%; }
@@ -196,9 +182,6 @@
 .lux .header .btn { font-size: 16px; }
 .lx-hero .hero-text { font-size: clamp(19px, 1.65vw, 23px); }
 .lx-hero-meta { font-size: 17px; }
-.lx-manifest p { font-size: clamp(19px, 1.6vw, 22px); }
-.lx-manifest .lx-manifest-names { font-size: clamp(22px, 2.1vw, 29px); }
-.lx-more { font-size: 17px; }
 .lux .dir-card p, .lux .offer p, .lux .qa p, .lux .headspa-facts dd, .lux .headspa-facts dt, .lux .facts, .lux .doctor .role { font-size: 18.5px; }
 .lux .step p { font-size: 19px; }
 .lux .find-tags, .lux .contacts dt, .lux .footer, .lux .footer-legal, .lux .offer-act, .lux .place-rating p { font-size: 17px; }
@@ -206,11 +189,8 @@
 
 /* Одна сетка для всех двухколоночных блоков: 5 к 7, один зазор, верхние края на одной линии */
 .lux { --lx-gap: clamp(40px, 6vw, 96px); }
-.lux .lx-manifest .wrap, .lux .headspa-grid, .lux .dark > .wrap, .lux .faq, .lux .doctor, .lux .offers-head, .lux .contacts {
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--lx-gap); align-items: start; }
-.lux .offers-head { align-items: end; }
-.lux .lx-manifest .wrap, .lux .doctor { align-items: center; }
-.lux .visit-intro { top: 110px; }
+.lux .lux .offers-head { align-items: end; }
+.lux .lux .visit-intro { top: 110px; }
 .lux .steps { border-top: 0; }
 .lux .step:first-child { padding-top: 6px; }
 @media (min-width: 761px) {
@@ -218,15 +198,8 @@
   .lx-hero-in > * { grid-column: 2; width: auto; max-width: 640px; }
 }
 @media (max-width: 860px) {
-  .lux .lx-manifest .wrap, .lux .headspa-grid, .lux .dark > .wrap, .lux .faq, .lux .doctor, .lux .offers-head, .lux .contacts { grid-template-columns: minmax(0, 1fr); }
-}
+  .lux }
 
-/* Основательницы: каждая отдельной строкой, имя крупно, должность под ним */
-.lx-founders { margin-top: clamp(28px, 3vw, 40px); display: grid; gap: clamp(20px, 2vw, 28px); }
-.lx-founders p { margin: 0; display: grid; gap: 6px; }
-.lx-founders b { font: 500 clamp(24px, 2.2vw, 30px)/1.2 var(--display); color: var(--brass); }
-.lx-founders span { font-size: clamp(18px, 1.5vw, 20px); color: var(--dim); }
-.lx-manifest .lx-founders + p { margin-top: clamp(28px, 3vw, 40px); }
 
 /* Программы сезона — латунная полоса с тёмными карточками, сразу после направлений: акции должны цеплять глаз */
 .lux .offers { background: var(--brass); color: var(--night); }
@@ -256,8 +229,7 @@
 
 /* ---------- Правки по финальному ревью ---------- */
 /* фото: HTML-атрибут height не должен ломать пропорции */
-.lux .headspa-grid .lx-photo, .lux .lx-faq-photo, .lux .lx-manifest-img { height: auto; }
-/* Head SPA: фото справа — разбивает повтор «фото слева» */
+.lux .headspa-grid .lx-photo, .lux .lx-faq-photo, .lux /* Head SPA: фото справа — разбивает повтор «фото слева» */
 @media (min-width: 861px) {
   .lux .headspa-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
   .lux .headspa-grid .lx-photo { grid-column: 2; grid-row: 1 / span 2; }
@@ -290,3 +262,12 @@
   .lux .header .btn, .lux .header.on-hero .btn { padding: 0 12px; letter-spacing: .02em; font-size: 16px; }
   .lux .logo b { font-size: 24px; letter-spacing: .1em; margin-right: -.1em; }
 }
+
+/* фокус: тёмная обводка на светлом и латунном, латунная — на тёмном */
+.lux :focus-visible { outline-color: var(--ink); }
+.lux .hero :focus-visible, .lux .header :focus-visible, .lux .dark :focus-visible, .lux .headspa :focus-visible, .lux .footer :focus-visible, .lux .offer :focus-visible { outline-color: var(--brass); }
+/* «Первый визит»: главная кнопка латунная, как на первом экране и в Head SPA */
+.lux .dark .btn-solid { background: var(--brass); border-color: var(--brass); color: var(--night); }
+.lux .dark .btn-solid:hover { background: var(--champagne); border-color: var(--champagne); }
+/* окна записи и заявки — прямоугольные */
+.lux dialog.book { border-radius: 0; }

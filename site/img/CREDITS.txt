@@ -15,7 +15,8 @@ apparaty/*.webp — фото аппаратов с сайтов производ
   volnewmer.webp — classys.com (кадр без логотипа); revixan.webp — revixan.ru (REVIXAN MIDI PLUS)
 
 Вариант «лакшери» (lux.html), img/lux/*.webp — сгенерированы ИИ (веб-версия чат-ассистента, 14.12.2026) по промтам натюрмортов
-hero-wide/hero-tall (аптекарский натюрморт), towels, travertine — натюрморты; care, mark, device, tricho, headspa, talk —
+still (аптекарский натюрморт), towels, travertine — натюрморты; hero-wide/hero-tall (уход с сывороткой), mark, device, tricho, headspa —
 постановочные кадры с людьми (люди вымышлены, врачи показаны только руками). Не пациенты и не врачи клиники, не результаты процедур;
 для запуска лучше заменить своей съёмкой.
 
+Также img/lux/founder.webp и img/lux/place-*.webp — копии фото клиники с тёплой цветокоррекцией для варианта «лакшери».
