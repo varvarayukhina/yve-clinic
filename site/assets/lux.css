@@ -185,3 +185,19 @@
 @media (prefers-reduced-motion: reduce) {
   .lx-hero-img img { animation: none; }
 }
+
+/* Крупнее основной текст: на десктопе 18–22px, кнопки и подписи 17px */
+.lux { --bsize: 19px; }
+.lux .lead { font-size: clamp(19px, 1.6vw, 22px); }
+.lux .nav, .lux .h-phone { font-size: 17px; }
+.lux .btn { font-size: 17px; }
+.lux .header .btn { font-size: 16px; }
+.lx-hero .hero-text { font-size: clamp(19px, 1.65vw, 23px); }
+.lx-hero-meta { font-size: 17px; }
+.lx-manifest p { font-size: clamp(19px, 1.6vw, 22px); }
+.lx-manifest .lx-manifest-names { font-size: clamp(22px, 2.1vw, 29px); }
+.lx-more { font-size: 17px; }
+.lux .dir-card p, .lux .offer p, .lux .qa p, .lux .headspa-facts dd, .lux .headspa-facts dt, .lux .facts, .lux .doctor .role { font-size: 18.5px; }
+.lux .step p { font-size: 19px; }
+.lux .find-tags, .lux .contacts dt, .lux .footer, .lux .footer-legal, .lux .offer-act, .lux .place-rating p { font-size: 17px; }
+.lux .find-field input { font-size: 21px; }
