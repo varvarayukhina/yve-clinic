@@ -386,3 +386,7 @@
 .lux .lead .lead-form .btn:hover { background: var(--champagne); border-color: var(--champagne); color: var(--night); }
 .lux .lead .lead-done { color: var(--dim); }
 .lux .lead .lead-done .h3 { color: var(--champagne); }
+
+/* Шапка: в лакшери-варианте не уезжает при прокрутке; как только страница сдвинулась, у шапки сплошной фон, чтобы заголовок первого экрана не проезжал под логотипом */
+.lux .header.away { translate: none; }
+.lux .header.on-hero.scrolled { background: color-mix(in srgb, var(--night) 94%, transparent); }

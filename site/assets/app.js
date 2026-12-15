@@ -416,5 +416,6 @@ let lastY = scrollY;
 addEventListener('scroll', () => {
   const y = scrollY;
   header.classList.toggle('away', y > lastY && y > 400 && !header.querySelector('details[open]'));
+  header.classList.toggle('scrolled', y > 8);
   lastY = y;
 }, { passive: true });
