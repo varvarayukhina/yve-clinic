@@ -366,27 +366,78 @@
 
 /* Окно заявки: тёмное, компактное, поля в одну строку линиями, кнопка латунью */
 .lux dialog.book.lead { width: min(392px, calc(100vw - 16px)); background: var(--night); color: var(--champagne); border: 1px solid var(--brass); box-shadow: none; }
-.lux .lead .book-bar { padding: 22px 8px 0 24px; border-bottom: 0; }
-.lux .lead .book-bar b { font: 400 22px/1.2 var(--big); text-wrap: balance; }
-.lux .lead .book-close { width: 40px; height: 40px; border-radius: 0; color: var(--dim); }
-.lux .lead .book-close:hover { background: none; color: var(--brass); }
-.lux .lead .lead-form { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); column-gap: 20px; row-gap: 20px; padding: 12px 24px 24px; }
-.lux .lead .lead-form > :not(.field) { grid-column: 1 / -1; }
-.lux .lead .lead-intro { font-size: 16px; line-height: 1.45; color: var(--dim); }
-.lux .lead .field { gap: 2px; font: 400 16px/1.2 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--brass); }
-.lux .lead .field input { width: 100%; min-width: 0; height: 42px; padding: 0; border: 0; border-bottom: 1px solid rgba(201, 171, 115, .55); background: transparent; color: var(--champagne); font: 400 18px var(--body); letter-spacing: 0; text-transform: none; }
-.lux .lead .field input:focus { border-bottom-color: var(--champagne); }
-.lux .lead .field input::placeholder { color: #a59c86; opacity: 1; }
-.lux .lead .consent { gap: 12px; font-size: 16px; line-height: 1.4; color: var(--dim); }
-.lux .lead .consent input { appearance: none; width: 20px; height: 20px; margin: 1px 0 0; border: 1px solid var(--brass); background: transparent; cursor: pointer; }
-.lux .lead .consent input:checked { background: var(--brass) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2314150f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5'/%3E%3C/svg%3E") center / 16px no-repeat; }
-.lux .lead .consent input:focus-visible { outline: 2px solid var(--champagne); outline-offset: 2px; }
-.lux .lead .link { color: var(--champagne); }
-.lux .lead .lead-form .btn { justify-self: stretch; background: var(--brass); border-color: var(--brass); color: var(--night); }
-.lux .lead .lead-form .btn:hover { background: var(--champagne); border-color: var(--champagne); color: var(--night); }
-.lux .lead .lead-done { color: var(--dim); }
-.lux .lead .lead-done .h3 { color: var(--champagne); }
+.lux .book.lead .book-bar { padding: 22px 8px 0 24px; border-bottom: 0; }
+.lux .book.lead .book-bar b { font: 400 22px/1.2 var(--big); text-wrap: balance; }
+.lux .book.lead .book-close { width: 40px; height: 40px; border-radius: 0; color: var(--dim); }
+.lux .book.lead .book-close:hover { background: none; color: var(--brass); }
+.lux .book.lead .lead-form { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); column-gap: 20px; row-gap: 20px; padding: 12px 24px 24px; }
+.lux .book.lead .lead-form > :not(.field) { grid-column: 1 / -1; }
+.lux .book.lead .lead-intro { font-size: 16px; line-height: 1.45; color: var(--dim); }
+.lux .book.lead .field { gap: 2px; font: 400 16px/1.2 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--brass); }
+.lux .book.lead .field input { width: 100%; min-width: 0; height: 42px; padding: 0; border: 0; border-bottom: 1px solid rgba(201, 171, 115, .55); background: transparent; color: var(--champagne); font: 400 18px var(--body); letter-spacing: 0; text-transform: none; }
+.lux .book.lead .field input:focus { border-bottom-color: var(--champagne); }
+.lux .book.lead .field input::placeholder { color: #a59c86; opacity: 1; }
+.lux .book.lead .consent { gap: 12px; font-size: 16px; line-height: 1.4; color: var(--dim); }
+.lux .book.lead .consent input { appearance: none; width: 20px; height: 20px; margin: 1px 0 0; border: 1px solid var(--brass); background: transparent; cursor: pointer; }
+.lux .book.lead .consent input:checked { background: var(--brass) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2314150f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5'/%3E%3C/svg%3E") center / 16px no-repeat; }
+.lux .book.lead .consent input:focus-visible { outline: 2px solid var(--champagne); outline-offset: 2px; }
+.lux .book.lead .link { color: var(--champagne); }
+.lux .book.lead .lead-form .btn { justify-self: stretch; background: var(--brass); border-color: var(--brass); color: var(--night); }
+.lux .book.lead .lead-form .btn:hover { background: var(--champagne); border-color: var(--champagne); color: var(--night); }
+.lux .book.lead .lead-done { color: var(--dim); }
+.lux .book.lead .lead-done .h3 { color: var(--champagne); }
 
 /* Шапка: в лакшери-варианте не уезжает при прокрутке; как только страница сдвинулась, у шапки сплошной фон, чтобы заголовок первого экрана не проезжал под логотипом */
 .lux .header.away { translate: none; }
 .lux .header.on-hero.scrolled { background: color-mix(in srgb, var(--night) 94%, transparent); }
+
+/* ---------- Прайс (lux-uslugi.html): тёмная шапка страницы как первый экран главной, меню-лист вместо карточек в рамках ---------- */
+.lx-price .page-head { background: var(--night); box-shadow: 0 0 0 100vmax var(--night); clip-path: inset(0 -100vmax); padding-top: clamp(150px, 15vw, 200px); padding-bottom: clamp(44px, 5vw, 64px); margin-bottom: clamp(48px, 6vw, 80px); color: var(--champagne); }
+.lx-price .page-head h1 { font-family: var(--big); font-weight: 400; }
+.lx-price .page-head h1::before { content: "Клиника YVE"; display: block; margin-bottom: clamp(14px, 1.6vw, 22px); font: 500 17px/1.2 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--brass); }
+.lx-price .page-head .lead { color: var(--dim); max-width: 40em; }
+.lx-price .page-head .lead .link { color: var(--champagne); text-decoration-color: var(--brass); }
+.lx-price .search input { height: 56px; padding: 0 2px; border: 0; border-bottom: 1px solid var(--brass); border-radius: 0; background: transparent; color: var(--champagne); font: 400 20px var(--body); }
+.lx-price .search input::placeholder { color: #a59c86; }
+.lx-price .search input:focus-visible { outline: 0; border-bottom-color: var(--champagne); }
+.lx-price .search input::-webkit-search-cancel-button { filter: invert(.8) sepia(.4); }
+.lx-price .cat-tools { margin-top: 28px; gap: 16px 32px; }
+.lx-price .modes { padding: 0; gap: 28px; border-radius: 0; background: none; }
+.lx-price .modes button { padding: 8px 0; border-radius: 0; border-bottom: 1px solid transparent; color: var(--dim); font: 500 16px var(--body); letter-spacing: .12em; text-transform: uppercase; }
+.lx-price .modes button:hover { color: var(--champagne); }
+.lx-price .modes button[aria-pressed="true"] { background: none; box-shadow: none; color: var(--champagne); border-bottom-color: var(--brass); }
+.lx-price .needs button { border: 1px solid rgba(201, 171, 115, .55); border-radius: 0; color: var(--champagne); font-weight: 400; padding: 9px 16px; }
+.lx-price .needs button:hover { border-color: var(--brass); }
+.lx-price .needs button[aria-pressed="true"] { background: var(--brass); border-color: var(--brass); color: var(--night); }
+.lx-price .found { color: var(--dim); }
+.lx-price .page-head .todo { color: var(--ink); }
+
+.lx-price .cat-nav a { color: var(--muted); border-left-width: 1px; }
+.lx-price .cat-nav a:hover { color: var(--ink); }
+.lx-price .cat-nav a.active { font-weight: 500; color: var(--ink); border-left-color: var(--brass-deep); }
+.lx-price .dir-block > h2 { margin-bottom: 24px; }
+.lx-price .pcards { gap: 0 clamp(32px, 4vw, 56px); }
+.lx-price .pcard { padding: 28px 0 32px; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+.lx-price .pcard h3 { font: 400 clamp(24px, 2vw, 28px)/1.15 var(--big); letter-spacing: 0; }
+.lx-price .pc-price { border-top: 0; padding-top: 10px; }
+.lx-price .pc-price b { font: 400 clamp(24px, 2vw, 28px)/1 var(--big); font-variant-numeric: lining-nums tabular-nums; }
+.lx-price .pc-actions .btn { min-height: 44px; padding: 0 20px; background: transparent; border: 1px solid var(--ink); color: var(--ink); letter-spacing: .12em; }
+.lx-price .pc-actions .btn:hover { background: var(--olive); border-color: var(--olive); color: var(--champagne); }
+.lx-price .pc-all td.p { font: 400 21px var(--big); }
+.lx-price .cat-title { border-bottom: 1px solid var(--ink); }
+.lx-price .cat-title h2, .lx-price .cat-title h3 { font-family: var(--big); font-weight: 400; }
+.lx-price .svc h3, .lx-price .svc h4 { font-family: var(--big); font-weight: 400; }
+.lx-price .svc .price { font: 400 23px var(--big); color: var(--ink); }
+.lx-price .svc .price small { font-family: var(--body); }
+.lx-price .svc .book-btn { font-weight: 500; letter-spacing: .04em; }
+@media (max-width: 960px) {
+  .lx-price .cat-nav { margin-top: 0; }
+  .lx-price .cat-nav a { border: 1px solid var(--line); border-radius: 0; }
+  .lx-price .cat-nav a.active { background: var(--olive); border-color: var(--olive); color: var(--champagne); }
+}
+@media (max-width: 760px) {
+  .lx-price .pcards { grid-template-columns: minmax(0, 1fr); }
+  .lx-price .page-head h1::before { font-size: 16px; }
+}
+/* «Показать все услуги» (обычная кнопка) на наведении тёмная — текст светлый, иначе он пропадает */
+.lux .empty .btn:hover { color: var(--champagne); border-color: var(--night); }

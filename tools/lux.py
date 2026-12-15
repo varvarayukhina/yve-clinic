@@ -1,4 +1,4 @@
-"""Вариант главной «лакшери» (site/lux.html) — та же главная (site/index.html), другая подача.
+"""Вариант «лакшери»: главная (site/lux.html из site/index.html) и прайс (site/lux-uslugi.html из site/uslugi.html).
 
     python3 tools/lux.py
 
@@ -87,8 +87,20 @@ def main() -> None:
     assert len(by_name) == len(cards) == len(order), sorted(by_name)
     s = head + '<ul class="dir-cards">\n' + "\n".join(by_name[n] for n in order) + "\n      </ul>" + tail
     s = s.replace("<title>YVE — клиника", "<title>Вариант «лакшери» · YVE — клиника", 1)
+    s = s.replace('href="uslugi.html', 'href="lux-uslugi.html')
     (SITE / "lux.html").write_text(s)
     print("site/lux.html")
+
+    # прайс в той же подаче: uslugi.html как есть + lux.css, ссылки на главную и прайс — на лакшери-версии
+    u = (SITE / "uslugi.html").read_text()
+    u, k1 = re.subn(r'(<link rel="stylesheet" href="assets/style.css">)', r'\1\n<link rel="stylesheet" href="assets/lux.css">', u, count=1)
+    u, k2 = re.subn(r"<body>", '<body class="lux lx-price">', u, count=1)
+    u, k3 = re.subn(r"<title>", "<title>Вариант «лакшери» · ", u, count=1)
+    if (k1, k2, k3) != (1, 1, 1):
+        sys.exit(f"uslugi.html изменился, замены не сработали: {(k1, k2, k3)}")
+    u = u.replace('href="uslugi.html', 'href="lux-uslugi.html').replace('href="./', 'href="lux.html')
+    (SITE / "lux-uslugi.html").write_text(u)
+    print("site/lux-uslugi.html")
 
 
 if __name__ == "__main__":

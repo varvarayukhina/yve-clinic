@@ -6,6 +6,8 @@ const CONFIG = {
   lead: '',     // адрес приёма заявок на перезвон (POST, FormData: name, phone); пусто — черновик, заявка никуда не уходит
 };
 
+// Прайс: у лакшери-варианта свой (lux-uslugi.html), ссылки из скрипта ведут туда же
+const PRICE = document.body.classList.contains('lux') ? 'lux-uslugi.html' : 'uslugi.html';
 const CATALOG = window.CATALOG || [];
 const byId = Object.fromEntries(CATALOG.map(c => [c.id, c]));
 const rub = n => n.toLocaleString('ru-RU') + ' ₽';
@@ -152,7 +154,7 @@ form.addEventListener('submit', async e => {
       const r = await fetch(CONFIG.lead, { method: 'POST', body: new FormData(form) });
       if (!r.ok) throw new Error('HTTP ' + r.status);
     }
-    form.innerHTML = '<div class="lead-done"><p class="h3">Спасибо!</p><p>Администратор перезвонит в рабочее время клиники. А пока можно посмотреть <a class="link" href="uslugi.html">услуги и цены</a>.</p>'
+    form.innerHTML = `<div class="lead-done"><p class="h3">Спасибо!</p><p>Администратор перезвонит в рабочее время клиники. А пока можно посмотреть <a class="link" href="${PRICE}">услуги и цены</a>.</p>`
       + (CONFIG.lead ? '' : '<p><span class="todo">Черновик: приём заявок ещё не подключён, заявка никуда не ушла</span></p>') + '</div>';
   } catch (err) {
     console.error(err);
@@ -404,8 +406,8 @@ if (find) {
   find.addEventListener('input', () => {
     const raw = find.value.trim();
     const hits = search(raw);
-    out.innerHTML = !hits ? '' : hits.slice(0, 6).map(i => `<li><a href="uslugi.html?q=${encodeURIComponent(i.n)}"><span>${esc(i.n)}<small>${esc(i.base)}</small></span></a></li>`).join('')
-      + (hits.length > 6 ? `<li class="more"><a class="link" href="uslugi.html?q=${encodeURIComponent(raw)}">Показать все: ${services(hits.length)}</a></li>` : '')
+    out.innerHTML = !hits ? '' : hits.slice(0, 6).map(i => `<li><a href="${PRICE}?q=${encodeURIComponent(i.n)}"><span>${esc(i.n)}<small>${esc(i.base)}</small></span></a></li>`).join('')
+      + (hits.length > 6 ? `<li class="more"><a class="link" href="${PRICE}?q=${encodeURIComponent(raw)}">Показать все: ${services(hits.length)}</a></li>` : '')
       + (!hits.length ? `<li class="none">По запросу <q>${esc(raw)}</q> ничего нет. <button class="link" type="button" data-lead>Оставьте заявку</button> — подскажем.</li>` : '');
   });
 }
