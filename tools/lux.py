@@ -78,6 +78,14 @@ def main() -> None:
     s = s.replace('\n        <a class="link dirs-all" href="uslugi.html">Список процедур</a>', '', 1)
     s = s.replace('        <p class="find-tags">Популярное:', '        <div class="lx-find-side">\n        <p class="find-tags">Популярное:', 1)
     s = s.replace('чистка лица</a>\n        </p>', 'чистка лица</a>\n        </p>\n        <a class="link dirs-all" href="uslugi.html">Список процедур</a>\n        </div>', 1)
+    # порядок направлений (решение клиники 15.12.2026): аппаратная, трихология, капельницы, затем остальные
+    head, rest = s.split('<ul class="dir-cards">', 1)
+    body, tail = rest.split('</ul>', 1)
+    cards = ['        <li class="dir-card">' + c.rstrip() for c in body.split('        <li class="dir-card">')[1:]]
+    order = ["Аппаратная косметология", "Трихология", "Капельницы", "Инъекционная косметология", "Эстетика лица", "Лазерная эпиляция"]
+    by_name = {next(n for n in order if f"<h3>{n}</h3>" in c): c for c in cards}
+    assert len(by_name) == len(cards) == len(order), sorted(by_name)
+    s = head + '<ul class="dir-cards">\n' + "\n".join(by_name[n] for n in order) + "\n      </ul>" + tail
     s = s.replace("<title>YVE — клиника", "<title>Вариант «лакшери» · YVE — клиника", 1)
     (SITE / "lux.html").write_text(s)
     print("site/lux.html")
