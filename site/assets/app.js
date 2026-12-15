@@ -6,8 +6,9 @@ const CONFIG = {
   lead: '',     // адрес приёма заявок на перезвон (POST, FormData: name, phone); пусто — черновик, заявка никуда не уходит
 };
 
-// Прайс: у лакшери-варианта свой (lux-uslugi.html), ссылки из скрипта ведут туда же
-const PRICE = document.body.classList.contains('lux') ? 'lux-uslugi.html' : 'uslugi.html';
+// Страницы: у лакшери-варианта свои (lux-*.html), ссылки из скрипта ведут туда же
+const PG = name => (document.body.classList.contains('lux') ? 'lux-' : '') + name + '.html';
+const PRICE = PG('uslugi');
 const CATALOG = window.CATALOG || [];
 const byId = Object.fromEntries(CATALOG.map(c => [c.id, c]));
 const rub = n => n.toLocaleString('ru-RU') + ' ₽';
@@ -126,7 +127,7 @@ const lead = panel('book lead', `<div class="book-bar"><b id="lead-title">Хоч
     <p class="lead-intro">Оставьте телефон — администратор перезвонит, ответит на вопросы и поможет выбрать первый шаг.</p>
     <label class="field">Имя<input name="name" autocomplete="given-name" required></label>
     <label class="field">Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required minlength="10"></label>
-    <label class="consent"><input type="checkbox" name="consent" required><span>Даю <a class="link" href="svedeniya.html#soglasie" target="_blank">согласие на обработку персональных данных</a></span></label>
+    <label class="consent"><input type="checkbox" name="consent" required><span>Даю <a class="link" href="${PG('svedeniya')}#soglasie" target="_blank">согласие на обработку персональных данных</a></span></label>
     <button class="btn btn-solid" type="submit">Перезвоните мне</button>
     <p class="lead-status" role="status"></p>
   </form>`);
@@ -204,7 +205,7 @@ const CARD = {
   'tulievyj-lazer': i => /^Сыворотка/.test(i.n) ? null : /^Волосы/.test(i.n) ? 'Тулиевый лазер для кожи головы' : 'Тулиевый лазер для лица и тела',
 };
 // Страница услуги (поле pg проставляет tools/stranicy.py): карточка ведёт на неё, раздел аппарата — «Об аппарате»
-const deviceLink = c => c.items[0]?.pg?.startsWith('apparat-') ? `<a class="link dev-link" href="${c.items[0].pg}.html">Об аппарате</a>` : '';
+const deviceLink = c => c.items[0]?.pg?.startsWith('apparat-') ? `<a class="link dev-link" href="${PG(c.items[0].pg)}">Об аппарате</a>` : '';
 const CARD_TITLE = { epilyaciya: 'Лазерная эпиляция', 'konturnaya-plastika': 'Контурная пластика губ' };
 // Фильтры по запросу — навигация по текстам прайса, а не назначение процедуры
 const NEEDS = [
@@ -260,7 +261,7 @@ if (cardsEl && list) {
       const f = c.feat, serumNote = c.items.some(i => i.d.startsWith(SERUM)) && c.addons.length;
       return `
       <article class="pcard" data-c="${cards.indexOf(c)}"${c.anchor ? ` data-anchor="${c.anchor}"` : ''}>
-        <h3>${c.items[0].pg ? `<a href="${c.items[0].pg}.html">${esc(c.title)}</a>` : esc(c.title)}</h3>${c.sub ? `<p class="pc-sub">${esc(c.sub)}</p>` : ''}
+        <h3>${c.items[0].pg ? `<a href="${PG(c.items[0].pg)}">${esc(c.title)}</a>` : esc(c.title)}</h3>${c.sub ? `<p class="pc-sub">${esc(c.sub)}</p>` : ''}
         ${desc(f) ? `<p class="pc-req">${esc(desc(f))}</p>` : ''}
         <ul class="pc-hits"></ul>
         <div class="pc-price">${c.items.length > 1 ? `<span>${esc(f.n)}, ${esc(f.t)}</span>` : `<span>${esc(f.t)}</span>`}<b>${rub(f.p)}</b></div>

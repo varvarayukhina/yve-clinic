@@ -12,6 +12,16 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parent.parent / "site"
 BOOK = "https://n1676841.yclients.ru/company/1501872/personal/menu?o="
 
+
+HOMES = {"index", "b"}  # варианты главной (b.html — старый черновик), у лакшери своя главная lux.html
+PAGES = sorted(p.stem for p in SITE.glob("*.html") if p.stem not in HOMES and not p.stem.startswith("lux"))
+
+
+def to_lux(html: str) -> str:
+    """Относительные ссылки на страницы сайта — на их лакшери-версии; главная — lux.html."""
+    html = re.sub(r'href="(' + "|".join(map(re.escape, PAGES)) + r')\.html', r'href="lux-\1.html', html)
+    return html.replace('href="./', 'href="lux.html').replace('href="index.html', 'href="lux.html')
+
 HERO = f"""<section class="hero lx-hero" aria-labelledby="hero-title">
     <picture class="lx-hero-img">
       <source media="(max-width: 760px)" srcset="img/lux/hero-tall.webp">
@@ -87,20 +97,25 @@ def main() -> None:
     assert len(by_name) == len(cards) == len(order), sorted(by_name)
     s = head + '<ul class="dir-cards">\n' + "\n".join(by_name[n] for n in order) + "\n      </ul>" + tail
     s = s.replace("<title>YVE — клиника", "<title>Вариант «лакшери» · YVE — клиника", 1)
-    s = s.replace('href="uslugi.html', 'href="lux-uslugi.html')
+    s = to_lux(s)
     (SITE / "lux.html").write_text(s)
     print("site/lux.html")
 
-    # прайс в той же подаче: uslugi.html как есть + lux.css, ссылки на главную и прайс — на лакшери-версии
-    u = (SITE / "uslugi.html").read_text()
-    u, k1 = re.subn(r'(<link rel="stylesheet" href="assets/style.css">)', r'\1\n<link rel="stylesheet" href="assets/lux.css">', u, count=1)
-    u, k2 = re.subn(r"<body>", '<body class="lux lx-price">', u, count=1)
-    u, k3 = re.subn(r"<title>", "<title>Вариант «лакшери» · ", u, count=1)
-    if (k1, k2, k3) != (1, 1, 1):
-        sys.exit(f"uslugi.html изменился, замены не сработали: {(k1, k2, k3)}")
-    u = u.replace('href="uslugi.html', 'href="lux-uslugi.html').replace('href="./', 'href="lux.html')
-    (SITE / "lux-uslugi.html").write_text(u)
-    print("site/lux-uslugi.html")
+    # остальные страницы в той же подаче: исходник как есть + lux.css, ссылки между страницами — на лакшери-версии
+    for src in sorted(SITE.glob("*.html")):
+        if src.stem not in PAGES:
+            continue
+        n = src.stem
+        kind = ("lx-price" if n == "uslugi" else "lx-device" if n.startswith("apparat-") else
+                "lx-devices" if n == "apparaty" else "lx-legal" if n == "svedeniya" else "lx-proc")
+        u = src.read_text()
+        u, k1 = re.subn(r'(<link rel="stylesheet" href="assets/style.css">)', r'\1\n<link rel="stylesheet" href="assets/lux.css">', u, count=1)
+        u, k2 = re.subn(r"<body>", f'<body class="lux lx-sub {kind}">', u, count=1)
+        u, k3 = re.subn(r"<title>", "<title>Вариант «лакшери» · ", u, count=1)
+        if (k1, k2, k3) != (1, 1, 1):
+            sys.exit(f"{src.name} изменился, замены не сработали: {(k1, k2, k3)}")
+        (SITE / f"lux-{n}.html").write_text(to_lux(u))
+    print("site/lux-*.html")
 
 
 if __name__ == "__main__":

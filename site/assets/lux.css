@@ -391,18 +391,19 @@
 .lux .header.away { translate: none; }
 .lux .header.on-hero.scrolled { background: color-mix(in srgb, var(--night) 94%, transparent); }
 
-/* ---------- Прайс (lux-uslugi.html): тёмная шапка страницы как первый экран главной, меню-лист вместо карточек в рамках ---------- */
-.lx-price .page-head { background: var(--night); box-shadow: 0 0 0 100vmax var(--night); clip-path: inset(0 -100vmax); padding-top: clamp(150px, 15vw, 200px); padding-bottom: clamp(44px, 5vw, 64px); margin-bottom: clamp(48px, 6vw, 80px); color: var(--champagne); }
-.lx-price .page-head h1 { font-family: var(--big); font-weight: 400; }
-.lx-price .page-head h1::before { content: "Клиника YVE"; display: block; margin-bottom: clamp(14px, 1.6vw, 22px); font: 500 17px/1.2 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--brass); }
-.lx-price .page-head .lead { color: var(--dim); max-width: 40em; }
-.lx-price .page-head .lead .link { color: var(--champagne); text-decoration-color: var(--brass); }
+/* ---------- Внутренние страницы (lux-*.html, .lx-sub) и прайс (.lx-price): тёмная шапка страницы как первый экран главной, меню-лист вместо карточек в рамках ---------- */
+.lx-sub .page-head { background: var(--night); box-shadow: 0 0 0 100vmax var(--night); clip-path: inset(0 -100vmax); padding-top: clamp(150px, 15vw, 200px); padding-bottom: clamp(44px, 5vw, 64px); margin-bottom: clamp(48px, 6vw, 80px); color: var(--champagne); }
+.lx-sub .page-head h1 { font-family: var(--big); font-weight: 400; }
+.lx-sub .page-head h1::before { content: "Клиника YVE"; display: block; margin-bottom: clamp(14px, 1.6vw, 22px); font: 500 17px/1.2 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--brass); }
+.lx-sub .page-head .lead { color: var(--dim); max-width: 40em; }
+.lx-sub .page-head .lead .link { color: var(--champagne); text-decoration-color: var(--brass); }
 .lx-price .search input { height: 56px; padding: 0 2px; border: 0; border-bottom: 1px solid var(--brass); border-radius: 0; background: transparent; color: var(--champagne); font: 400 20px var(--body); }
 .lx-price .search input::placeholder { color: #a59c86; }
 .lx-price .search input:focus-visible { outline: 0; border-bottom-color: var(--champagne); }
 .lx-price .search input::-webkit-search-cancel-button { filter: invert(.8) sepia(.4); }
 .lx-price .cat-tools { margin-top: 28px; gap: 16px 32px; }
-.lx-price .modes { padding: 0; gap: 28px; border-radius: 0; background: none; }
+.lx-price .modes { flex: 0 1 auto; max-width: 100%; flex-wrap: wrap; padding: 0; gap: 4px 28px; border-radius: 0; background: none; }
+@media (max-width: 420px) { .lx-price .modes { column-gap: 20px; } .lx-price .modes button { letter-spacing: .06em; } }
 .lx-price .modes button { padding: 8px 0; border-radius: 0; border-bottom: 1px solid transparent; color: var(--dim); font: 500 16px var(--body); letter-spacing: .12em; text-transform: uppercase; }
 .lx-price .modes button:hover { color: var(--champagne); }
 .lx-price .modes button[aria-pressed="true"] { background: none; box-shadow: none; color: var(--champagne); border-bottom-color: var(--brass); }
@@ -410,7 +411,7 @@
 .lx-price .needs button:hover { border-color: var(--brass); }
 .lx-price .needs button[aria-pressed="true"] { background: var(--brass); border-color: var(--brass); color: var(--night); }
 .lx-price .found { color: var(--dim); }
-.lx-price .page-head .todo { color: var(--ink); }
+.lx-sub .page-head .todo { color: var(--ink); }
 
 .lx-price .cat-nav a { color: var(--muted); border-left-width: 1px; }
 .lx-price .cat-nav a:hover { color: var(--ink); }
@@ -424,12 +425,12 @@
 .lx-price .pc-actions .btn { min-height: 44px; padding: 0 20px; background: transparent; border: 1px solid var(--ink); color: var(--ink); letter-spacing: .12em; }
 .lx-price .pc-actions .btn:hover { background: var(--olive); border-color: var(--olive); color: var(--champagne); }
 .lx-price .pc-all td.p { font: 400 21px var(--big); }
-.lx-price .cat-title { border-bottom: 1px solid var(--ink); }
-.lx-price .cat-title h2, .lx-price .cat-title h3 { font-family: var(--big); font-weight: 400; }
-.lx-price .svc h3, .lx-price .svc h4 { font-family: var(--big); font-weight: 400; }
-.lx-price .svc .price { font: 400 23px var(--big); color: var(--ink); }
-.lx-price .svc .price small { font-family: var(--body); }
-.lx-price .svc .book-btn { font-weight: 500; letter-spacing: .04em; }
+.lx-sub .cat-title { border-bottom: 1px solid var(--ink); }
+.lx-sub .cat-title h2, .lx-sub .cat-title h3 { font-family: var(--big); font-weight: 400; }
+.lx-sub .svc h3, .lx-sub .svc h4 { font-family: var(--big); font-weight: 400; }
+.lx-sub .svc .price { font: 400 23px var(--big); color: var(--ink); }
+.lx-sub .svc .price small { font-family: var(--body); }
+.lx-sub .svc .book-btn { font-weight: 500; letter-spacing: .04em; }
 @media (max-width: 960px) {
   .lx-price .cat-nav { margin-top: 0; }
   .lx-price .cat-nav a { border: 1px solid var(--line); border-radius: 0; }
@@ -437,7 +438,42 @@
 }
 @media (max-width: 760px) {
   .lx-price .pcards { grid-template-columns: minmax(0, 1fr); }
-  .lx-price .page-head h1::before { font-size: 16px; }
+  .lx-sub .page-head h1::before { font-size: 16px; }
 }
 /* «Показать все услуги» (обычная кнопка) на наведении тёмная — текст светлый, иначе он пропадает */
 .lux .empty .btn:hover { color: var(--champagne); border-color: var(--night); }
+
+/* ---------- Процедуры, аппараты, сведения (.lx-sub .doc): редакционная сетка 5:7 — заголовок раздела слева, текст справа ---------- */
+.lx-sub .page-head:has(.crumbs) h1::before { content: none; }
+.lx-sub .crumbs { margin-bottom: clamp(14px, 1.6vw, 22px); }
+.lx-sub .crumbs .link { color: var(--brass); font: 500 16px/1.2 var(--body); letter-spacing: .16em; text-transform: uppercase; text-decoration-color: rgba(201, 171, 115, .45); }
+.lx-sub .crumbs .link:hover { text-decoration-color: var(--brass); }
+.lx-sub .doc { max-width: none; font-size: 18px; line-height: 1.6; }
+.lx-sub .doc section { padding: clamp(40px, 5vw, 64px) 0; border-top: 1px solid var(--line); }
+.lx-sub .doc section:first-of-type { border-top: 0; padding-top: 0; }
+.lx-sub .doc h2 { font: 400 clamp(30px, 3vw, 42px)/1.1 var(--big); letter-spacing: -.01em; margin-bottom: 24px; }
+.lx-sub .doc section > h3, .lx-sub #voprosy h3 { margin: 32px 0 8px; font: 400 clamp(21px, 1.7vw, 24px)/1.25 var(--big); letter-spacing: 0; }
+.lx-sub .doc section > h3:first-of-type, .lx-sub #voprosy h3:first-of-type { margin-top: 0; }
+.lx-sub .doc section > ul:not([class]), .lx-sub .dev-perks ul { list-style: none; padding: 0; }
+.lx-sub .doc section > ul:not([class]) > li, .lx-sub .dev-perks li { position: relative; padding-left: 30px; }
+.lx-sub .doc section > ul:not([class]) > li::before, .lx-sub .dev-perks li::before { content: ""; position: absolute; left: 0; top: .82em; width: 16px; height: 1px; background: var(--brass-deep); }
+.lx-sub .doc .dev-pains { gap: 0 clamp(24px, 3vw, 40px); }
+.lx-sub .doc .dev-pains li { padding: 18px 0 22px; border-radius: 0; background: none; border-top: 1px solid var(--line); font: 400 clamp(20px, 1.6vw, 22px)/1.4 var(--big); }
+.lx-sub .doc .dev-steps li { padding-left: 60px; }
+.lx-sub .dev-steps li::before { content: counter(st, decimal-leading-zero); top: 0; width: auto; height: auto; display: block; border-radius: 0; background: none; color: var(--accent); font: 400 26px/1.1 var(--big); }
+.lx-sub .dev-perks { border-radius: 0; background: none; padding: 0; }
+.lx-sub .dev-perks img { background: var(--surface); padding: 20px; }
+.lx-sub .dev-thumb { background: var(--surface); }
+.lx-sub .doc .svc { grid-template-columns: minmax(0, 1fr) 72px 112px auto; gap: 6px 20px; }
+.lx-sub .doc dl { gap: 14px 32px; }
+.lx-sub .doc dt { color: var(--muted); }
+.lx-sub .doc dd { font-weight: 400; }
+.lx-sub .doc .toc { padding-bottom: clamp(32px, 4vw, 48px); }
+@media (min-width: 861px) {
+  .lx-sub .doc { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--lx-gap); }
+  .lx-sub .doc > * { grid-column: 1 / -1; }
+  .lx-sub .doc section { display: grid; grid-template-columns: subgrid; align-items: start; }
+  .lx-sub .doc section > * { grid-column: 2; }
+  .lx-sub .doc section > h2 { grid-column: 1; grid-row: 1 / span 30; position: sticky; top: 124px; margin: 0; padding-right: 24px; }
+  .lx-sub .doc > .dev-cta { grid-column: 2; }
+}
